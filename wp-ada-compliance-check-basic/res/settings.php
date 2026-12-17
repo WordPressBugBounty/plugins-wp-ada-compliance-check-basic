@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin - WP ADA Compliance Check
- * functiosn to display admin setting pages and process related actions
+ * functions to display admin setting pages and process related actions
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -45,6 +45,11 @@ function wp_ada_compliance_basic_admin_init() {
 		)
 	);
 	add_settings_field( 'wp_ada_compliance_basic_scan_rules', '', 'wp_ada_compliance_basic_settings_scan_rules', 'wp_ada_compliance_basic', 'wp_ada_compliance_basic_scan_rules' );
+
+	add_settings_section( 'wp_ada_compliance_basic_ai', __( 'AI Assistant - (Full Version Only)', 'wp-ada-compliance-basic' ), 'wp_ada_compliance_basic_ai_text', 'wp_ada_compliance_basic' );
+
+	register_setting( 'wp_ada_compliance_basic_options', 'wp_ada_compliance_basic_use_ai_assistant' );
+	add_settings_field( 'wp_ada_compliance_basic_use_ai_assistant', '', 'wp_ada_compliance_basic_settings_use_ai_assistant', 'wp_ada_compliance_basic', 'wp_ada_compliance_basic_ai' );
 
 	add_settings_section( 'wp_ada_compliance_basic_widget', __( 'Widget - (Full Version Only)', 'wp-ada-compliance-basic' ), 'wp_ada_compliance_basic_widget_text', 'wp_ada_compliance_basic' );
 
@@ -160,12 +165,30 @@ function wp_ada_compliance_basic_notifications() {
  * Instructions for misc settings
  */
 function wp_ada_compliance_basic_text() {
+	echo '<div class="wp-ada-tab-banner" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px; margin-bottom: 24px;">';
+	echo '<div style="display: flex; align-items: center; gap: 14px;">';
+	echo '<div style="background: linear-gradient(135deg, #0073aa 0%, #005177 100%); color: #fff; width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 22px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);"><i class="fas fa-sliders-h" aria-hidden="true"></i></div>';
+	echo '<div>';
+	echo '<h2 style="margin: 0; font-size: 19px; color: #0f172a; font-weight: 700;">' . esc_html__( 'Misc Settings', 'wp-ada-compliance-basic' ) . '</h2>';
+	echo '<p style="margin: 4px 0 0 0; color: #64748b; font-size: 13.5px;">' . esc_html__( 'General options including pagination, role capabilities, default contrast colors, and heading structure.', 'wp-ada-compliance-basic' ) . '</p>';
+	echo '</div>';
+	echo '</div>';
+	echo '</div>';
 }
 
 /**
  * Scan rule section
  */
 function wp_ada_compliance_basic_scan_rule_text() {
+	echo '<div class="wp-ada-tab-banner" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px; margin-bottom: 24px;">';
+	echo '<div style="display: flex; align-items: center; gap: 14px;">';
+	echo '<div style="background: linear-gradient(135deg, #0073aa 0%, #005177 100%); color: #fff; width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 22px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);"><i class="fas fa-tasks" aria-hidden="true"></i></div>';
+	echo '<div>';
+	echo '<h2 style="margin: 0; font-size: 19px; color: #0f172a; font-weight: 700;">' . esc_html__( 'Scan Rules', 'wp-ada-compliance-basic' ) . '</h2>';
+	echo '<p style="margin: 4px 0 0 0; color: #64748b; font-size: 13.5px;">' . esc_html__( 'Select the accessibility guidelines and error rules evaluated during content scans.', 'wp-ada-compliance-basic' ) . '</p>';
+	echo '</div>';
+	echo '</div>';
+	echo '</div>';
 }
 
 /**
@@ -178,6 +201,67 @@ function wp_ada_compliance_basic_widget_text() {
  * Browser Extension section text goes here
  */
 function wp_ada_compliance_basic_browser_extension_text() {
+}
+
+/**
+ * AI Assistant section text
+ */
+function wp_ada_compliance_basic_ai_text() {
+	echo '<p class="ada_compliance_settings_text">';
+	esc_html_e( 'AccessiBot AI automated code remediation and image alt text generation features are available exclusively in the full version.', 'wp-ada-compliance-basic' );
+	echo '</p>';
+}
+
+/**
+ * Display AI Assistant settings marketing pitch
+ */
+function wp_ada_compliance_basic_settings_use_ai_assistant() {
+	echo '<div class="wp-ada-ai-pitch-wrapper" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 28px; margin-bottom: 24px;">';
+
+	echo '<div style="display: flex; align-items: center; gap: 14px; margin-bottom: 20px;">';
+	echo '<div style="background: linear-gradient(135deg, #0073aa 0%, #005177 100%); color: #fff; width: 48px; height: 48px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 24px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);"><i class="fas fa-robot" aria-hidden="true"></i></div>';
+	echo '<div>';
+	echo '<h2 style="margin: 0; font-size: 20px; color: #0f172a; font-weight: 700;">' . esc_html__( 'Fix Accessibility Issues Instantly with AccessiBot AI', 'wp-ada-compliance-basic' ) . '</h2>';
+	echo '<p style="margin: 4px 0 0 0; color: #64748b; font-size: 14px;">' . esc_html__( 'Supercharge your compliance workflow with intelligent automated code remediation and image analysis in WP ADA Compliance Check Pro.', 'wp-ada-compliance-basic' ) . '</p>';
+	echo '</div>';
+	echo '</div>';
+
+	echo '<p class="adamarketingtext" style="font-size: 14.5px; line-height: 1.6; color: #334155; margin-bottom: 24px;">';
+	esc_html_e( 'Upgrade to WP ADA Compliance Check Pro to unlock AccessiBot AI—your 24/7 web accessibility assistant. AccessiBot analyzes complex WCAG 2.2 AA non-compliant code snippets, explains why the error occurred, and generates exact, drop-in replacement code with a single click.', 'wp-ada-compliance-basic' );
+	echo '</p>';
+
+	echo '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 28px;">';
+
+	// Feature 1
+	echo '<div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">';
+	echo '<div style="color: #0073aa; font-size: 20px; margin-bottom: 8px;"><i class="fas fa-magic" aria-hidden="true"></i></div>';
+	echo '<h3 style="margin: 0 0 8px 0; font-size: 16px; color: #0f172a; font-weight: 600;">' . esc_html__( '1-Click AI Code Remediation', 'wp-ada-compliance-basic' ) . '</h3>';
+	echo '<p style="margin: 0; font-size: 13px; color: #475569; line-height: 1.5;">' . esc_html__( 'AccessiBot automatically generates WCAG 2.2 AA compliant replacement code.', 'wp-ada-compliance-basic' ) . '</p>';
+	echo '</div>';
+
+	// Feature 2
+	echo '<div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">';
+	echo '<div style="color: #0073aa; font-size: 20px; margin-bottom: 8px;"><i class="fas fa-image" aria-hidden="true"></i></div>';
+	echo '<h3 style="margin: 0 0 8px 0; font-size: 16px; color: #0f172a; font-weight: 600;">' . esc_html__( 'AI Alt Text Generator', 'wp-ada-compliance-basic' ) . '</h3>';
+	echo '<p style="margin: 0; font-size: 13px; color: #475569; line-height: 1.5;">' . esc_html__( 'Utilizes advanced computer vision to automatically scan images in your media library and draft accurate, context-aware alternative text descriptions.', 'wp-ada-compliance-basic' ) . '</p>';
+	echo '</div>';
+
+	// Feature 3
+	echo '<div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">';
+	echo '<div style="color: #0073aa; font-size: 20px; margin-bottom: 8px;"><i class="fas fa-life-ring" aria-hidden="true"></i></div>';
+	echo '<h3 style="margin: 0 0 8px 0; font-size: 16px; color: #0f172a; font-weight: 600;">' . esc_html__( 'In-Report AI Guidance', 'wp-ada-compliance-basic' ) . '</h3>';
+	echo '<p style="margin: 0; font-size: 13px; color: #475569; line-height: 1.5;">' . esc_html__( 'Integrated directly into your accessibility reports. Click the AccessiBot icon next to any error for step-by-step developer remediation instructions.', 'wp-ada-compliance-basic' ) . '</p>';
+	echo '</div>';
+
+	echo '</div>'; // end grid
+
+	echo '<div style="text-align: center; margin-top: 10px;">';
+	echo '<a href="https://www.wpadacompliance.com" target="_blank" rel="noopener noreferrer" class="btnwpada btnwpada-wizard" style="font-size: 15px; padding: 12px 28px; display: inline-flex; align-items: center; gap: 8px; text-decoration: none;"><i class="fas fa-rocket" aria-hidden="true"></i> ';
+	esc_html_e( 'Upgrade to Full Version to Unlock AI Features', 'wp-ada-compliance-basic' );
+	echo '</a>';
+	echo '</div>';
+
+	echo '</div>'; // end wrapper
 }
 
 
@@ -195,97 +279,228 @@ function wp_ada_compliance_basic_filtertext() {
  * Filter database content
  */
 function wp_ada_compliance_basic_settings_filter_content() {
-	echo '<p class="adamarketingtext">';
-	esc_html_e( 'Upgrade to the full version to unlock content filters. Content filters will automatically correct many common issues and save you hours of work.', 'wp-ada-compliance-basic' );
-	echo ' <a href="https://www.wpadacompliance.com/wp-ada-compliance-check-plugin/will-the-wp-ada-compliance-plugin-correct-all-the-issues-on-my-website/">';
-	esc_html_e( 'View a complete list of issues that are corrected automatically', 'wp-ada-compliance-basic' );
-	echo '</a>';
-	esc_html_e( 'or refer to our ', 'wp-ada-compliance-basic' );
-	echo '<a href="https://www.wpadacompliance.com/version-comparison/">';
-	esc_html_e( 'version comparison tool', 'wp-ada-compliance-basic' );
+	echo '<div class="wp-ada-ai-pitch-wrapper" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 28px; margin-bottom: 24px;">';
+
+	echo '<div style="display: flex; align-items: center; gap: 14px; margin-bottom: 20px;">';
+	echo '<div style="background: linear-gradient(135deg, #0073aa 0%, #005177 100%); color: #fff; width: 48px; height: 48px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 24px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);"><i class="fas fa-filter" aria-hidden="true"></i></div>';
+	echo '<div>';
+	echo '<h2 style="margin: 0; font-size: 20px; color: #0f172a; font-weight: 700;">' . esc_html__( 'Automated Content Filters in WP ADA Compliance Check Pro', 'wp-ada-compliance-basic' ) . '</h2>';
+	echo '<p style="margin: 4px 0 0 0; color: #64748b; font-size: 14px;">' . esc_html__( 'Save hours of manual effort by automatically correcting common WCAG 2.2 accessibility errors across your site.', 'wp-ada-compliance-basic' ) . '</p>';
+	echo '</div>';
+	echo '</div>';
+
+	echo '<p class="adamarketingtext" style="font-size: 14.5px; line-height: 1.6; color: #334155; margin-bottom: 24px;">';
+	esc_html_e( 'Upgrade to WP ADA Compliance Check Pro to unlock real-time content filters. Content filters automatically correct many common WCAG issues on the fly before content reaches your site visitors, protecting your brand without modifying original database backups.', 'wp-ada-compliance-basic' );
+	echo ' <a href="https://www.wpadacompliance.com/wp-ada-compliance-check-plugin/will-the-wp-ada-compliance-plugin-correct-all-the-issues-on-my-website/" target="_blank" rel="noopener noreferrer">';
+	esc_html_e( 'View a complete list of issues corrected automatically', 'wp-ada-compliance-basic' );
 	echo '</a> ';
-	esc_html_e( 'for a complete list of features.', 'wp-ada-compliance-basic' );
+	esc_html_e( 'or refer to our ', 'wp-ada-compliance-basic' );
+	echo '<a href="https://www.wpadacompliance.com/version-comparison/" target="_blank" rel="noopener noreferrer">';
+	esc_html_e( 'version comparison tool', 'wp-ada-compliance-basic' );
+	echo '</a>.';
 	echo '</p>';
 
-	echo '<h2>';
-	esc_html_e( 'Key options in WP ADA Compliance Pro: ', 'wp-ada-compliance-basic' );
-	echo '</h2>';
-	echo '<p><img src="' . esc_url_raw( plugin_dir_url( __FILE__ ) ) . '/filters.png" width="1000" height="1000" alt="';
-	esc_html_e( 'Content Filter Settings', 'wp-ada-compliance-basic' );
-	echo '"></p>';
-	echo '<p><img src="' . esc_url_raw( plugin_dir_url( __FILE__ ) ) . '/filters2.png" width="957" height="851" alt="';
-	esc_html_e( 'Content Filter Settings Screen 2', 'wp-ada-compliance-basic' );
-	echo '"></p>';
-	echo '<p><img src="' . esc_url_raw( plugin_dir_url( __FILE__ ) ) . '/filters3.png" width="957" height="851" alt="';
-	esc_html_e( 'Content Filter Settings Screen 3', 'wp-ada-compliance-basic' );
-	echo '"></p>';
-	echo '<p><img src="' . esc_url_raw( plugin_dir_url( __FILE__ ) ) . '/filters4.png" width="957" height="851" alt="';
-	esc_html_e( 'Content Filter Settings Screen 4', 'wp-ada-compliance-basic' );
-	echo '"></p>';
-	echo '<p><img src="' . esc_url_raw( plugin_dir_url( __FILE__ ) ) . '/filters5.png" width="957" height="851" alt="';
-	esc_html_e( 'Content Filter Settings Screen 5', 'wp-ada-compliance-basic' );
-	echo '"></p>';
+	echo '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 28px;">';
+
+	echo '<div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">';
+	echo '<div style="color: #0073aa; font-size: 20px; margin-bottom: 8px;"><i class="fas fa-magic" aria-hidden="true"></i></div>';
+	echo '<h3 style="margin: 0 0 8px 0; font-size: 16px; color: #0f172a; font-weight: 600;">' . esc_html__( 'Automatic Code Correction', 'wp-ada-compliance-basic' ) . '</h3>';
+	echo '<p style="margin: 0; font-size: 13px; color: #475569; line-height: 1.5;">' . esc_html__( 'Automatically corrects missing alt attributes, unlinked URLs, empty link labels, skip links, and landmark landmarks.', 'wp-ada-compliance-basic' ) . '</p>';
+	echo '</div>';
+
+	echo '<div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">';
+	echo '<div style="color: #0073aa; font-size: 20px; margin-bottom: 8px;"><i class="fas fa-shield-alt" aria-hidden="true"></i></div>';
+	echo '<h3 style="margin: 0 0 8px 0; font-size: 16px; color: #0f172a; font-weight: 600;">' . esc_html__( 'Non-Destructive Filtering', 'wp-ada-compliance-basic' ) . '</h3>';
+	echo '<p style="margin: 0; font-size: 13px; color: #475569; line-height: 1.5;">' . esc_html__( 'Applies corrections cleanly via WordPress execution hooks without corrupting or permanently overwriting your raw page source.', 'wp-ada-compliance-basic' ) . '</p>';
+	echo '</div>';
+
+	echo '<div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">';
+	echo '<div style="color: #0073aa; font-size: 20px; margin-bottom: 8px;"><i class="fas fa-toggle-on" aria-hidden="true"></i></div>';
+	echo '<h3 style="margin: 0 0 8px 0; font-size: 16px; color: #0f172a; font-weight: 600;">' . esc_html__( 'Granular Filter Control', 'wp-ada-compliance-basic' ) . '</h3>';
+	echo '<p style="margin: 0; font-size: 13px; color: #475569; line-height: 1.5;">' . esc_html__( 'Enable or disable individual filter rules with single toggles to tailor auto-correction to your theme\'s unique code structure.', 'wp-ada-compliance-basic' ) . '</p>';
+	echo '</div>';
+
+	echo '</div>'; // end grid
+
+	echo '<h2 style="font-size: 18px; color: #0f172a; margin: 24px 0 16px 0; font-weight: 700;">' . esc_html__( 'Content Filter Previews in WP ADA Compliance Check Pro:', 'wp-ada-compliance-basic' ) . '</h2>';
+
+	echo '<div style="display: flex; flex-direction: column; gap: 20px; margin-bottom: 28px;">';
+	echo '<div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);"><img src="' . esc_url_raw( plugin_dir_url( __FILE__ ) ) . '/filters.png" style="max-width: 100%; height: auto; border-radius: 6px;" alt="' . esc_attr__( 'Content Filter Settings', 'wp-ada-compliance-basic' ) . '"></div>';
+	echo '<div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);"><img src="' . esc_url_raw( plugin_dir_url( __FILE__ ) ) . '/filters2.png" style="max-width: 100%; height: auto; border-radius: 6px;" alt="' . esc_attr__( 'Content Filter Settings Screen 2', 'wp-ada-compliance-basic' ) . '"></div>';
+	echo '<div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);"><img src="' . esc_url_raw( plugin_dir_url( __FILE__ ) ) . '/filters3.png" style="max-width: 100%; height: auto; border-radius: 6px;" alt="' . esc_attr__( 'Content Filter Settings Screen 3', 'wp-ada-compliance-basic' ) . '"></div>';
+	echo '</div>';
+
+	echo '<div style="text-align: center; margin-top: 20px;">';
+	echo '<a href="https://www.wpadacompliance.com/wp-ada-compliance-check-plugin/how-do-i-install-the-wp-ada-compliance-plugin/" target="_blank" rel="noopener noreferrer" class="btnwpada btnwpada-wizard" style="font-size: 15px; padding: 12px 28px; display: inline-flex; align-items: center; gap: 8px; text-decoration: none;"><i class="fas fa-rocket" aria-hidden="true"></i> ';
+	esc_html_e( 'Upgrade to Full Version to Unlock Content Filters', 'wp-ada-compliance-basic' );
+	echo '</a>';
+	echo '</div>';
+
+	echo '</div>'; // end wrapper
 }
 
 /**
  * Display accessibility widget settings
  */
 function wp_ada_compliance_basic_settings_use_accessibility_widget() {
+	echo '<div class="wp-ada-ai-pitch-wrapper" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 28px; margin-bottom: 24px;">';
 
-	echo '<p class="adamarketingtext">';
-	esc_html_e( 'Upgrade to the full version to enable the web accessibility widget. The web accessibility widget is displayed on your website and includes a statement of your commitment to accessibility, a link to report problems and toolbar with a variety of options to further enhance the accessibility of the website.', 'wp-ada-compliance-basic' );
+	echo '<div style="display: flex; align-items: center; gap: 14px; margin-bottom: 20px;">';
+	echo '<div style="background: linear-gradient(135deg, #0073aa 0%, #005177 100%); color: #fff; width: 48px; height: 48px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 24px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);"><i class="fas fa-universal-access" aria-hidden="true"></i></div>';
+	echo '<div>';
+	echo '<h2 style="margin: 0; font-size: 20px; color: #0f172a; font-weight: 700;">' . esc_html__( 'Frontend Web Accessibility Widget', 'wp-ada-compliance-basic' ) . '</h2>';
+	echo '<p style="margin: 4px 0 0 0; color: #64748b; font-size: 14px;">' . esc_html__( 'Empower site visitors with interactive accessibility controls and compliance statement features in WP ADA Compliance Check Pro.', 'wp-ada-compliance-basic' ) . '</p>';
+	echo '</div>';
+	echo '</div>';
+
+	echo '<p class="adamarketingtext" style="font-size: 14.5px; line-height: 1.6; color: #334155; margin-bottom: 24px;">';
+	esc_html_e( 'Upgrade to WP ADA Compliance Check Pro to enable the frontend Web Accessibility Widget. Displayed discretely on your site, the widget provides visitors with an immediate accessibility statement, a feedback problem reporting tool, and dynamic viewing enhancements.', 'wp-ada-compliance-basic' );
 	echo '</p>';
 
-	echo '<p style="margin: 40px;"><img src="' . esc_url_raw( plugin_dir_url( __FILE__ ) ) . '/widget.png" width="396" height="667" alt="';
-	esc_html_e( 'Web Accessibility Widget', 'wp-ada-compliance-basic' );
-	echo '"></p>';
+	echo '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 28px;">';
+
+	echo '<div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">';
+	echo '<div style="color: #0073aa; font-size: 20px; margin-bottom: 8px;"><i class="fas fa-sliders-h" aria-hidden="true"></i></div>';
+	echo '<h3 style="margin: 0 0 8px 0; font-size: 16px; color: #0f172a; font-weight: 600;">' . esc_html__( 'User Preference Controls', 'wp-ada-compliance-basic' ) . '</h3>';
+	echo '<p style="margin: 0; font-size: 13px; color: #475569; line-height: 1.5;">' . esc_html__( 'Allows visitors to adjust text size, switch high contrast modes, highlight links, and modify line spacing dynamically in real time.', 'wp-ada-compliance-basic' ) . '</p>';
+	echo '</div>';
+
+	echo '<div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">';
+	echo '<div style="color: #0073aa; font-size: 20px; margin-bottom: 8px;"><i class="fas fa-file-contract" aria-hidden="true"></i></div>';
+	echo '<h3 style="margin: 0 0 8px 0; font-size: 16px; color: #0f172a; font-weight: 600;">' . esc_html__( 'Accessibility Statement', 'wp-ada-compliance-basic' ) . '</h3>';
+	echo '<p style="margin: 0; font-size: 13px; color: #475569; line-height: 1.5;">' . esc_html__( 'Displays your official commitment to web accessibility and WCAG 2.2 AA compliance directly within the widget overlay.', 'wp-ada-compliance-basic' ) . '</p>';
+	echo '</div>';
+
+	echo '<div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">';
+	echo '<div style="color: #0073aa; font-size: 20px; margin-bottom: 8px;"><i class="fas fa-envelope-open-text" aria-hidden="true"></i></div>';
+	echo '<h3 style="margin: 0 0 8px 0; font-size: 16px; color: #0f172a; font-weight: 600;">' . esc_html__( 'Direct Problem Reporting', 'wp-ada-compliance-basic' ) . '</h3>';
+	echo '<p style="margin: 0; font-size: 13px; color: #475569; line-height: 1.5;">' . esc_html__( 'Includes a simple contact form allowing users with disabilities to report barrier issues directly to your compliance team.', 'wp-ada-compliance-basic' ) . '</p>';
+	echo '</div>';
+
+	echo '</div>'; // end grid
+
+	echo '<h2 style="font-size: 18px; color: #0f172a; margin: 24px 0 16px 0; font-weight: 700;">' . esc_html__( 'Accessibility Widget Preview:', 'wp-ada-compliance-basic' ) . '</h2>';
+	echo '<div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; text-align: center; margin-bottom: 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">';
+	echo '<img src="' . esc_url_raw( plugin_dir_url( __FILE__ ) ) . '/widget.png" style="max-width: 360px; width: 100%; height: auto; border-radius: 8px;" alt="' . esc_attr__( 'Web Accessibility Widget', 'wp-ada-compliance-basic' ) . '">';
+	echo '</div>';
+
+	echo '<div style="text-align: center; margin-top: 10px;">';
+	echo '<a href="https://www.wpadacompliance.com/wp-ada-compliance-check-plugin/how-do-i-install-the-wp-ada-compliance-plugin/" target="_blank" rel="noopener noreferrer" class="btnwpada btnwpada-wizard" style="font-size: 15px; padding: 12px 28px; display: inline-flex; align-items: center; gap: 8px; text-decoration: none;"><i class="fas fa-rocket" aria-hidden="true"></i> ';
+	esc_html_e( 'Upgrade to Full Version to Unlock Accessibility Widget', 'wp-ada-compliance-basic' );
+	echo '</a>';
+	echo '</div>';
+
+	echo '</div>'; // end wrapper
 }
 
 /**
  * Display accessibility browser extension settings
  */
 function wp_ada_compliance_basic_settings_use_browser_extension() {
+	echo '<div class="wp-ada-ai-pitch-wrapper" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 28px; margin-bottom: 24px;">';
 
-	echo '<p class="adamarketingtext">';
-	esc_html_e( 'Upgrade to the full version to enable the web accessibility browser extension. When enabled, the web accessibility browser extension provides a visual reference for the errors on your website. The browser extension marks important structural content, identifies errors that may only be found in the browser and highlights issues making them easier to identify and correct.', 'wp-ada-compliance-basic' );
+	echo '<div style="display: flex; align-items: center; gap: 14px; margin-bottom: 20px;">';
+	echo '<div style="background: linear-gradient(135deg, #0073aa 0%, #005177 100%); color: #fff; width: 48px; height: 48px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 24px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);"><i class="fas fa-puzzle-piece" aria-hidden="true"></i></div>';
+	echo '<div>';
+	echo '<h2 style="margin: 0; font-size: 20px; color: #0f172a; font-weight: 700;">' . esc_html__( 'Visual Accessibility Browser Extension', 'wp-ada-compliance-basic' ) . '</h2>';
+	echo '<p style="margin: 4px 0 0 0; color: #64748b; font-size: 14px;">' . esc_html__( 'Visually inspect, highlight, and debug on-page errors in real time with WP ADA Compliance Check Pro.', 'wp-ada-compliance-basic' ) . '</p>';
+	echo '</div>';
+	echo '</div>';
+
+	echo '<p class="adamarketingtext" style="font-size: 14.5px; line-height: 1.6; color: #334155; margin-bottom: 24px;">';
+	esc_html_e( 'Upgrade to WP ADA Compliance Check Pro to unlock the visual browser extension. The browser extension provides real-time visual overlays directly on your live pages, marking structural tags, overlaying error callouts, and letting you inspect code right inside the viewport.', 'wp-ada-compliance-basic' );
 	echo '</p>';
 
-	echo '<p style="margin: 40px; padding-bottom: 100px;">';
-	echo '<img src="' . esc_url_raw( plugin_dir_url( __FILE__ ) ) . '/structure_tags.png"  alt="';
-	esc_html_e( 'Error Markers', 'wp-ada-compliance-basic' );
-	echo '">';
-	echo '</p>';
+	echo '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 28px;">';
 
-	echo '<p style="margin: 40px; padding-bottom: 100px;">';
-	echo '<img src="' . esc_url_raw( plugin_dir_url( __FILE__ ) ) . '/page_errors.png" alt="';
-	esc_html_e( 'Overlay Errors', 'wp-ada-compliance-basic' );
-	echo '">';
-	echo '</p>';
+	echo '<div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">';
+	echo '<div style="color: #0073aa; font-size: 20px; margin-bottom: 8px;"><i class="fas fa-eye" aria-hidden="true"></i></div>';
+	echo '<h3 style="margin: 0 0 8px 0; font-size: 16px; color: #0f172a; font-weight: 600;">' . esc_html__( 'Visual Error Markers', 'wp-ada-compliance-basic' ) . '</h3>';
+	echo '<p style="margin: 0; font-size: 13px; color: #475569; line-height: 1.5;">' . esc_html__( 'Draws clear visual highlight boxes around non-compliant images, form controls, links, and contrast violations on live pages.', 'wp-ada-compliance-basic' ) . '</p>';
+	echo '</div>';
 
-	echo '<p style="margin: 40px; padding-bottom: 100px;">';
-	echo '<img src="' . esc_url_raw( plugin_dir_url( __FILE__ ) ) . '/code_viewer.png"  alt="';
-	esc_html_e( 'Browser Extension', 'wp-ada-compliance-basic' );
-	echo '">';
-	echo '</p>';
+	echo '<div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">';
+	echo '<div style="color: #0073aa; font-size: 20px; margin-bottom: 8px;"><i class="fas fa-sitemap" aria-hidden="true"></i></div>';
+	echo '<h3 style="margin: 0 0 8px 0; font-size: 16px; color: #0f172a; font-weight: 600;">' . esc_html__( 'Structure Tag Inspection', 'wp-ada-compliance-basic' ) . '</h3>';
+	echo '<p style="margin: 0; font-size: 13px; color: #475569; line-height: 1.5;">' . esc_html__( 'Outlines HTML5 landmarks, heading levels (H1-H6), and skip navigation targets to audit DOM hierarchy at a glance.', 'wp-ada-compliance-basic' ) . '</p>';
+	echo '</div>';
 
+	echo '<div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">';
+	echo '<div style="color: #0073aa; font-size: 20px; margin-bottom: 8px;"><i class="fas fa-code" aria-hidden="true"></i></div>';
+	echo '<h3 style="margin: 0 0 8px 0; font-size: 16px; color: #0f172a; font-weight: 600;">' . esc_html__( 'Built-In Code Viewer', 'wp-ada-compliance-basic' ) . '</h3>';
+	echo '<p style="margin: 0; font-size: 13px; color: #475569; line-height: 1.5;">' . esc_html__( 'Open the live code inspector to view exact line numbers, raw source snippets, and recommended WCAG fixes.', 'wp-ada-compliance-basic' ) . '</p>';
+	echo '</div>';
+
+	echo '</div>'; // end grid
+
+	echo '<h2 style="font-size: 18px; color: #0f172a; margin: 24px 0 16px 0; font-weight: 700;">' . esc_html__( 'Browser Extension Previews:', 'wp-ada-compliance-basic' ) . '</h2>';
+	echo '<div style="display: flex; flex-direction: column; gap: 20px; margin-bottom: 28px;">';
+	echo '<div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);"><img src="' . esc_url_raw( plugin_dir_url( __FILE__ ) ) . '/structure_tags.png" style="max-width: 100%; height: auto; border-radius: 6px;" alt="' . esc_attr__( 'Structure Tag Markers', 'wp-ada-compliance-basic' ) . '"></div>';
+	echo '<div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);"><img src="' . esc_url_raw( plugin_dir_url( __FILE__ ) ) . '/page_errors.png" style="max-width: 100%; height: auto; border-radius: 6px;" alt="' . esc_attr__( 'Overlay Errors', 'wp-ada-compliance-basic' ) . '"></div>';
+	echo '</div>';
+
+	echo '<div style="text-align: center; margin-top: 20px;">';
+	echo '<a href="https://www.wpadacompliance.com/wp-ada-compliance-check-plugin/how-do-i-install-the-wp-ada-compliance-plugin/" target="_blank" rel="noopener noreferrer" class="btnwpada btnwpada-wizard" style="font-size: 15px; padding: 12px 28px; display: inline-flex; align-items: center; gap: 8px; text-decoration: none;"><i class="fas fa-rocket" aria-hidden="true"></i> ';
+	esc_html_e( 'Upgrade to Full Version to Unlock Browser Extension', 'wp-ada-compliance-basic' );
+	echo '</a>';
+	echo '</div>';
+
+	echo '</div>'; // end wrapper
 }
 
 /**
  * Display scan and notification option text
  */
 function wp_ada_compliance_basic_settings_full_scan_post_count() {
-	echo '<p class="adamarketingtext">';
-	esc_html_e( 'Upgrade to the full version to unlock password protected website and the automatic scan features. Password protected website scans allow websites that require a WordPress login or Apache Basic Authentication to be scanned. Automatic scans will monitor your website for issues while you are offline and send detailed reports to you by email.', 'wp-ada-compliance-basic' );
+	echo '<div class="wp-ada-ai-pitch-wrapper" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 28px; margin-bottom: 24px;">';
+
+	echo '<div style="display: flex; align-items: center; gap: 14px; margin-bottom: 20px;">';
+	echo '<div style="background: linear-gradient(135deg, #0073aa 0%, #005177 100%); color: #fff; width: 48px; height: 48px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 24px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);"><i class="fas fa-clock" aria-hidden="true"></i></div>';
+	echo '<div>';
+	echo '<h2 style="margin: 0; font-size: 20px; color: #0f172a; font-weight: 700;">' . esc_html__( 'Automated Background Scans & Password Protection', 'wp-ada-compliance-basic' ) . '</h2>';
+	echo '<p style="margin: 4px 0 0 0; color: #64748b; font-size: 14px;">' . esc_html__( 'Continuous 24/7 accessibility monitoring and protected content scanning in WP ADA Compliance Check Pro.', 'wp-ada-compliance-basic' ) . '</p>';
+	echo '</div>';
+	echo '</div>';
+
+	echo '<p class="adamarketingtext" style="font-size: 14.5px; line-height: 1.6; color: #334155; margin-bottom: 24px;">';
+	esc_html_e( 'Upgrade to WP ADA Compliance Check Pro to unlock automated background scans and password-protected website scanning. Automatically monitor your site for compliance issues while offline, receive detailed email reports, and scan private staging environments or member areas.', 'wp-ada-compliance-basic' );
 	echo '</p>';
-		echo '<h2>';
-		esc_html_e( 'Key options in WP ADA Compliance Pro: ', 'wp-ada-compliance-basic' );
-	echo '</h2>';
-			echo '<p><img src="' . esc_url_raw( plugin_dir_url( __FILE__ ) ) . '/autosettings.png" width="963" height="655" alt="';
-			esc_html_e( 'Automatic Scan Settings such as cron frequency and number of items to scan each cycle.', 'wp-ada-compliance-basic' );
-			echo '"></p>';
-			echo '<p><img src="' . esc_url_raw( plugin_dir_url( __FILE__ ) ) . '/passwordprotected.png" width="952" height="432" alt="';
-			esc_html_e( 'Password Protected Settings include enabling WordPress password and apache basic authentication.', 'wp-ada-compliance-basic' );
-			echo '"></p>';
+
+	echo '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 28px;">';
+
+	echo '<div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">';
+	echo '<div style="color: #0073aa; font-size: 20px; margin-bottom: 8px;"><i class="fas fa-sync" aria-hidden="true"></i></div>';
+	echo '<h3 style="margin: 0 0 8px 0; font-size: 16px; color: #0f172a; font-weight: 600;">' . esc_html__( 'Automated Cron Monitoring', 'wp-ada-compliance-basic' ) . '</h3>';
+	echo '<p style="margin: 0; font-size: 13px; color: #475569; line-height: 1.5;">' . esc_html__( 'Schedules automated background scans at custom intervals to catch new issues as soon as content is published.', 'wp-ada-compliance-basic' ) . '</p>';
+	echo '</div>';
+
+	echo '<div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">';
+	echo '<div style="color: #0073aa; font-size: 20px; margin-bottom: 8px;"><i class="fas fa-envelope" aria-hidden="true"></i></div>';
+	echo '<h3 style="margin: 0 0 8px 0; font-size: 16px; color: #0f172a; font-weight: 600;">' . esc_html__( 'Email Error Notifications', 'wp-ada-compliance-basic' ) . '</h3>';
+	echo '<p style="margin: 0; font-size: 13px; color: #475569; line-height: 1.5;">' . esc_html__( 'Sends immediate or daily digest summary reports directly to your admin or compliance team inbox.', 'wp-ada-compliance-basic' ) . '</p>';
+	echo '</div>';
+
+	echo '<div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">';
+	echo '<div style="color: #0073aa; font-size: 20px; margin-bottom: 8px;"><i class="fas fa-key" aria-hidden="true"></i></div>';
+	echo '<h3 style="margin: 0 0 8px 0; font-size: 16px; color: #0f172a; font-weight: 600;">' . esc_html__( 'Password Protected Scanning', 'wp-ada-compliance-basic' ) . '</h3>';
+	echo '<p style="margin: 0; font-size: 13px; color: #475569; line-height: 1.5;">' . esc_html__( 'Supports WordPress login authentication and Apache Basic Auth to scan private portals, intranets, and staging sites.', 'wp-ada-compliance-basic' ) . '</p>';
+	echo '</div>';
+
+	echo '</div>'; // end grid
+
+	echo '<h2 style="font-size: 18px; color: #0f172a; margin: 24px 0 16px 0; font-weight: 700;">' . esc_html__( 'Automated Scan & Security Settings Previews:', 'wp-ada-compliance-basic' ) . '</h2>';
+	echo '<div style="display: flex; flex-direction: column; gap: 20px; margin-bottom: 28px;">';
+	echo '<div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);"><img src="' . esc_url_raw( plugin_dir_url( __FILE__ ) ) . '/autosettings.png" style="max-width: 100%; height: auto; border-radius: 6px;" alt="' . esc_attr__( 'Automatic Scan Settings', 'wp-ada-compliance-basic' ) . '"></div>';
+	echo '<div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);"><img src="' . esc_url_raw( plugin_dir_url( __FILE__ ) ) . '/passwordprotected.png" style="max-width: 100%; height: auto; border-radius: 6px;" alt="' . esc_attr__( 'Password Protected Settings', 'wp-ada-compliance-basic' ) . '"></div>';
+	echo '</div>';
+
+	echo '<div style="text-align: center; margin-top: 20px;">';
+	echo '<a href="https://www.wpadacompliance.com/wp-ada-compliance-check-plugin/how-do-i-install-the-wp-ada-compliance-plugin/" target="_blank" rel="noopener noreferrer" class="btnwpada btnwpada-wizard" style="font-size: 15px; padding: 12px 28px; display: inline-flex; align-items: center; gap: 8px; text-decoration: none;"><i class="fas fa-rocket" aria-hidden="true"></i> ';
+	esc_html_e( 'Upgrade to Full Version to Unlock Automated Scans', 'wp-ada-compliance-basic' );
+	echo '</a>';
+	echo '</div>';
+
+	echo '</div>'; // end wrapper
 }
 
 
@@ -294,17 +509,15 @@ function wp_ada_compliance_basic_settings_full_scan_post_count() {
  */
 function wp_ada_compliance_basic_scantypetext() {
 	wp_ada_compliance_basic_purge_records();
-		echo '<h2 class="adaRedText"><a href="https://www.wpadacompliance.com/">';
-		esc_html_e( 'Upgrade to the full version ', 'wp-ada-compliance-basic' );
-	echo '</a>';
-	esc_html_e( 'to unlock all the great features of this plugin! ', 'wp-ada-compliance-basic' );
-	echo '</h2>';
-	echo '<p class="ada_compliance_settings_text adaRedText" style="max-width: 800px;">';
-	esc_html_e( 'The basic plugin supports WCAG 2.2 Web Accessibility Standards, which is the current WCAG recommended standard. If your organization requires WCAG 2.1 or Section 508 compliance consider upgrading to the full version.', 'wp-ada-compliance-basic' );
-	echo '</p>';
-	echo '<p class="ada_compliance_settings_text">';
-	esc_html_e( 'Choose the website content to be monitored.', 'wp-ada-compliance-basic' );
-	echo '</p>';
+	echo '<div class="wp-ada-tab-banner" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px; margin-bottom: 24px;">';
+	echo '<div style="display: flex; align-items: center; gap: 14px;">';
+	echo '<div style="background: linear-gradient(135deg, #0073aa 0%, #005177 100%); color: #fff; width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 22px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);"><i class="fas fa-desktop" aria-hidden="true"></i></div>';
+	echo '<div>';
+	echo '<h2 style="margin: 0; font-size: 19px; color: #0f172a; font-weight: 700;">' . esc_html__( 'Content To Monitor', 'wp-ada-compliance-basic' ) . '</h2>';
+	echo '<p style="margin: 4px 0 0 0; color: #64748b; font-size: 13.5px;">' . esc_html__( 'Choose the post types and content evaluated for WCAG 2.2 web accessibility compliance.', 'wp-ada-compliance-basic' ) . '</p>';
+	echo '</div>';
+	echo '</div>';
+	echo '</div>';
 }
 
 /**
@@ -522,8 +735,9 @@ function wp_ada_compliance_basic_settings_attachmenttitles() {
 function wp_ada_compliance_basic_settings_posttypes() {
 	$checked = get_option( 'wp_ada_compliance_basic_posttypes', array( 'page', 'post' ) );
 
+	echo '<div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 20px; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">';
 	echo '<fieldset>';
-	echo '<legend>';
+	echo '<legend style="font-weight: 600; font-size: 15px; color: #0f172a; margin-bottom: 12px;">';
 	esc_html_e( 'Choose the post types to be monitored: (Limited to 15 in the basic version)', 'wp-ada-compliance-basic' );
 	echo '</legend>';
 
@@ -545,15 +759,27 @@ function wp_ada_compliance_basic_settings_posttypes() {
 		}
 	}
 	echo '</fieldset>';
-	echo '<p class="adamarketingtext">';
-	esc_html_e( 'Upgrade to the full version to remove the scan limits and  enable scan options for your entire website. The full version will identify errors in theme files, shortcodes, custom post types, widgets, archives, CSS files, PDF files and other files outside of WordPress that are linked from your website but on the same domain. The full version has no limit on the number of pages or posts that may be scanned. ', 'wp-ada-compliance-basic' );
+	echo '</div>';
+
+	// Pro marketing pitch box matching design system
+	echo '<div class="wp-ada-ai-pitch-wrapper" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 28px; margin-bottom: 24px;">';
+	echo '<h3 style="margin: 0 0 12px 0; font-size: 18px; color: #0f172a; font-weight: 700;">' . esc_html__( 'Unlock Full-Site Monitoring in WP ADA Compliance Check Pro', 'wp-ada-compliance-basic' ) . '</h3>';
+	echo '<p class="adamarketingtext" style="font-size: 14px; line-height: 1.6; color: #334155; margin-bottom: 20px;">';
+	esc_html_e( 'Upgrade to WP ADA Compliance Check Pro to remove the 15-post scan limit and enable full-site accessibility scanning. The Pro version evaluates custom post types, theme templates, widgets, shortcodes, CSS files, PDF documents, taxonomy archives, and external linked files across your entire domain.', 'wp-ada-compliance-basic' );
 	echo '</p>';
-		echo '<h2>';
-		esc_html_e( 'Key options in WP ADA Compliance Pro: ', 'wp-ada-compliance-basic' );
-	echo '</h2>';
-			echo '<p><img src="' . esc_url_raw( plugin_dir_url( __FILE__ ) ) . '/content.png" width="963" height="655" alt="';
-			esc_html_e( 'Content to Monitor Settings, including selection of custom post types, acrives, terms, links, CSS and PDF files.', 'wp-ada-compliance-basic' );
-			echo '"></p>';
+
+	echo '<h4 style="font-size: 16px; color: #0f172a; margin: 20px 0 12px 0; font-weight: 600;">' . esc_html__( 'Content to Monitor Settings Preview in Pro:', 'wp-ada-compliance-basic' ) . '</h4>';
+	echo '<div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); margin-bottom: 20px;">';
+	echo '<img src="' . esc_url_raw( plugin_dir_url( __FILE__ ) ) . '/content.png" style="max-width: 100%; height: auto; border-radius: 6px;" alt="' . esc_attr__( 'Content to Monitor Settings in Pro', 'wp-ada-compliance-basic' ) . '">';
+	echo '</div>';
+
+	echo '<div style="text-align: center; margin-top: 10px;">';
+	echo '<a href="https://www.wpadacompliance.com/wp-ada-compliance-check-plugin/how-do-i-install-the-wp-ada-compliance-plugin/" target="_blank" rel="noopener noreferrer" class="btnwpada btnwpada-wizard" style="font-size: 15px; padding: 12px 28px; display: inline-flex; align-items: center; gap: 8px; text-decoration: none;"><i class="fas fa-rocket" aria-hidden="true"></i> ';
+	esc_html_e( 'Upgrade to Full Version to Unlock Full-Site Scanning', 'wp-ada-compliance-basic' );
+	echo '</a>';
+	echo '</div>';
+
+	echo '</div>'; // end pitch box
 }
 
 /**
@@ -577,6 +803,17 @@ function wp_ada_compliance_basic_settings_scan_rules() {
 	echo '<legend style="font-weight:bold;">';
 	esc_html_e( 'Choose the issues to look for while scanning content on your website.', 'wp-ada-compliance-basic' );
 	echo '</legend>';
+
+	echo '<div class="wp-ada-rules-filter-toolbar">';
+	echo '<label for="wp-ada-rules-search-input"><i class="fas fa-search" aria-hidden="true"></i> ' . esc_html__( 'Filter Scan Rules', 'wp-ada-compliance-basic' ) . '</label>';
+	echo '<input type="search" id="wp-ada-rules-search-input" placeholder="' . esc_attr__( 'Type to filter scan rules...', 'wp-ada-compliance-basic' ) . '" aria-describedby="wp-ada-rules-counter" />';
+	echo '<div class="wp-ada-rules-actions">';
+	echo '<button type="button" class="btnwpada btnwpada-primary wp-ada-rule-preset" data-preset="all">' . esc_html__( 'Select All', 'wp-ada-compliance-basic' ) . '</button> ';
+	echo '<button type="button" class="btnwpada btnwpada-primary wp-ada-rule-preset" data-preset="clear">' . esc_html__( 'Clear All', 'wp-ada-compliance-basic' ) . '</button>';
+	echo '</div>';
+	echo '<span id="wp-ada-rules-counter" class="wp-ada-rules-counter" role="status" aria-live="polite"></span>';
+	echo '</div>';
+
 	echo '<div class="adaReferenceReport">';
 	echo '<p class="wp_ada_error_key">';
 		echo '<i class="fas fa-exclamation-circle" aria-hidden="true"></i> ';
@@ -642,11 +879,8 @@ function wp_ada_compliance_basic_admin_menu() {
 		// settings link.
 		add_submenu_page( 'ada_compliance/compliancereportbasic.php', __( 'Settings', 'wp-ada-compliance-basic' ), __( 'Settings', 'wp-ada-compliance-basic' ), $settingsuser, 'wp-ada-compliance-basic-admin', 'wp_ada_compliance_basic_settings_page' );
 
-		// send report page (hidden from menu).
-		add_submenu_page( '', __( 'Send Report', 'wp-ada-compliance-basic' ), __( 'Send Report', 'wp-ada-compliance-basic' ), 'edit_pages', 'ada_compliance/send-report.php', 'wp_ada_compliance_basic_send_report' );
-
-		// print report page (hidden from menu).
-		add_submenu_page( '', __( 'Print Report', 'wp-ada-compliance-basic' ), __( 'Print Report', 'wp-ada-compliance-basic' ), 'edit_pages', 'ada_compliance/print-report.php', 'wp_ada_compliance_basic_print_report' );
+		// export report page (hidden from menu).
+		add_submenu_page( '', __( 'Export Report', 'wp-ada-compliance-basic' ), __( 'Export Report', 'wp-ada-compliance-basic' ), 'edit_pages', 'ada_compliance/export-report.php', 'wp_ada_compliance_basic_export_report' );
 	}
 }
 /**
@@ -708,47 +942,56 @@ function wp_ada_compliance_basic_options_page() {
 	}
 
 	echo '<div class="wp-ada-compliance-settings-page">';
-	echo '<p>';
+	echo '<h1>' . esc_html__( 'Web Accessibility Settings', 'wp-ada-compliance-basic' ) . '</h1>';
+	echo '<div class="wp-ada-compliance-settings-page-buttonrow">';
 
-	echo '<a href="' . esc_url( get_site_url() ) . '/wp-admin/admin.php?page=ada_compliance/compliancereportbasic.php" class="btnwpada btnwpada-primary"><i class="fas fa-file-alt" aria-hidden="true"></i> ';
+	echo '<a href="' . esc_url( admin_url( 'admin.php?page=ada_compliance/compliancereportbasic.php' ) ) . '" class="btnwpada btnwpada-primary"><i class="fas fa-file-alt" aria-hidden="true"></i> ';
 	esc_html_e( 'View Report', 'wp-ada-compliance-basic' );
 	echo '</a> ';
-	$purgeurl = wp_nonce_url( get_site_url() . '/wp-admin/admin.php?page=wp-ada-compliance-basic-admin&purge=1' );
+	$purgeurl = wp_nonce_url( admin_url( 'admin.php?page=wp-ada-compliance-basic-admin&purge=1' ) );
 	echo '<a href="' . esc_url( $purgeurl ) . '" onclick="return confirm(\'';
-	esc_html_e( 'Are you sure you want to reset all error data?', 'wp-ada-compliance-basic' );
-	echo '\')" onkeypress="return confirm(\'';
 	esc_html_e( 'Are you sure you want to reset all error data?', 'wp-ada-compliance-basic' );
 	echo '\')" class="btnwpada btnwpada-primary"><i class="fas fa-eraser" aria-hidden="true"></i> ';
 	esc_html_e( 'Reset Report Data', 'wp-ada-compliance-basic' );
 	echo '</a> ';
 
-		// reset options.
-		$settingsreseturl = wp_nonce_url( get_site_url() . '/wp-admin/admin.php?page=wp-ada-compliance-basic-admin&reset_settings=1' );
+	// reset options.
+	$settingsreseturl = wp_nonce_url( admin_url( 'admin.php?page=wp-ada-compliance-basic-admin&reset_settings=1' ) );
 	echo '<a href="' . esc_url( $settingsreseturl ) . '" onclick="return confirm(\'';
-	esc_html_e( 'Are you sure you want to reset plugin settings?', 'wp-ada-compliance-basic' );
-	echo '\')" onkeypress="return confirm(\'';
 	esc_html_e( 'Are you sure you want to reset plugin settings?', 'wp-ada-compliance-basic' );
 	echo '\')" class="btnwpada btnwpada-primary"><i class="fas fa-cog" aria-hidden="true"></i> ';
 	esc_html_e( 'Reset Settings', 'wp-ada-compliance-basic' );
 	echo '</a> ';
 
-		echo ' <a href="https://www.wpadacompliance.com/wp-ada-compliance-check-plugin/how-do-i-install-the-wp-ada-compliance-plugin/" class="btnwpada btnwpada-primary" style="background-color: #C91215"><i class="fas fa-key" aria-hidden="true"></i> ';
-		esc_html_e( 'License Key (Install Full Version)', 'wp-ada-compliance-basic' );
-		echo '</a>';
+	echo ' <a href="https://www.wpadacompliance.com/wp-ada-compliance-check-plugin/how-do-i-install-the-wp-ada-compliance-plugin/" target="_blank" rel="noopener noreferrer" class="btnwpada btnwpada-wizard"><i class="fas fa-key" aria-hidden="true"></i> ';
+	esc_html_e( 'Upgrade to Full Version', 'wp-ada-compliance-basic' );
+	echo '</a>';
 
-	echo '</p>';
-			// display system requirement issues and additional setup.
+	echo '</div>';
+
+	// Cross-tab search bar.
+	echo '<div class="wp-ada-settings-search-bar">';
+	echo '<label for="wp-ada-settings-search-input"><i class="fas fa-search" aria-hidden="true"></i> ' . esc_html__( 'Search Settings', 'wp-ada-compliance-basic' ) . '</label>';
+	echo '<input type="search" id="wp-ada-settings-search-input" placeholder="' . esc_attr__( 'Type to filter settings across all tabs...', 'wp-ada-compliance-basic' ) . '" aria-describedby="wp-ada-search-status" />';
+	echo '<span id="wp-ada-search-status" class="screen-reader-text" role="status" aria-live="polite"></span>';
+	echo '</div>';
+
+	// display system requirement issues and additional setup.
 	wp_ada_compliance_basic_check_server_requirements();
 	echo '
 <div>
 <form action="options.php" method="post" id="ada_compliance_options">';
 	settings_fields( 'wp_ada_compliance_basic_options' );
 	wp_ada_compliance_basic_do_settings_sections_tabs( 'wp_ada_compliance_basic' );
-	echo '<input id="adasettsingsave" name="Submit" type="submit" value="';
+	echo '<div class="wp-ada-sticky-savebar">
+	<div class="wp-ada-sticky-savebar-inner">
+	<span class="wp-ada-savebar-status" role="status" aria-live="polite"></span>
+	<input id="adasettsingsave" name="Submit" type="submit" class="button button-primary button-large" value="';
 	esc_html_e( 'Save Changes', 'wp-ada-compliance-basic' );
 	echo '" />
+	</div></div>
 </form></div>';
-	echo '<a id="adascrollbutton" aria-label="Top"></a>';
+	echo '<button type="button" id="adascrollbutton" aria-label="' . esc_attr__( 'Scroll to top', 'wp-ada-compliance-basic' ) . '"><i class="fas fa-chevron-up" aria-hidden="true"></i></button>';
 	echo '</div>';
 }
 /**

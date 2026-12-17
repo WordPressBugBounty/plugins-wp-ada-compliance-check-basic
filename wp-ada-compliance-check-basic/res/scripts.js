@@ -623,4 +623,172 @@ jQuery(document).on("keydown", function (e) {
 
 });
 
+  // Cross-tab settings search
+  $('#wp-ada-settings-search-input').on('input', function () {
+    var query = $(this).val().toLowerCase().trim();
+    var matchCount = 0;
+    if (query.length > 0) {
+      $('#abb-tabs .form-table > div').each(function () {
+        var text = $(this).text().toLowerCase();
+        if (text.indexOf(query) !== -1) {
+          $(this).show();
+          matchCount++;
+        } else {
+          $(this).hide();
+        }
+      });
+      $('#wp-ada-search-status').text(matchCount + ' matching settings found.');
+    } else {
+      $('#abb-tabs .form-table > div').show();
+      $('#wp-ada-search-status').text('');
+    }
+  });
+
+  // Scan rules search and preset buttons
+  $('#wp-ada-rules-search-input').on('input', function () {
+    var query = $(this).val().toLowerCase().trim();
+    var visible = 0;
+    $('.adaReferenceReport .adaReference').each(function () {
+      var text = $(this).text().toLowerCase();
+      if (!query || text.indexOf(query) !== -1) {
+        $(this).show();
+        visible++;
+      } else {
+        $(this).hide();
+      }
+    });
+    $('#wp-ada-rules-counter').text(visible + ' rules shown.');
+  });
+
+  $('.wp-ada-rule-preset').on('click', function () {
+    var preset = $(this).data('preset');
+    if (preset === 'all') {
+      $('.wp_ada_scan_rules').prop('checked', true);
+    } else if (preset === 'clear') {
+      $('.wp_ada_scan_rules').prop('checked', false);
+    }
+    $('#ada_compliance_options :input').first().trigger('change');
+  });
+
+  // Copy Code Button in View Code modal
+  $('body').on('click', '.wp-ada-copy-code-btn', function (e) {
+    e.preventDefault();
+    var targetId = $(this).data('copy-target');
+    var codeText = $('#' + targetId).text();
+    var $status = $(this).next('.wp-ada-copy-status');
+    var $btn = $(this);
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(codeText).then(function () {
+        $status.text('Code copied!').css('color', '#146c43');
+        $btn.focus();
+        setTimeout(function () { $status.text(''); }, 3000);
+      });
+    } else {
+      var $temp = $('<textarea>').val(codeText).appendTo('body').select();
+      document.execCommand('copy');
+      $temp.remove();
+      $status.text('Code copied!').css('color', '#146c43');
+      $btn.focus();
+      setTimeout(function () { $status.text(''); }, 3000);
+    }
+  });
+
+  // Reference report search & severity filtering
+  var refSeverity = 'all';
+  function filterRefGuidelines() {
+    var query = $('#wp-ada-ref-search').val().toLowerCase().trim();
+    var matchCount = 0;
+    var totalCount = $('.adaReferenceReport .adaReference').length;
+    $('.adaReferenceReport .adaReference').each(function () {
+      var text = $(this).text().toLowerCase();
+      var itemSev = $(this).attr('data-severity');
+      var matchesQuery = (!query || text.indexOf(query) !== -1);
+      var matchesSev = (refSeverity === 'all' || itemSev === refSeverity);
+
+      if (matchesQuery && matchesSev) {
+        $(this).show();
+        matchCount++;
+      } else {
+        $(this).hide();
+      }
+    });
+
+    if (matchCount === 0) {
+      $('#wp-ada-ref-status').text('No guidelines found matching your filter criteria.');
+    } else {
+      $('#wp-ada-ref-status').text('Showing ' + matchCount + ' of ' + totalCount + ' guidelines.');
+    }
+  }
+
+  $(document).on('input search keyup change', '#wp-ada-ref-search', filterRefGuidelines);
+
+  $(document).on('click', '.wp-ada-ref-filter-btn', function () {
+    $('.wp-ada-ref-filter-btn').removeClass('active btnwpada-primary').attr('aria-pressed', 'false');
+    $(this).addClass('active btnwpada-primary').attr('aria-pressed', 'true');
+    refSeverity = $(this).attr('data-severity');
+    filterRefGuidelines();
+  });
+
+  if ($('#wp-ada-ref-search').length) {
+    filterRefGuidelines();
+  }
+
+  // Persist 30-day dismissal for native admin notices and monthly Pro promo modal
+  function wpAdaBasicPersistDismissal(noticeKey) {
+    if (!noticeKey || typeof wpadacompliancebasicVariables === 'undefined' || !wpadacompliancebasicVariables.ajaxurl || !wpadacompliancebasicVariables.dismissnonce) {
+      return;
+    }
+    $.post(wpadacompliancebasicVariables.ajaxurl, {
+      action: 'wp_ada_basic_dismiss_notice',
+      notice_key: noticeKey,
+      nonce: wpadacompliancebasicVariables.dismissnonce
+    });
+  }
+
+  $(document).on('click', '.wp-ada-basic-dismissible-notice .notice-dismiss', function () {
+    var noticeKey = $(this).closest('.wp-ada-basic-dismissible-notice').attr('data-wp-ada-dismissible');
+    wpAdaBasicPersistDismissal(noticeKey);
+  });
+
+  var $proPromoModal = $('#wp-ada-basic-pro-promo-modal');
+  if ($proPromoModal.length) {
+    var proPromoPrevFocus = document.activeElement;
+    var proPromoDismissed = false;
+
+    function closeProPromoModal() {
+      if (proPromoDismissed) {
+        return;
+      }
+      proPromoDismissed = true;
+      $proPromoModal.hide();
+      wpAdaBasicPersistDismissal($proPromoModal.attr('data-notice-key'));
+      if (proPromoPrevFocus && typeof proPromoPrevFocus.focus === 'function' && $.contains(document, proPromoPrevFocus)) {
+        proPromoPrevFocus.focus();
+      }
+    }
+
+    $proPromoModal.show();
+    $proPromoModal.find('.wp-ada-compliance-modal-close').focus();
+
+    $proPromoModal.on('click', '.wp-ada-pro-promo-dismiss', function (e) {
+      e.preventDefault();
+      closeProPromoModal();
+    });
+
+    $proPromoModal.on('click', function (e) {
+      if (e.target === this) {
+        closeProPromoModal();
+      }
+    });
+
+    $(document).on('keydown.wpAdaProPromo', function (e) {
+      if (e.key === 'Escape' && $proPromoModal.is(':visible')) {
+        e.preventDefault();
+        closeProPromoModal();
+        $(document).off('keydown.wpAdaProPromo');
+      }
+    });
+  }
+
 });

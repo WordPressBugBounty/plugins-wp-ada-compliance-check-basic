@@ -197,7 +197,7 @@ li span.wpda-compliance-score-description{
   font-size: 120%;
 }
 .wp_ada_compliance_notices {
-  font-size: 120%;
+  font-size: 90%;
 }
 .wp_ada_form .wp-ada-compliance-filters {
   float: right !important;
@@ -258,17 +258,24 @@ li span.wpda-compliance-score-description{
 .wp_ada_compliance_notice_container {
   font-weight: bold;
   color: #005700;
-  margin-bottom: 10px;
-  padding: 5px;
-  padding-left: 10px;
+  margin-bottom: 0;
+  padding: 16px 20px;
 
   position: fixed;
-  top: 20px;
-  right: 150px;
+  top: 50px !important;
+  bottom: auto !important;
+  right: 20px !important;
+  height: auto !important;
+  max-height: 80vh !important;
+  overflow-y: auto;
   z-index: 100000;
-  width: 500px;
+  width: 400px;
+  max-width: calc(100vw - 40px);
   background-color: #fff;
-  border: 1px solid #005700;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.15);
+  box-sizing: border-box;
 }
 
 .wp_ada_compliance_notices p {
@@ -475,6 +482,14 @@ margin-left: 25px;
   text-align: left;
   font-family: system-ui, -apple-system, sans-serif;
   font-size: 0.875rem;          
+}
+
+.wp_ada_compliance_report h1,
+.wp_ada_compliance_basic_report h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 15px 0 20px 0;
 }
 
 /* Distinct Header Styles */
@@ -710,7 +725,10 @@ padding-top: 10px;
   text-decoration: none;
   font-weight: bold;
 }
-
+.accessibot-help-btn{
+  margin-left: 10px !important;
+  line-height: 2.0em !important;
+}
 .btnwpada-success:hover {
   color: #eee !important;
 }
@@ -762,8 +780,7 @@ padding-top: 10px;
 .wp_ada_summary {
   /* Layout & Distribution */
   display: flex;
-
-  justify-content: flex-start;  /* Keeps summary elements side-by-side */
+    justify-content: flex-start;  /* Keeps summary elements side-by-side */
   gap: 16px;                    /* Clean modern separation between inner items */
   white-space: nowrap;
   max-width:98%;
@@ -861,8 +878,9 @@ padding-top: 10px;
   float: left;
   list-style: none;
   border: 0px;
-  border-right: 1px solid #eee;
+  border-right: 1px solid #cbd5e1;
   margin-left: 10px;
+  padding-right: 20px;
 }
 
 .wp_ada_dashboard_widget .wp_ada_summary_left {
@@ -871,7 +889,7 @@ padding-top: 10px;
 }
 .wp_ada_summary_right {
   display: inline-block;
-  margin-top: 30px;
+  margin-top: 10px;
   margin-left: 20px;
   width: 65%;
 }
@@ -1303,52 +1321,1066 @@ a i.fa-external-link {
   }
 }
 
-/* add settings scroll button */
-#adascrollbutton,
-#adasettsingsave {
-  display: inline-block;
-  background-color: #2f6fa7;
-  color: #fff;
-  width: 50px;
-  height: 50px;
-  text-align: center;
-  border-radius: 4px;
-  margin: 0px;
-  position: fixed;
-  bottom: 5px;
-  right: 0px;
-  transition: background-color 0.3s;
-  z-index: 1000;
+/* ==========================================================================
+   WP ADA COMPLIANCE MODERN UI DESIGN SYSTEM STYLES (WCAG 2.2 AA COMPLIANT)
+   ========================================================================== */
+
+/* Global focus visible outline */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #005a87 !important;
+  outline-offset: 2px !important;
 }
-.adasavemessage {
-  display: none;
-  margin-left: 20px;
-  color: #fff;
-  background-color: #b81b1e;
-  padding: 5px;
+
+/* Header Action Toolbar */
+.wp-ada-compliance-settings-page-buttonrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 20px;
+  margin-top: 15px;
 }
-#adasettsingsave {
-  top: 40%;
-  width: 120px;
-  right: 10%;
-  font-weight: bold;
-}
-#adascrollbutton:hover,
-#adasettsingsave:hover {
+
+.btnwpada {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+  height: 40px;
+  min-height: 40px;
+  padding: 0 16px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  border-radius: 6px;
+  text-decoration: none;
   cursor: pointer;
-  background-color: #333;
+  transition: all 0.2s ease-in-out;
 }
-#adascrollbutton:active,
-#adasettsingsave:active {
-  background-color: #555;
+
+.btnwpada-primary {
+  background-color: #1d5c8f;
+  border: 1px solid #15466e;
+  color: #ffffff !important;
+}
+
+.btnwpada-primary:hover,
+.btnwpada-primary:focus {
+  background-color: #15466e;
+  border-color: #0f324f;
+  color: #ffffff !important;
+}
+
+/* CTA Wizard / Upgrade Emerald Button */
+.btnwpada-wizard {
+  background-color: #146c43 !important;
+  border: 1px solid #0f5132 !important;
+  color: #ffffff !important;
+  font-weight: 700;
+}
+
+.btnwpada-wizard:hover,
+.btnwpada-wizard:focus {
+  background-color: #0f5132 !important;
+  border-color: #0a3622 !important;
+  color: #ffffff !important;
+}
+
+/* Cross-Tab Settings Search Bar */
+.wp-ada-settings-search-bar {
+  background: #ffffff;
+  border: 1px solid #c3c4c7;
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.wp-ada-settings-search-bar label {
+  display: block;
+  font-weight: 700;
+  font-size: 14px;
+  color: #1d2327;
+  margin-bottom: 8px;
+}
+
+.wp-ada-settings-search-bar input[type="search"] {
+  width: 100%;
+  max-width: 600px;
+  height: 40px;
+  padding: 0 14px;
+  font-size: 14px;
+  border: 1px solid #8c8f94;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #1d2327;
+}
+
+/* Rules Filter Toolbar */
+.wp-ada-rules-filter-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+}
+
+.wp-ada-rules-filter-toolbar label {
+  font-weight: 700;
+  font-size: 14px;
+  color: #1e293b;
+}
+
+.wp-ada-rules-filter-toolbar input[type="search"] {
+  height: 36px;
+  padding: 0 12px;
+  font-size: 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  min-width: 240px;
+}
+
+.wp-ada-rules-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.wp-ada-rules-counter {
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+  margin-left: auto;
+}
+
+/* Tabs Styling - White Inactive Tabs */
+#abb-tabs .ui-tabs-nav,
+#ada_compliance_options .ui-tabs-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  border-bottom: 2px solid #1d5c8f;
+  margin-bottom: 20px;
+  padding: 0;
+  list-style: none;
+}
+
+#abb-tabs .ui-tabs-nav li,
+#ada_compliance_options .ui-tabs-nav li {
+  margin: 0;
+  padding: 0;
+  border: 1px solid #c3c4c7;
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  background-color: #ffffff;
+}
+
+#abb-tabs .ui-tabs-nav li a,
+#ada_compliance_options .ui-tabs-nav li a {
+  display: block;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1d2327;
+  text-decoration: none;
+  border-radius: 6px 6px 0 0;
+  transition: all 0.15s ease-in-out;
+}
+
+#abb-tabs .ui-tabs-nav li:hover a,
+#ada_compliance_options .ui-tabs-nav li:hover a {
+  background-color: #e6f0fa;
+  color: #1d5c8f;
+}
+
+#abb-tabs .ui-tabs-nav li.ui-tabs-active,
+#abb-tabs .ui-tabs-nav li.ui-state-active,
+#ada_compliance_options .ui-tabs-nav li.ui-tabs-active {
+  background-color: #1d5c8f;
+  border-color: #1d5c8f;
+}
+
+#abb-tabs .ui-tabs-nav li.ui-tabs-active a,
+#abb-tabs .ui-tabs-nav li.ui-state-active a,
+#ada_compliance_options .ui-tabs-nav li.ui-tabs-active a {
+  color: #ffffff !important;
+  background-color: #1d5c8f !important;
+}
+
+/* Sticky Bottom Save Bar */
+.wp-ada-sticky-savebar {
+  position: sticky;
+  bottom: 0;
+  background: #ffffff;
+  border-top: 1px solid #cbd5e1;
+  padding: 14px 20px;
+  margin-top: 24px;
+  margin-left: -20px;
+  margin-right: -20px;
+  z-index: 100;
+  box-shadow: 0 -4px 12px rgba(15, 23, 42, 0.06);
+}
+
+.wp-ada-sticky-savebar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Reference Cards & Soft Headers */
+.adaReferenceReport .adaReference {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin-bottom: 12px;
+  transition: background-color 0.15s ease-in-out;
+}
+
+.adaReferenceReport .adaReference:hover {
+  background-color: #f8fafc;
+}
+
+/* Floating Scan Toast */
+.wp_ada_compliance_notice_container {
+  position: fixed !important;
+  top: 50px !important;
+  bottom: auto !important;
+  right: 20px !important;
+  width: 400px !important;
+  max-width: calc(100vw - 40px) !important;
+  height: auto !important;
+  max-height: 80vh !important;
+  overflow-y: auto;
+  z-index: 99999 !important;
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.15) !important;
+  padding: 16px 20px !important;
+  box-sizing: border-box !important;
+}
+
+/* Scroll to Top Button */
+#adascrollbutton {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: #1d5c8f;
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: background-color 0.2s ease;
+}
+
+#adascrollbutton:hover {
+  background-color: #15466e;
 }
 
 #adascrollbutton::after {
-  content: "\f077";
-  font-family: FontAwesome;
-  font-weight: normal;
-  font-style: normal;
-  font-size: 2em;
-  line-height: 50px;
-  color: #fff;
+  content: none;
+}
+
+/* Dashboard Widget Fix */
+.postbox li.wp_ada_light {
+  width: auto;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* ==========================================================
+   REPORT DESIGN SYSTEM (MATCHING PRO EXACTLY)
+   ========================================================== */
+
+/* [1] Filter & Summary Cards: Uniform neutral borders + soft tinted header/inputs */
+.wp_ada_summary {
+  border: 1px solid #e2e8f0;
+  margin-bottom: 24px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05),
+              0 2px 4px -1px rgba(0, 0, 0, 0.03);
+}
+
+.wp_ada_summary h2.wp_ada_summary_header {
+  background-color: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 6px 10px;
+  margin-bottom: 10px;
+  font-size: 1rem;
+  color: #1e293b;
+}
+
+.wp_ada_form {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background-color: #ffffff;
+  padding: 16px 20px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05),
+              0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  margin-bottom: 24px;
+}
+
+.wp_ada_form input[type="search"],
+.wp_ada_form input[type="text"],
+.wp_ada_form input[type="date"],
+.wp_ada_form select {
+  margin-top: 6px;
+  margin-bottom: 16px;
+  padding: 4px 10px;
+  min-height: 32px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: #f8fafc;
+  font-size: 0.95rem;
+  color: #334155;
+  transition: all 0.2s ease-in-out;
+  box-sizing: border-box;
+}
+
+.wp_ada_form .wp-ada-filter-row {
+  padding: 0 20px 6px 0;
+}
+
+/* Integrated Pro Upgrade Strip inside Filter Card (Basic) */
+.wp-ada-basic-promo-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin: 0 0 16px 0;
+  padding: 10px 14px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.wp-ada-basic-promo-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.wp-ada-basic-promo-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background-color: #e6f0fa;
+  border: 1px solid #bfdbfe;
+  color: #1d5c8f;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.wp-ada-basic-promo-text {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #334155;
+}
+
+.wp-ada-basic-promo-text strong {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.wp-ada-basic-promo-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-shrink: 0;
+  min-height: 34px;
+  padding: 6px 14px;
+  background-color: #ffffff;
+  border: 1px solid #1d5c8f;
+  border-radius: 6px;
+  color: #1d5c8f;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  box-sizing: border-box;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.wp-ada-basic-promo-cta:hover {
+  background-color: #eef4fb;
+  border-color: #15466e;
+  color: #15466e;
+  text-decoration: none;
+}
+
+.wp-ada-basic-promo-cta:focus-visible {
+  outline: 3px solid #005a87;
+  outline-offset: 2px;
+  color: #15466e;
+}
+
+@media only screen and (max-width: 600px) {
+  .wp-ada-basic-promo-content {
+    align-items: flex-start;
+  }
+
+  .wp-ada-basic-promo-cta {
+    width: 100%;
+  }
+}
+
+@media print {
+  .wp-ada-basic-promo-bar {
+    display: none !important;
+  }
+}
+
+/* [2] Summary Toggle: Modern button matching Pro */
+.wp_ada_compliance_report .summary-dismiss,
+.wp_ada_compliance_basic_report .summary-dismiss {
+  border: 1px solid #94a3b8;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #1e293b;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 6px 12px;
+  min-height: 32px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.wp_ada_compliance_report .summary-dismiss:hover,
+.wp_ada_compliance_basic_report .summary-dismiss:hover {
+  background-color: #eef4fb;
+  border-color: #0073aa;
+  color: #005a87;
+}
+
+.wp_ada_compliance_report .summary-dismiss:focus-visible,
+.wp_ada_compliance_basic_report .summary-dismiss:focus-visible {
+  outline: 3px solid #005a87;
+  outline-offset: 2px;
+}
+
+/* [3] Report Action Toolbar: Clean flex alignment + uniform button height */
+.wp-ada-compliance-buttns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  max-width: 98%;
+  margin: 0 0 14px 0;
+  min-height: 40px;
+}
+
+.wp-ada-compliance-buttns .ada_report_options {
+  float: none;
+  margin-left: auto;
+  margin-right: 0;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.wp-ada-compliance-buttns .btnwpada {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  min-height: 38px;
+  padding: 0 14px;
+  margin: 0 !important;
+  border-radius: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1;
+  box-sizing: border-box;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+.wp-ada-compliance-buttns a.startscan.btnwpada-primary {
+  background-color: #146c43;
+  border-color: #0f5132;
+  color: #ffffff;
+}
+
+.wp-ada-compliance-buttns a.startscan.btnwpada-primary:hover {
+  background-color: #0f5132;
+  border-color: #0a3622;
+}
+
+.wp-ada-compliance-buttns .btnwpada:focus-visible {
+  outline: 3px solid #005a87;
+  outline-offset: 2px;
+}
+
+/* [4] Pagination: Subtle 6px card-matched page links */
+.wp-ada-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin: 12px 0;
+}
+
+.wp-ada-pagination .page-numbers {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  min-height: 30px;
+  padding: 2px 9px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #334155;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  box-sizing: border-box;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.wp-ada-pagination a.page-numbers:hover {
+  background-color: #eef4fb;
+  border-color: #0073aa;
+  color: #005a87;
+}
+
+.wp-ada-pagination span.page-numbers.current {
+  background-color: #0073aa;
+  border-color: #0073aa;
+  color: #ffffff;
+}
+
+.wp-ada-pagination span.page-numbers.dots {
+  border-color: transparent;
+  background-color: transparent;
+}
+
+/* [5] Reference & Guidelines Page */
+.adaReferenceReport {
+  background-color: transparent;
+  padding: 0;
+  max-width: 98%;
+}
+
+.adaReferenceReport .wp-ada-ref-controls {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin: 14px 0 18px 0 !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05),
+              0 2px 4px -1px rgba(0, 0, 0, 0.03);
+}
+
+.adaReferenceReport .wp-ada-ref-controls .wp_ada_label {
+  margin-left: 0;
+  color: #1e293b;
+}
+
+.adaReferenceReport .wp-ada-ref-controls input[type="search"] {
+  padding: 5px 10px;
+  min-height: 34px;
+  border: 1px solid #94a3b8;
+  border-radius: 6px;
+  background-color: #f8fafc;
+  color: #1e293b;
+}
+
+.adaReferenceReport .wp-ada-ref-filter-btn {
+  min-height: 34px;
+  padding: 6px 12px;
+  border: 1px solid #94a3b8;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #1e293b;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.adaReferenceReport .wp-ada-ref-filter-btn.btnwpada-primary {
+  background-color: #0073aa;
+  border-color: #005a87;
+  color: #ffffff;
+}
+
+.adaReferenceReport .wp_ada_error_key {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: #1e293b;
+}
+
+.adaReferenceReport .adaReference {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  margin: 0 0 10px 0;
+  padding: 12px 16px;
+  color: #1e293b;
+  line-height: 1.5;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.adaReferenceReport .adaReference:hover {
+  background-color: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+@media only screen and (max-width: 768px) {
+  .wp-ada-compliance-buttns .ada_report_options {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+
+/* [6] Ask AI Preview & Marketing Modal (Basic) */
+.wp-ada-basic-ask-ai-modal .wp-ada-compliance-modal-inner {
+  top: 5vh;
+  width: min(760px, calc(100vw - 32px));
+  max-width: 760px;
+  min-height: 0;
+  max-height: 90vh;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  background-color: #ffffff;
+  color: #1e293b;
+  box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.28);
+  cursor: default;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.wp-ada-basic-ask-ai-modal .wp-ada-compliance-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  margin: 0;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  color: #1e293b;
+  font-size: 16px;
+  text-decoration: none;
+  box-sizing: border-box;
+  z-index: 2000000010;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.wp-ada-basic-ask-ai-modal .wp-ada-compliance-modal-close:hover {
+  background-color: #e2e8f0;
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+.wp-ada-basic-ask-ai-modal .wp-ada-compliance-modal-close:focus-visible,
+.wp-ada-basic-ask-ai-modal a:focus-visible {
+  outline: 3px solid #005a87;
+  outline-offset: 2px;
+}
+
+.wp-ada-ai-modal-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 58px 16px 24px;
+  background-color: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  flex-shrink: 0;
+}
+
+.wp-ada-ai-modal-icon {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #1d5c8f 0%, #005177 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.12);
+}
+
+.wp-ada-ai-modal-heading-group {
+  min-width: 0;
+}
+
+.wp-ada-ai-modal-title {
+  margin: 0 !important;
+  font-size: 18px !important;
+  line-height: 1.3 !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+}
+
+.wp-ada-ai-modal-subtitle {
+  margin: 4px 0 0 0 !important;
+  font-size: 13px !important;
+  line-height: 1.45 !important;
+  color: #475569 !important;
+}
+
+.wp-ada-basic-ask-ai-modal .accessibot-ai-modal-body {
+  padding: 20px 24px 24px 24px;
+  overflow-y: auto;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.wp-ada-ai-example-card {
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.wp-ada-ai-example-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background-color: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.wp-ada-ai-example-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background-color: #e6f0fa;
+  border: 1px solid #bfdbfe;
+  color: #1d5c8f;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.wp-ada-ai-example-issue {
+  margin: 0 !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  line-height: 1.35 !important;
+}
+
+.wp-ada-ai-example-content {
+  padding: 16px;
+}
+
+.wp-ada-ai-response-heading {
+  margin: 14px 0 6px 0 !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  line-height: 1.35 !important;
+}
+
+.wp-ada-ai-example-content > .wp-ada-ai-response-heading:first-child {
+  margin-top: 0 !important;
+}
+
+.wp-ada-ai-response-text {
+  margin: 0 0 10px 0 !important;
+  font-size: 13px !important;
+  line-height: 1.55 !important;
+  color: #334155 !important;
+}
+
+.wp-ada-ai-code-block {
+  margin: 6px 0 12px 0 !important;
+  padding: 11px 14px !important;
+  background-color: #0f172a !important;
+  color: #e2e8f0 !important;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-family: Consolas, Monaco, "Courier New", monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.wp-ada-ai-code-block code {
+  background: transparent !important;
+  color: inherit !important;
+  padding: 0 !important;
+  border: none !important;
+  font-size: inherit !important;
+}
+
+.wp-ada-ai-guidance-list {
+  margin: 4px 0 14px 18px !important;
+  padding: 0 !important;
+  list-style: disc !important;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #334155;
+}
+
+.wp-ada-ai-guidance-list li {
+  margin-bottom: 5px;
+}
+
+.wp-ada-ai-fix-preview {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 14px;
+  background-color: #f0fdf4;
+  border: 1px solid #86efac;
+  border-radius: 8px;
+}
+
+.wp-ada-ai-fix-preview-copy {
+  flex: 1 1 260px;
+}
+
+.wp-ada-ai-fix-preview-title {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #166534;
+  margin-bottom: 2px;
+}
+
+.wp-ada-ai-fix-preview-desc {
+  display: block;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #166534;
+}
+
+.wp-ada-ai-fix-preview-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 6px;
+  background-color: #146c43;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.wp-ada-ai-pitch-card {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+
+.wp-ada-ai-pitch-title {
+  margin: 0 0 8px 0 !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  line-height: 1.35 !important;
+}
+
+.wp-ada-ai-pitch-text {
+  margin: 0 0 14px 0 !important;
+  font-size: 13.5px !important;
+  line-height: 1.55 !important;
+  color: #334155 !important;
+}
+
+.wp-ada-ai-pitch-features {
+  margin: 0 0 18px 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.wp-ada-ai-pitch-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #334155;
+  margin: 0;
+}
+
+.wp-ada-ai-pitch-features li i {
+  color: #1d5c8f;
+  font-size: 14px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.wp-ada-ai-pitch-features li strong {
+  color: #0f172a;
+}
+
+.wp-ada-ai-pitch-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.wp-ada-ai-cta-primary,
+.wp-ada-ai-cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.wp-ada-ai-cta-primary {
+  background-color: #146c43;
+  border: 1px solid #0f5132;
+  color: #ffffff !important;
+}
+
+.wp-ada-ai-cta-primary:hover {
+  background-color: #0f5132;
+  border-color: #0a3622;
+  color: #ffffff !important;
+}
+
+.wp-ada-ai-cta-secondary {
+  background-color: #ffffff;
+  border: 1px solid #1d5c8f;
+  color: #1d5c8f !important;
+}
+
+.wp-ada-ai-cta-secondary:hover {
+  background-color: #eef4fb;
+  border-color: #15466e;
+  color: #15466e !important;
+}
+
+@media only screen and (max-width: 600px) {
+  .wp-ada-ai-modal-header {
+    padding: 14px 52px 14px 16px;
+  }
+
+  .wp-ada-basic-ask-ai-modal .accessibot-ai-modal-body {
+    padding: 16px;
+  }
+
+  .wp-ada-ai-cta-primary,
+  .wp-ada-ai-cta-secondary,
+  .wp-ada-pro-promo-later-btn {
+    width: 100%;
+  }
+}
+
+/* [7] Monthly Pro & AI Features Modal */
+.wp-ada-basic-pro-promo-modal .wp-ada-ai-example-badge {
+  display: inline-block;
+  margin-bottom: 6px;
+}
+
+.wp-ada-pro-promo-core-card .wp-ada-ai-example-content {
+  padding: 14px 16px;
+}
+
+.wp-ada-pro-promo-features {
+  margin-bottom: 0 !important;
+}
+
+.wp-ada-pro-promo-actions {
+  margin-top: 2px;
+}
+
+.wp-ada-pro-promo-later-btn {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.wp-ada-pro-promo-later-btn:hover {
+  background-color: #f1f5f9;
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+.wp-ada-pro-promo-later-btn:focus-visible {
+  outline: 3px solid #005a87;
+  outline-offset: 2px;
 }

@@ -23,7 +23,7 @@ function wp_ada_compliance_basic_dashboard_widgets() {
 function wp_ada_compliance_basic_dashboard_stats() {
 	echo '<div class="wp_ada_dashboard_widget">';
 	wp_ada_compliance_basic_dashboard_summary();
-	echo '<p style="text-align:center; clear:both;"><a href="' . esc_url( get_site_url() ) . '/wp-admin/admin.php?page=ada_compliance/compliancereportbasic.php" class="btnwpada btnwpada-primary">';
+	echo '<p style="text-align:center; clear:both;"><a href="' . esc_url( admin_url( 'admin.php?page=ada_compliance/compliancereportbasic.php' ) ) . '" class="btnwpada btnwpada-primary">';
 	esc_html_e( 'View Report', 'wp-ada-compliance-basic' );
 	echo '</a></p>';
 	echo '</div>';
@@ -144,7 +144,7 @@ function wp_ada_compliance_basic_dashboard_summary() {
 	//echo '<span class="adaRedText">' . esc_html__( ' Your WP ADA Compliance Check accessibility score is: NOT RATED (Upgrade to the full version to unlock your rating) - ', 'wp-ada-compliance-basic' ) . '</span>';
 	//echo '' . esc_html__( 'The Accessibility Score is a rating between 0-100 that indicates the page or websites level of compliance with WGAG standards. In deriving this score the number of possible errors, number of actual errors and the severity of each error were considered. A higher score means fewer/less severe issues. A score in the 90 to 100 range may indicate that the website meets most WCAG criteria and is highly accessible. Screen reader testing and manual audits should be conducted to ensure compliance.', 'wp-ada-compliance-basic' );
 	//echo '</span></span>';
-	echo '<i class="fas fa-circle"></i><span>';
+	echo '<i class="fas fa-circle" aria-hidden="true"></i><span>';
 	echo esc_html( $percentdisplay );
 	esc_html_e( '% of your site has issues ', 'wp-ada-compliance-basic' );
 	echo '</span><br />';

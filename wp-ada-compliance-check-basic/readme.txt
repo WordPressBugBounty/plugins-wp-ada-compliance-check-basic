@@ -3,9 +3,9 @@ Contributors: seshelby
 Donate link: https://www.wpadacompliance.com/
 Tags: accessibility, ada, section 508, classicpress, accessability, ada compliance, web accessibility, usability, wcag 
 Requires at least: 4.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 5.5
-Stable tag: 3.1.11
+Stable tag: 3.2.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,15 +19,20 @@ WP ADA Compliance Check is a comprehensive web accessibility solution designed t
 **ClassicPress Compatible**
 **Divi Compatible**
 
+**Basic vs. PRO at a glance:**
+* **Scan Coverage:** Up to 15 posts/pages (Basic) → Unlimited full-site + theme, widget, & linked-page scans (PRO)
+* **Checks & Fixes:** 52 accessibility checks (Basic) → 83 checks + automatic issue correction (PRO)
+* **Reporting:** Landscape PDF export (Basic) → White-label PDF, Excel (XLSX), CSV, & scheduled email reports (PRO)
+
 **[PRO]**  Scans the entire website: posts, pages, custom post types, theme files, widgets, shortcodes, custom fields, terms, menus, excerpts, archives, iframes, PDF files, css files and even linked pages.
 **[PRO]**  Many issues are corrected automatically, saving you time and money.
 **[PRO]**  Includes many WordPress improvements and time saving features.
 **[PRO]**  Includes a web accessibility widget to enhance the accessibility of the website.
-**[PRO]**  Reports may be printed, emailed or exported in Excel format and include references and easy to follow instructions.
-**[PRO]** Identifies untagged PDF files.
+**[PRO]** Export reports in **Excel (XLSX), CSV, and PDF** formats, schedule automated email reports, and include detailed references and step-by-step remediation instructions.
+**[PRO]** Deep-scans PDFs for accessibility issues (including untagged documents) and provides tools to remediate PDFs or convert them to accessible HTML.
 **[PRO]** Integrates with our free HTML Validation plugin to pinpoint HTML validation errors that result in inaccessible web pages.
 **[PRO]** Includes 83 accessibility checks, many that are not available in the free version (the free version currently has 52 checks).
-**[PRO]** Agency white labeling allows you to give clients a premium experience while keeping your agency front and center.
+**[PRO]** Agency white labeling lets you brand PDF and email reports with your own logo—giving clients a polished, agency-first experience.
 **[PRO]** Stops inaccessible content by blocking the publication of posts or pages that fail accessibility checks before they go live.
 
 [Visit our website to learn more about the features included in the PRO version.](https://www.wpadacompliance.com/) 
@@ -95,6 +100,18 @@ Yes, the WP ADA Compliance Plugin has been tested to work with ClassicPress.
 1. Links to the WAVE Web Accessibility Evaluation tool can be used to browse your website to identify potential problems in your theme files.
 
 == Changelog ==
+= 3.2.0.2 =
+1. Fixed PDF export excluding records with ignore status 2 when viewing current issues
+
+= 3.2.0.1 =
+1. corrected small font size on summary stats
+1. Fixed PDF export returning empty data by querying the correct database table
+
+= 3.2.0 =
+1. Added button to Ask Ai for guidance
+1. Added PDF report and removed outdated print report
+1. Implemented sleek new design
+
 = 3.1.11 =
 1. Redesigned interface with Font Awesome 7 support
 

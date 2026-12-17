@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WP ADA Compliance Check Basic
  * Description: Comply with SECTION 508 and WC3/WCAG Web Accessibility Standards. This easy to use plugin evaluates pages for the most common issues as they are published. Upgrade to the full version to unlock all the great features including complete scans of your website pages, posts, media library images and custom post types.
- * Version: 3.1.11
+ * Version: 3.2.0.2
  * Plugin URI: https://wordpress.org/plugins/wp-ada-compliance-check-basic/
  * Author: AlumniOnline Web Services LLC
  * Author URI: https://www.wpadacompliance.com/
@@ -61,17 +61,16 @@ require plugin_dir_path( __FILE__ ) . 'res/content_posts.php';
 require plugin_dir_path( __FILE__ ) . 'res/elementor_editor.php';
 require plugin_dir_path( __FILE__ ) . 'res/beaverbuilder_editor.php';
 require plugin_dir_path( __FILE__ ) . 'res/block-editor.php';
-require plugin_dir_path( __FILE__ ) . 'res/vendor/persist-admin-notices-dismissal/persist-admin-notices-dismissal.php';
 
 /**
  * FILTERS AND ACTIONS
  */
 
-add_action( 'admin_init', array( 'PAnD', 'init' ) ); // load persistent admin notices.
 add_action( 'admin_enqueue_scripts', 'wp_ada_compliance_basic_admin_scripts' ); // import admin css file.
 add_action( 'wp_enqueue_scripts', 'wp_ada_compliance_basic_scripts' ); // import public css file.
 add_action( 'add_meta_boxes', 'wp_ada_compliance_basic_report_meta_box' ); // works in gutenburg and classic editor.
 add_action( 'admin_init', 'wp_ada_compliance_basic_admin_init' ); // create admin settings.
+add_action( 'admin_init', 'wp_ada_compliance_basic_export_report' ); // export report endpoint.
 add_action( 'wp_loaded', 'wp_ada_compliance_basic_preprocessing' ); // monitor and process actions.
 add_filter( 'save_post', 'wp_ada_compliance_basic_validate_ada_post_compliance', 10, 2 ); // validate post content when saving.
 add_action( 'admin_menu', 'wp_ada_compliance_basic_admin_add_page' ); // add admin page to menu.
@@ -254,13 +253,15 @@ function wp_ada_compliance_basic_admin_scripts() {
 				'unignoreerrortitle'  => '<i class="fas fa-info-circle" aria-hidden="true"></i> ' . __( 'Remove ignore from this error instance.', 'wp-ada-compliance-basic' ),
 				'ignorerule'          => '<i class="fas fa-info-circle" aria-hidden="true"></i> ' . __( 'The selected rule is now being ignored. You may re-enable this rule under plugin settings.', 'wp-ada-compliance-basic' ),
 				'ignoreruleconfirm'   => __( 'By continuing this error will be removed from the results and all future scans. You may re-enable this scan rule under plugin settings.', 'wp-ada-compliance-basic' ),
-				'scanning'            => '<span class="adaworking">&nbsp;</span> ' . __( 'Scan in Progress... WP ADA Compliance Basic includes a limited version of deep scan. It is slower but more through. Please be patient while the scan is completed.', 'wp-ada-compliance-basic' ),
+				'scanning'            => '<span class="adaworking">&nbsp;</span> ' . __( 'Scan in Progress...', 'wp-ada-compliance-basic' ),
 				'scancompleteoverage' => '<i class="far fa-check-circle" aria-hidden="true"></i> ' . __( 'SCAN IS COMPLETE: A maximum of 15 items were scanned using the deep scan option. The basic version is limited to scanning content in the Wordpress Editor only and includes 22 fewer error checks. Upgrade to the full version to identify issues in theme files, custom fields, shortcodes, widgets and other parts of your website. The automatic scan feature will monitor your website for issues while you are offline and send detailed email reports.', 'wp-ada-compliance-basic' ),
 				'scanstatus1'         => '<span class="adaworking">&nbsp;</span> ' . __( 'Scan in Progress... 5 posts or pages complete', 'wp-ada-compliance-basic' ),
 				'scanstatus2'         => '<span class="adaworking">&nbsp;</span> ' . __( 'Scan in Progress...  10 posts or pages complete', 'wp-ada-compliance-basic' ),
 
 				'resturl'             => esc_url_raw( get_rest_url() ),
 				'nonce'               => wp_create_nonce( 'wp_rest' ),
+				'ajaxurl'             => esc_url_raw( admin_url( 'admin-ajax.php' ) ),
+				'dismissnonce'        => wp_create_nonce( 'wp_ada_basic_dismiss_nonce' ),
 			)
 		);
 
@@ -332,13 +333,13 @@ function wp_ada_compliance_basic_html_validation_notification() {
 		return;
 	}
 
-	if ( ! PAnD::is_admin_notice_active( 'notice-wpadabasichtmlvalidation-30' ) ) {
+	if ( ! wp_ada_compliance_basic_is_notice_active( 'notice-wpadabasichtmlvalidation-30' ) ) {
 		return;
 	}
 
 	// html validation.
 	if ( ! is_plugin_active( 'html-validation/html-validation.php' ) ) {
-		echo '<div data-dismissible="notice-wpadabasichtmlvalidation-30" class="notice notice-error is-dismissible wp-ada-compliance-notification" >';
+		echo '<div data-wp-ada-dismissible="notice-wpadabasichtmlvalidation-30" class="notice notice-error is-dismissible wp-ada-compliance-notification wp-ada-basic-dismissible-notice" >';
 		esc_html_e( 'HTML code validation is an important part of ensuring ADA compliance of your website. Install the ', 'wp-ada-compliance-basic' );
 		echo '<a href="https://www.alumnionlineservices.com/php-scripts/html-validation/">';
 		esc_html_e( 'FREE HTML Validation plugin', 'wp-ada-compliance-basic' );
@@ -364,10 +365,10 @@ function wp_ada_compliance_basic_notification() {
 		return;
 	}
 
-	if ( ! PAnD::is_admin_notice_active( 'notice-wpadabasicfacebook-30' ) ) {
+	if ( ! wp_ada_compliance_basic_is_notice_active( 'notice-wpadabasicfacebook-30' ) ) {
 		return;
 	}
-	echo '<div data-dismissible="notice-wpadabasicfacebook-30" class="notice notice-error is-dismissible wp-ada-facebook-like" >';
+	echo '<div data-wp-ada-dismissible="notice-wpadabasicfacebook-30" class="notice notice-error is-dismissible wp-ada-facebook-like wp-ada-basic-dismissible-notice" >';
 
 	if ( 1 == get_option( 'wp_ada_compliance_basic_rescan_required', 0 ) ) {
 		echo '<span style="font-weight:bold; ">';
@@ -594,11 +595,17 @@ function wp_ada_compliance_basic_return_bytes( $val ) {
  * Display promotion
  **/
 function wp_ada_compliance_basic_promotions() {
-	echo '<h3 class="adaRedText"><a href="https://www.wpadacompliance.com/">';
-	esc_html_e( 'Upgrade to the full version ', 'wp-ada-compliance-basic' );
+	echo '<div class="wp-ada-basic-promo-bar printhidden">';
+	echo '<div class="wp-ada-basic-promo-content">';
+	echo '<span class="wp-ada-basic-promo-badge">' . esc_html__( 'PRO', 'wp-ada-compliance-basic' ) . '</span>';
+	echo '<p class="wp-ada-basic-promo-text"><strong>' . esc_html__( 'Unlock full-site scanning & automated fixes:', 'wp-ada-compliance-basic' ) . '</strong> ' . esc_html__( 'Remove the 15-item scan limit, add 22 WCAG checks, scan themes & widgets, and enable AccessiBot AI.', 'wp-ada-compliance-basic' ) . '</p>';
+	echo '</div>';
+	echo '<a href="https://www.wpadacompliance.com/" class="wp-ada-basic-promo-cta" target="_blank" rel="noopener noreferrer">';
+	echo esc_html__( 'Upgrade to Pro', 'wp-ada-compliance-basic' );
+	echo ' <i class="fas fa-arrow-right" aria-hidden="true"></i>';
+	echo '<span class="screen-reader-text"> (' . esc_html__( 'opens in a new tab', 'wp-ada-compliance-basic' ) . ')</span>';
 	echo '</a>';
-	esc_html_e( 'to unlock all the great features of this plugin! ', 'wp-ada-compliance-basic' );
-	echo '</h3>';
+	echo '</div>';
 }
 
 /**
@@ -610,3 +617,174 @@ function wp_ada_compliance_basic_committed_link() {
 	echo '</a>';
 }
 add_action( 'wp_footer', 'wp_ada_compliance_basic_committed_link' );
+
+/**
+ * Return the allowlisted 30-day dismissible notice/modal keys.
+ *
+ * @return array
+ */
+function wp_ada_compliance_basic_get_dismissible_keys() {
+	return array(
+		'notice-wpadabasichtmlvalidation-30',
+		'notice-wpadabasicfacebook-30',
+		'notice-wpadabasicpropromo-30',
+	);
+}
+
+/**
+ * Check whether a 30-day dismissible notice or modal should be shown to the current user.
+ *
+ * @param string $notice_key Allowlisted notice key.
+ * @return bool
+ */
+function wp_ada_compliance_basic_is_notice_active( $notice_key ) {
+	$notice_key = sanitize_key( $notice_key );
+	if ( ! in_array( $notice_key, wp_ada_compliance_basic_get_dismissible_keys(), true ) ) {
+		return false;
+	}
+
+	$user_id = get_current_user_id();
+	if ( $user_id <= 0 ) {
+		return false;
+	}
+
+	$dismissed_at = get_user_meta( $user_id, 'wp_ada_basic_dismissed_' . $notice_key, true );
+	if ( is_numeric( $dismissed_at ) && ( time() - (int) $dismissed_at ) < ( 30 * DAY_IN_SECONDS ) ) {
+		return false;
+	}
+
+	return true;
+}
+
+/**
+ * Persist a 30-day notice/modal dismissal for the current user via POST AJAX.
+ */
+function wp_ada_compliance_basic_dismiss_notice_ajax() {
+	$request_method = isset( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) ) : '';
+	if ( 'POST' !== $request_method ) {
+		wp_send_json_error( array( 'message' => __( 'Method not allowed.', 'wp-ada-compliance-basic' ) ), 405 );
+	}
+
+	check_ajax_referer( 'wp_ada_basic_dismiss_nonce', 'nonce' );
+
+	if ( ! current_user_can( 'edit_posts' ) ) {
+		wp_send_json_error( array( 'message' => __( 'Insufficient permissions.', 'wp-ada-compliance-basic' ) ), 403 );
+	}
+
+	$notice_key = isset( $_POST['notice_key'] ) ? sanitize_key( wp_unslash( $_POST['notice_key'] ) ) : '';
+	if ( ! in_array( $notice_key, wp_ada_compliance_basic_get_dismissible_keys(), true ) ) {
+		wp_send_json_error( array( 'message' => __( 'Invalid notice key.', 'wp-ada-compliance-basic' ) ), 400 );
+	}
+
+	update_user_meta( get_current_user_id(), 'wp_ada_basic_dismissed_' . $notice_key, time() );
+	wp_send_json_success( array( 'dismissed' => $notice_key ) );
+}
+add_action( 'wp_ajax_wp_ada_basic_dismiss_notice', 'wp_ada_compliance_basic_dismiss_notice_ajax' );
+
+/**
+ * Render the once-a-month Pro & AccessiBot AI feature overview modal on plugin admin screens.
+ */
+function wp_ada_compliance_basic_render_pro_promo_modal() {
+	if ( ! is_admin() || ! current_user_can( 'edit_posts' ) ) {
+		return;
+	}
+
+	if ( ! isset( $_SERVER['REQUEST_URI'] ) ) {
+		return;
+	}
+
+	// Do not render inside thickbox/report iframes.
+	if ( isset( $_GET['iframe'] ) || isset( $_GET['TB_iframe'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		return;
+	}
+
+	$requesturi = esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) );
+	if ( ! strstr( $requesturi, 'page=ada_compliance' ) && ! strstr( $requesturi, 'page=wp-ada-compliance-basic-admin' ) ) {
+		return;
+	}
+
+	if ( ! wp_ada_compliance_basic_is_notice_active( 'notice-wpadabasicpropromo-30' ) ) {
+		return;
+	}
+	?>
+	<div class="wp-ada-basic-ask-ai-modal wp-ada-basic-pro-promo-modal wp-ada-compliance-modal-wrapper printhidden" id="wp-ada-basic-pro-promo-modal" role="dialog" aria-modal="true" aria-labelledby="wp-ada-basic-pro-promo-title" aria-describedby="wp-ada-basic-pro-promo-subtitle" data-notice-key="notice-wpadabasicpropromo-30">
+		<div class="wp-ada-compliance-modal-inner">
+			<button type="button" class="wp-ada-compliance-modal-close wp-ada-pro-promo-dismiss" aria-label="<?php esc_attr_e( 'Close Pro features overview', 'wp-ada-compliance-basic' ); ?>">
+				<i class="fas fa-times" aria-hidden="true"></i>
+			</button>
+
+			<div class="wp-ada-ai-modal-header">
+				<div class="wp-ada-ai-modal-icon" aria-hidden="true"><i class="fas fa-rocket"></i></div>
+				<div class="wp-ada-ai-modal-heading-group">
+					<span class="wp-ada-ai-example-badge"><?php esc_html_e( 'WP ADA Compliance Check Pro', 'wp-ada-compliance-basic' ); ?></span>
+					<h2 id="wp-ada-basic-pro-promo-title" class="wp-ada-ai-modal-title"><?php esc_html_e( 'Upgrade to Full-Site Accessibility & AccessiBot AI Remediation', 'wp-ada-compliance-basic' ); ?></h2>
+					<p id="wp-ada-basic-pro-promo-subtitle" class="wp-ada-ai-modal-subtitle"><?php esc_html_e( 'You\'re using the Basic edition (limited to 15 posts/pages and core checks). Upgrade to Pro to scan your entire site, automate fixes, and unlock new AI tools.', 'wp-ada-compliance-basic' ); ?></p>
+				</div>
+			</div>
+
+			<div class="accessibot-ai-modal-body">
+				<section class="wp-ada-ai-pitch-card" aria-labelledby="wp-ada-pro-promo-ai-heading">
+					<h3 id="wp-ada-pro-promo-ai-heading" class="wp-ada-ai-pitch-title"><?php esc_html_e( 'New AI-Powered Features (AccessiBot AI)', 'wp-ada-compliance-basic' ); ?></h3>
+					<ul class="wp-ada-ai-pitch-features wp-ada-pro-promo-features">
+						<li>
+							<i class="fas fa-magic" aria-hidden="true"></i>
+							<span><strong><?php esc_html_e( '1-Click AI Code Remediation:', 'wp-ada-compliance-basic' ); ?></strong> <?php esc_html_e( 'Get tailored WCAG 2.2 AA guidance, Before/After code previews, and Apply Fix to Post directly inside your compliance reports (works with Gutenberg, Classic Editor, Elementor, and Beaver Builder).', 'wp-ada-compliance-basic' ); ?></span>
+						</li>
+						<li>
+							<i class="fas fa-image" aria-hidden="true"></i>
+							<span><strong><?php esc_html_e( 'AI Alt Text Generator:', 'wp-ada-compliance-basic' ); ?></strong> <?php esc_html_e( 'Analyze Media Library and post images automatically to draft accurate, context-aware alternative text.', 'wp-ada-compliance-basic' ); ?></span>
+						</li>
+						<li>
+							<i class="fas fa-file-pdf" aria-hidden="true"></i>
+							<span><strong><?php esc_html_e( 'AI PDF Remediation & HTML Conversion:', 'wp-ada-compliance-basic' ); ?></strong> <?php esc_html_e( 'Automatically flag untagged or missing-language PDFs in your Media Library and remediate them into tagged, accessible PDFs or convert them into accessible WordPress HTML pages in one click.', 'wp-ada-compliance-basic' ); ?></span>
+						</li>
+					</ul>
+				</section>
+
+				<section class="wp-ada-ai-example-card wp-ada-pro-promo-core-card" aria-labelledby="wp-ada-pro-promo-core-heading">
+					<div class="wp-ada-ai-example-header">
+						<h3 id="wp-ada-pro-promo-core-heading" class="wp-ada-ai-example-issue"><?php esc_html_e( 'Full-Site Scanning, Automation & Reporting (Pro)', 'wp-ada-compliance-basic' ); ?></h3>
+					</div>
+					<div class="wp-ada-ai-example-content">
+						<ul class="wp-ada-ai-pitch-features wp-ada-pro-promo-features">
+							<li>
+								<i class="fas fa-globe" aria-hidden="true"></i>
+								<span><strong><?php esc_html_e( 'Unlimited Full-Site Scanning:', 'wp-ada-compliance-basic' ); ?></strong> <?php esc_html_e( 'Remove the 15-item limit to scan all posts, pages, custom post types, theme files, widgets, menus, archives, taxonomies, custom fields, CSS, iframes, and PDFs.', 'wp-ada-compliance-basic' ); ?></span>
+							</li>
+							<li>
+								<i class="fas fa-check-double" aria-hidden="true"></i>
+								<span><strong><?php esc_html_e( 'Expanded WCAG 2.2 AA & Auto-Corrections:', 'wp-ada-compliance-basic' ); ?></strong> <?php esc_html_e( 'Add 20+ extra accessibility checks and enable automatic filter-based fixes for common issues (skip links, focus indicators, landmarks, ARIA, and more).', 'wp-ada-compliance-basic' ); ?></span>
+							</li>
+							<li>
+								<i class="fas fa-calendar-check" aria-hidden="true"></i>
+								<span><strong><?php esc_html_e( 'Scheduled Scans & Exports:', 'wp-ada-compliance-basic' ); ?></strong> <?php esc_html_e( 'Run automated recurring scans and export or email reports in PDF and Excel formats.', 'wp-ada-compliance-basic' ); ?></span>
+							</li>
+							<li>
+								<i class="fas fa-universal-access" aria-hidden="true"></i>
+								<span><strong><?php esc_html_e( 'Accessibility Widget & Link Inventory:', 'wp-ada-compliance-basic' ); ?></strong> <?php esc_html_e( 'Offer visitors an accessible front-end toolbar and monitor PDFs and external links across your site.', 'wp-ada-compliance-basic' ); ?></span>
+							</li>
+						</ul>
+					</div>
+				</section>
+
+				<div class="wp-ada-ai-pitch-actions wp-ada-pro-promo-actions">
+					<a href="<?php echo esc_url( 'https://www.wpadacompliance.com/' ); ?>" target="_blank" rel="noopener noreferrer" class="wp-ada-ai-cta-primary">
+						<i class="fas fa-rocket" aria-hidden="true"></i>
+						<?php esc_html_e( 'Upgrade to Pro', 'wp-ada-compliance-basic' ); ?>
+						<span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'wp-ada-compliance-basic' ); ?></span>
+					</a>
+					<a href="<?php echo esc_url( 'https://www.wpadacompliance.com/pdf-remediation/' ); ?>" target="_blank" rel="noopener noreferrer" class="wp-ada-ai-cta-secondary">
+						<?php esc_html_e( 'Explore AI & PDF Remediation', 'wp-ada-compliance-basic' ); ?>
+						<span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'wp-ada-compliance-basic' ); ?></span>
+						<i class="fas fa-external-link-alt" aria-hidden="true"></i>
+					</a>
+					<button type="button" class="wp-ada-pro-promo-later-btn wp-ada-pro-promo-dismiss">
+						<?php esc_html_e( 'Remind Me Next Month', 'wp-ada-compliance-basic' ); ?>
+					</button>
+				</div>
+			</div>
+		</div>
+	</div>
+	<?php
+}
+add_action( 'admin_footer', 'wp_ada_compliance_basic_render_pro_promo_modal' );

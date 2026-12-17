@@ -146,13 +146,13 @@ function wp_ada_compliance_basic_report_page( $scaninprogress = 0 ) {
 		wp_ada_compliance_basic_start_single_scan( $type, $postid );
 	}
 
-	echo '<div class="wp_ada_compliance_basic_report">';
+	echo '<div class="wp_ada_compliance_report wp_ada_compliance_basic_report">';
 
 	if ( 1 != $iframe ) {
 		wp_ada_compliance_basic_check_server_requirements();
 	}
-			echo '<a id="adascrollbutton" aria-label="Top"></a>';
-	echo '<h2>';
+	echo '<button type="button" id="adascrollbutton" aria-label="' . esc_attr__( 'Scroll to top', 'wp-ada-compliance-basic' ) . '"><i class="fas fa-chevron-up" aria-hidden="true"></i></button>';
+	echo '<h1>';
 	esc_html_e( 'Web Accessibility Report: ', 'wp-ada-compliance-basic' );
 	if ( '' != $errorid ) {
 		echo esc_html( get_the_title( $errorid ) );
@@ -161,7 +161,7 @@ function wp_ada_compliance_basic_report_page( $scaninprogress = 0 ) {
 	} else {
 		echo esc_html( get_bloginfo( 'name' ) );
 	}
-	echo '</h2>';
+	echo '</h1>';
 
 	if ( '' != $errorid && 1 != $iframe && '' == $postid ) { // specific post.
 
@@ -292,15 +292,15 @@ function wp_ada_compliance_basic_report_page( $scaninprogress = 0 ) {
 			}
 
 			if ( 1 == $hidesummary ) {
-				echo '<button type="button" class="summary-dismiss"><i class="fas fa-toggle-off"></i> ';
+				echo '<button type="button" class="summary-dismiss" aria-expanded="false" aria-controls="wp_ada_summary_id"><i class="fas fa-toggle-off" aria-hidden="true"></i> ';
 				esc_html_e( 'Show Summary', 'wp-ada-compliance-basic' );
 				echo '</button>';
 			} else {
-				echo '<button type="button" class="summary-dismiss"><i class="fas fa-toggle-on"></i> ';
+				echo '<button type="button" class="summary-dismiss" aria-expanded="true" aria-controls="wp_ada_summary_id"><i class="fas fa-toggle-on" aria-hidden="true"></i> ';
 				esc_html_e( 'Hide Summary', 'wp-ada-compliance-basic' );
 				echo '</button>';
 			}
-			echo '<div class="wp_ada_summary"';
+			echo '<div id="wp_ada_summary_id" class="wp_ada_summary"';
 			if ( 1 == $hidesummary ) {
 				echo ' style="display:none;" ';
 			}
@@ -316,49 +316,38 @@ function wp_ada_compliance_basic_report_page( $scaninprogress = 0 ) {
 
 		$current_cron_count = get_option( 'wp_ada_compliance_basic_cron_count', '0' );
 		if ( 0 != $current_cron_count && 1 == $startscan ) {
-
-			echo '<a href="' . esc_url( get_site_url() ) . '/wp-admin/admin.php?page=ada_compliance/compliancereportbasic.php&startscan=1&scanmore=1&sort=' . esc_attr( $sort ) . '" class="startscan btnwpada btnwpada-primary"><i class="fas fa-forward" aria-hidden="true"></i> ';
+			echo '<a href="' . esc_url( admin_url( 'admin.php?page=ada_compliance/compliancereportbasic.php&startscan=1&scanmore=1&sort=' . esc_attr( $sort ) ) ) . '" class="startscan btnwpada btnwpada-primary"><i class="fas fa-forward" aria-hidden="true"></i> ';
 			esc_html_e( 'Scan More', 'wp-ada-compliance-basic' );
 			echo '</a> ';
 		} else {
-			echo '<a href="' . esc_url( get_site_url() ) . '/wp-admin/admin.php?page=ada_compliance/compliancereportbasic.php&startscan=1&sort=' . esc_attr( $sort ) . '" class="startscan btnwpada btnwpada-primary"><i class="fas fa-forward" aria-hidden="true"></i> ';
+			echo '<a href="' . esc_url( admin_url( 'admin.php?page=ada_compliance/compliancereportbasic.php&startscan=1&sort=' . esc_attr( $sort ) ) ) . '" class="startscan btnwpada btnwpada-primary"><i class="fas fa-play" aria-hidden="true"></i> ';
 			esc_html_e( 'Start Scan', 'wp-ada-compliance-basic' );
 			echo '</a> ';
 		}
 
-		echo '<a href="' . esc_url( get_site_url() ) . '/wp-admin/admin.php?page=ada_compliance/compliancereportbasic.php&view=' . esc_attr( $view ) . '&type=' . esc_attr( $type ) . '&error=' . esc_attr( $error ) . '&errorid=' . esc_attr( $errorid ) . '&searchtitle=' . esc_attr( stripslashes( $searchtitle ) ) . '&refresh=1&sort=' . esc_attr( $sort ) . '" class="btnwpada btnwpada-primary"><i class="fas fa-sync-alt" aria-hidden="true"></i> ';
+		echo '<span class="ada_report_options">';
+		echo '<a href="' . esc_url( admin_url( 'admin.php?page=ada_compliance/compliancereportbasic.php&view=' . esc_attr( $view ) . '&type=' . esc_attr( $type ) . '&error=' . esc_attr( $error ) . '&errorid=' . esc_attr( $errorid ) . '&searchtitle=' . esc_attr( stripslashes( $searchtitle ) ) . '&refresh=1&sort=' . esc_attr( $sort ) ) ) . '" class="btnwpada btnwpada-primary"><i class="fas fa-sync-alt" aria-hidden="true"></i> ';
 		esc_html_e( 'Refresh View', 'wp-ada-compliance-basic' );
 		echo '</a> ';
-		echo '<a href="' . esc_url( get_site_url() ) . '/wp-admin/admin.php?page=ada_compliance/compliancereportbasic.php&view=1&type=&error=&errorid=&searchtitle=&refresh=1&sort=" class="btnwpada btnwpada-primary"><i class="fas fa-filter" aria-hidden="true"></i> ';
+		echo '<a href="' . esc_url( admin_url( 'admin.php?page=ada_compliance/compliancereportbasic.php&view=1&type=&error=&errorid=&searchtitle=&refresh=1&sort=' ) ) . '" class="btnwpada btnwpada-primary"><i class="fas fa-filter" aria-hidden="true"></i> ';
 		esc_html_e( 'Clear Filters', 'wp-ada-compliance-basic' );
 		echo '</a> ';
 
 		if ( current_user_can( $settingsuser ) ) {
-			echo '<a href="' . esc_url( get_site_url() ) . '/wp-admin/admin.php?page=wp-ada-compliance-basic-admin" class="btnwpada btnwpada-primary"><i class="fas fa-cog" aria-hidden="true"></i> ';
+			echo '<a href="' . esc_url( admin_url( 'admin.php?page=wp-ada-compliance-basic-admin' ) ) . '" class="btnwpada btnwpada-primary"><i class="fas fa-cog" aria-hidden="true"></i> ';
 			esc_html_e( 'Settings', 'wp-ada-compliance-basic' );
 			echo '</a> ';
-
 		}
 		if ( count( $results ) > 0 ) {
-			echo ' <a href="#" class="wp-ada-compliance-modal-open btnwpada btnwpada-primary" data-id="wp-ada-report-dialog"><i class="fas fa-print" aria-hidden="true"></i> ';
-			esc_html_e( 'Reports', 'wp-ada-compliance-basic' );
-			echo '</a>';
 			$nonce = wp_create_nonce( 'wp-ada-compliance-nonce' );
-			echo '<div id="wp-ada-report-dialog" class="wp-ada-compliance-modal-wrapper" aria-label="' . esc_html__( 'Reports', 'wp-ada-compliance-basic' ) . '" role="dialog" aria-modal="true">
-			<div class="wp-ada-compliance-modal-inner">
-			<a class="wp-ada-compliance-modal-close" href="#" role="button"><i aria-hidden="true" class="fas fa-times"></i><span class="screen-reader-text">' . esc_html__( 'Close', 'wp-ada-compliance-basic' ) . '</span></a>';
-			echo '<iframe src="' . esc_url( get_site_url() ) . '/wp-admin/admin.php?page=ada_compliance/print-report.php&_wpnonce=' . esc_attr( $nonce ) . '&error=' . esc_attr( $error ) . '&type=' . esc_attr( $type ) . '&errorid=' . esc_attr( $errorid ) . '&searchtitle=' . esc_attr( stripslashes( $searchtitle ) ) . '&view=' . esc_attr( $view ) . '" style="width: 600px; height: 400px;"></iframe>';
-			echo '</div></div>';
+			echo ' <a href="' . esc_url( admin_url( 'admin.php?page=ada_compliance/export-report.php&export_format=pdf&_wpnonce=' . esc_attr( $nonce ) . '&error=' . esc_attr( $error ) . '&type=' . esc_attr( $type ) . '&errorid=' . esc_attr( $errorid ) . '&searchtitle=' . esc_attr( stripslashes( $searchtitle ) ) . '&view=' . esc_attr( $view ) ) ) . '" class="btnwpada btnwpada-primary" target="_blank" title="'.esc_html( 'Opens a new tab', 'wp-ada-compliance-basic' ).'"><i class="fas fa-file-pdf" aria-hidden="true"></i> ';
+			esc_html_e( 'Export to PDF', 'wp-ada-compliance-basic' );
+			echo '</a>';
 		}
+		echo '</span>';
 		echo '</div>';
 		// display dropdown filters.
 		wp_ada_compliance_basic_dropdown_builder( $view, $error, $type, $searchtitle, $showresults, $sort );
-
-	} elseif ( count( $results ) > 0 && 1 != $scaninprogress ) {
-		$nonce = wp_create_nonce( 'wp-ada-compliance-nonce' );
-		echo ' <a href="' . esc_url( get_site_url() ) . '/wp-admin/admin.php?page=ada_compliance/print-report.php&_wpnonce=' . esc_attr( $nonce ) . '&error=' . esc_attr( $error ) . '&type=' . esc_attr( $type ) . '&errorid=' . esc_attr( $errorid ) . '&searchtitle=' . esc_attr( stripslashes( $searchtitle ) ) . '&view=2&iframe=1&TB_iframe=true&width=450&height=250" class="thickbox btnwpada btnwpada-primary"><i class="fas fa-print" aria-hidden="true"></i> ';
-		esc_html_e( 'Print', 'wp-ada-compliance-basic' );
-		echo '</a>';
 
 	}
 
@@ -427,30 +416,30 @@ function wp_ada_compliance_basic_report_page( $scaninprogress = 0 ) {
 			}
 
 			if ( '' != $pagination ) {
-				echo '<p class="hideduringscan">' . wp_kses_post( $pagination ) . '</p>';
+				echo '<nav class="wp-ada-pagination hideduringscan" aria-label="' . esc_attr__( 'Report pagination', 'wp-ada-compliance-basic' ) . '">' . wp_kses_post( $pagination ) . '</nav>';
 			}
 
-			echo '<table class="ada_error hideduringscan"><tr>';
-			echo '<th scope="column">';
+			echo '<div id="reportdata"><table class="ada_error"><caption class="screen-reader-text">' . esc_html__( 'Web Accessibility Issues Report', 'wp-ada-compliance-basic' ) . '</caption><thead><tr>';
+			echo '<th scope="col">';
 			esc_html_e( 'Title', 'wp-ada-compliance-basic' );
 			echo '</th>';
-			echo '<th scope="column">';
+			echo '<th scope="col" class="contenttype">';
 			esc_html_e( 'Content Type', 'wp-ada-compliance-basic' );
 
 			echo '</th>';
-			echo '<th scope="column">';
+			echo '<th scope="col">';
 			esc_html_e( 'Issue Type', 'wp-ada-compliance-basic' );
 
 			echo '</th>';
-			echo '<th scope="column" >';
+			echo '<th scope="col">';
 			esc_html_e( 'Issue', 'wp-ada-compliance-basic' );
 			echo '</th>';
-			echo '<th scope="column" class="printhidden wp_ada_code_column">';
+			echo '<th scope="col" class="printhidden wp_ada_code_column">';
 			esc_html_e( 'Affected Code', 'wp-ada-compliance-basic' );
 			echo '</th>';
-			echo '<th scope="column" class="printhidden wp_ada_action_column">';
+			echo '<th scope="col" class="printhidden wp_ada_action_column">';
 			esc_html_e( 'Actions', 'wp-ada-compliance-basic' );
-			echo '</th></tr>';
+			echo '</th></tr></thead><tbody>';
 
 			foreach ( $results as $row ) {
 
@@ -497,7 +486,6 @@ function wp_ada_compliance_basic_report_page( $scaninprogress = 0 ) {
 				}
 
 				echo wp_kses_post( $wp_ada_compliance_basic_def[ $row['errorcode'] ]['StoredError'] );
-				echo '</div>';
 
 				// display error references.
 				if ( is_array( $wp_ada_compliance_basic_def ) ) {
@@ -515,6 +503,9 @@ function wp_ada_compliance_basic_report_page( $scaninprogress = 0 ) {
 						echo ' <a href="' . esc_url( $wp_ada_compliance_basic_def[ $row['errorcode'] ]['HelpURL'] ) . '" target="_blank" class="adaViewbar adaNewWindowInfo">' . esc_html__( 'More Help', 'wp-ada-compliance-basic' ) . '  <i class="fas fa-external-link-alt" aria-hidden="true"><span class="wp_ada_hidden">' . esc_html__( 'opens in a new window', 'wp-ada-compliance-basic' ) . '</span></i></a>';
 					}
 						echo '</div></div>';
+
+						$uniqid = uniqid();
+						echo '<a href="#" role="button" id="wp-ada-askai-btn-' . esc_attr( $row['id'] . '-' . $uniqid ) . '" class="wpada_btn accessibot-help-btn wp-ada-compliance-modal-open" data-id="wp-ada-basic-ask-ai-modal"><i class="fas fa-robot" aria-hidden="true"></i> ' . esc_html__( 'Ask AI', 'wp-ada-compliance-basic' ) . '</a>';
 				}
 
 				echo '</td>';
@@ -540,11 +531,12 @@ function wp_ada_compliance_basic_report_page( $scaninprogress = 0 ) {
 					$row['object'] = str_replace( '[newline]', '', $row['object'] );
 				}
 				$trustedtags = wp_ada_compliance_basic_get_trusted_tags_array();
-				echo '<br /><br /><div style="background-color: #fff;">' . wp_kses( $row['object'], $trustedtags ) . '</div>';
+				echo '<br /><br /><div id="code-text-' . esc_attr( $row['id'] ) . '" style="background-color: #fff;">' . wp_kses( $row['object'], $trustedtags ) . '</div>';
 
 				if ( '' != $row['examplecode'] ) {
 					echo '<br /><br /><div style="background-color: #fff;">' . wp_kses( $row['examplecode'], $trustedtags ) . '</div>';
 				}
+				echo '<div style="margin-top:15px;"><button type="button" class="btnwpada btnwpada-primary wp-ada-copy-code-btn" data-copy-target="code-text-' . esc_attr( $row['id'] ) . '"><i class="fas fa-copy" aria-hidden="true"></i> ' . esc_html__( 'Copy Code', 'wp-ada-compliance-basic' ) . '</button><span class="wp-ada-copy-status" role="status" aria-live="polite" style="margin-left:8px;"></span></div>';
 				echo '</div></div>';
 
 				echo '</td>';
@@ -625,10 +617,12 @@ function wp_ada_compliance_basic_report_page( $scaninprogress = 0 ) {
 				echo '</td>';
 				echo '</tr>';
 			}
-			echo '</table>';
+			echo '</tbody></table></div>';
+
+			wp_ada_compliance_basic_render_ask_ai_modal();
 
 			if ( '' != $pagination ) {
-				echo '<p class="hideduringscan">' . wp_kses_post( $pagination ) . '</p>';
+				echo '<nav class="wp-ada-pagination hideduringscan" aria-label="' . esc_attr__( 'Report pagination', 'wp-ada-compliance-basic' ) . '">' . wp_kses_post( $pagination ) . '</nav>';
 			}
 
 			echo '<p class="wp_ada_error_key hideduringscan">';
@@ -638,24 +632,107 @@ function wp_ada_compliance_basic_report_page( $scaninprogress = 0 ) {
 			echo '<i class="fas fa-ban" aria-hidden="true"></i> ';
 			esc_html_e( 'ERRORS - MUST BE corrected to ensure compliance with Section 508 or WCAG 2.2 LEVEL A/AA Web Accessibility Standards and ensure content is accessible to users with disabilities.', 'wp-ada-compliance-basic' );
 			echo '</p>';
-			echo '</div>';
 		}
 	}
 
 	if ( ! $results ) {
-
+		$has_active_filters = ( 1 != $iframe && ( '' != $error || '' != $type || '' != $searchtitle || '' != $errorid || ( isset( $_GET['errorw'] ) && '' != $_GET['errorw'] ) ) );
+		echo '<div class="adaoldmessage wp_ada_compliance_basic_scanstatus" style="background:#fff; border:1px solid #e2e8f0; border-radius:8px; padding:16px 20px; margin:16px 0;">';
 		if ( 1 == $startscan || 1 == $scansingle ) {
-			echo '<p class="wp_ada_compliance_basic_scanstatus">';
 			esc_html_e( 'No issues were found!', 'wp-ada-compliance-basic' );
-			echo '</p>';
+		} elseif ( $has_active_filters ) {
+			esc_html_e( 'No issues match your current filters.', 'wp-ada-compliance-basic' );
+			echo ' <a href="' . esc_url( admin_url( 'admin.php?page=ada_compliance/compliancereportbasic.php' ) ) . '">' . esc_html__( 'Clear Filters', 'wp-ada-compliance-basic' ) . '</a>';
+		} else {
+			esc_html_e( 'Click "Start Scan" to begin scanning your content.', 'wp-ada-compliance-basic' );
 		}
 		echo '</div>';
-
 	}
-			// stop header sent warnings.
+	echo '</div>';
+	// stop header sent warnings.
 	if ( isset( $_GET['_wpnonce'] ) ) {
 		exit;
 	}
+}
+
+/**
+ * Render the shared Ask AI preview and upgrade modal for Basic reports.
+ */
+function wp_ada_compliance_basic_render_ask_ai_modal() {
+	$before_code = '<img src="/wp-content/uploads/team-meeting.jpg" class="wp-image-42" />';
+	$after_code  = '<img src="/wp-content/uploads/team-meeting.jpg" class="wp-image-42" alt="Team members reviewing quarterly accessibility metrics around a conference table" />';
+
+	echo '<div class="accessibot-help-text wp-ada-basic-ask-ai-modal wp-ada-compliance-modal-wrapper" aria-labelledby="wp-ada-basic-ask-ai-title" role="dialog" aria-modal="true" id="wp-ada-basic-ask-ai-modal">';
+	echo '<div class="wp-ada-compliance-modal-inner">';
+	echo '<a class="wp-ada-compliance-modal-close" href="#" role="button"><i aria-hidden="true" class="fas fa-times"></i><span class="screen-reader-text">' . esc_html__( 'Close', 'wp-ada-compliance-basic' ) . '</span></a>';
+
+	// Modal Header.
+	echo '<div class="wp-ada-ai-modal-header">';
+	echo '<div class="wp-ada-ai-modal-icon" aria-hidden="true"><i class="fas fa-robot"></i></div>';
+	echo '<div class="wp-ada-ai-modal-heading-group">';
+	echo '<h2 id="wp-ada-basic-ask-ai-title" class="wp-ada-ai-modal-title">' . esc_html__( 'AccessiBot AI Accessibility Guidance', 'wp-ada-compliance-basic' ) . '</h2>';
+	echo '<p class="wp-ada-ai-modal-subtitle">' . esc_html__( 'Preview an example AI response below. Upgrade to WP ADA Compliance Check Pro to analyze your actual issues and apply 1-click fixes.', 'wp-ada-compliance-basic' ) . '</p>';
+	echo '</div>';
+	echo '</div>';
+
+	// Scrollable Body.
+	echo '<div class="accessibot-ai-modal-body">';
+
+	// Section 1: Generic Example AI Response.
+	echo '<section class="wp-ada-ai-example-card" aria-labelledby="wp-ada-basic-ai-example-heading">';
+	echo '<div class="wp-ada-ai-example-header">';
+	echo '<span class="wp-ada-ai-example-badge">' . esc_html__( 'Example AI Response', 'wp-ada-compliance-basic' ) . '</span>';
+	echo '<h3 id="wp-ada-basic-ai-example-heading" class="wp-ada-ai-example-issue">' . esc_html__( 'Image Missing Alternative Text (WCAG 2.2 SC 1.1.1)', 'wp-ada-compliance-basic' ) . '</h3>';
+	echo '</div>';
+
+	echo '<div class="wp-ada-ai-example-content">';
+	echo '<h4 class="wp-ada-ai-response-heading">' . esc_html__( 'Why This Is an Issue', 'wp-ada-compliance-basic' ) . '</h4>';
+	echo '<p class="wp-ada-ai-response-text">' . esc_html__( 'This image does not include an alt attribute, which fails WCAG 2.2 Level A (SC 1.1.1 Non-text Content). Screen readers cannot convey the image\'s purpose to visitors who are blind or have low vision, and may read the raw file name aloud instead.', 'wp-ada-compliance-basic' ) . '</p>';
+
+	echo '<h4 class="wp-ada-ai-response-heading">' . esc_html__( 'Before (Non-Compliant Code)', 'wp-ada-compliance-basic' ) . '</h4>';
+	echo '<pre class="wp-ada-ai-code-block"><code>' . esc_html( $before_code ) . '</code></pre>';
+
+	echo '<h4 class="wp-ada-ai-response-heading">' . esc_html__( 'After (WCAG 2.2 AA Compliant Fix)', 'wp-ada-compliance-basic' ) . '</h4>';
+	echo '<pre class="wp-ada-ai-code-block"><code>' . esc_html( $after_code ) . '</code></pre>';
+
+	echo '<h4 class="wp-ada-ai-response-heading">' . esc_html__( 'Step-by-Step Guidance', 'wp-ada-compliance-basic' ) . '</h4>';
+	echo '<ul class="wp-ada-ai-guidance-list">';
+	echo '<li>' . esc_html__( 'Write concise alternative text (typically under 125 characters) that conveys the same information as the image in context.', 'wp-ada-compliance-basic' ) . '</li>';
+	echo '<li>' . esc_html__( 'If the image is purely decorative and adds no meaning, use an empty alt attribute (alt="") so screen readers skip it.', 'wp-ada-compliance-basic' ) . '</li>';
+	echo '</ul>';
+
+	// Pro 1-Click Fix preview box.
+	echo '<div class="wp-ada-ai-fix-preview">';
+	echo '<div class="wp-ada-ai-fix-preview-copy">';
+	echo '<strong class="wp-ada-ai-fix-preview-title">' . esc_html__( 'Auto-Correct This Issue (Pro Feature)', 'wp-ada-compliance-basic' ) . '</strong>';
+	echo '<span class="wp-ada-ai-fix-preview-desc">' . esc_html__( 'In the full version, AccessiBot verifies the affected element in your content and lets you apply the fix directly from the report with one click.', 'wp-ada-compliance-basic' ) . '</span>';
+	echo '</div>';
+	echo '<span class="wp-ada-ai-fix-preview-pill"><i class="fas fa-magic" aria-hidden="true"></i> ' . esc_html__( 'Apply Fix to Post (Pro)', 'wp-ada-compliance-basic' ) . '</span>';
+	echo '</div>';
+
+	echo '</div>'; // End .wp-ada-ai-example-content.
+	echo '</section>';
+
+	// Section 2: Marketing Pitch & Upgrade CTA.
+	echo '<section class="wp-ada-ai-pitch-card" aria-labelledby="wp-ada-basic-ai-pitch-heading">';
+	echo '<h3 id="wp-ada-basic-ai-pitch-heading" class="wp-ada-ai-pitch-title">' . esc_html__( 'Unlock Real-Time AccessiBot AI Remediation in Pro', 'wp-ada-compliance-basic' ) . '</h3>';
+	echo '<p class="wp-ada-ai-pitch-text">' . esc_html__( 'Stop spending hours researching WCAG specifications and rewriting code by hand. Upgrade to WP ADA Compliance Check Pro to get tailored AI guidance, ready-to-use Before/After code snippets, and 1-click fixes for every issue in your compliance report.', 'wp-ada-compliance-basic' ) . '</p>';
+
+	echo '<ul class="wp-ada-ai-pitch-features">';
+	echo '<li><i class="fas fa-magic" aria-hidden="true"></i> <span><strong>' . esc_html__( '1-Click Code Remediation:', 'wp-ada-compliance-basic' ) . '</strong> ' . esc_html__( 'Generate and apply WCAG 2.2 AA compliant HTML fixes directly inside your reports.', 'wp-ada-compliance-basic' ) . '</span></li>';
+	echo '<li><i class="fas fa-image" aria-hidden="true"></i> <span><strong>' . esc_html__( 'AI Alt Text Generator:', 'wp-ada-compliance-basic' ) . '</strong> ' . esc_html__( 'Automatically analyze media library images and draft accurate, context-aware alt text.', 'wp-ada-compliance-basic' ) . '</span></li>';
+	echo '<li><i class="fas fa-file-pdf" aria-hidden="true"></i> <span><strong>' . esc_html__( 'PDF Remediation & HTML Conversion:', 'wp-ada-compliance-basic' ) . '</strong> ' . esc_html__( 'Remediate inaccessible PDFs into tagged PDFs or accessible WordPress HTML pages.', 'wp-ada-compliance-basic' ) . '</span></li>';
+	echo '</ul>';
+
+	echo '<div class="wp-ada-ai-pitch-actions">';
+	echo '<a href="' . esc_url( 'https://www.wpadacompliance.com' ) . '" target="_blank" rel="noopener noreferrer" class="wp-ada-ai-cta-primary"><i class="fas fa-rocket" aria-hidden="true"></i> ' . esc_html__( 'Upgrade to WP ADA Compliance Check Pro', 'wp-ada-compliance-basic' ) . '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'wp-ada-compliance-basic' ) . '</span></a>';
+	echo '<a href="' . esc_url( 'https://www.wpadacompliance.com/pdf-remediation/' ) . '" target="_blank" rel="noopener noreferrer" class="wp-ada-ai-cta-secondary">' . esc_html__( 'Learn About AI Credits & PDF Remediation', 'wp-ada-compliance-basic' ) . '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'wp-ada-compliance-basic' ) . '</span> <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>';
+	echo '</div>';
+	echo '</section>';
+
+	echo '</div>'; // End .accessibot-ai-modal-body.
+	echo '</div>'; // End .wp-ada-compliance-modal-inner.
+	echo '</div>'; // End .wp-ada-basic-ask-ai-modal.
 }
 
 /**
@@ -667,21 +744,35 @@ function wp_ada_compliance_basic_referencereport_page() {
 	$settingsuser = get_option( 'wp_ada_compliance_basic_settingsusers', 'manage_options' );
 
 	echo '<div class="adaReferenceReport">';
-	echo '<h2>' . esc_html__( 'ADA Compliance Guidelines Reference', 'wp-ada-compliance-basic' ) . '</h2>';
+	echo '<h1>' . esc_html__( 'ADA Compliance Guidelines Reference', 'wp-ada-compliance-basic' ) . '</h1>';
 
-			echo '<a href="' . esc_url( get_site_url() ) . '/wp-admin/admin.php?page=ada_compliance/compliancereportbasic.php" class="btnwpada btnwpada-primary"><i class="fas fa-file-alt" aria-hidden="true"></i> ';
+	echo '<div class="wp-ada-compliance-settings-page-buttonrow">';
+	echo '<a href="' . esc_url( admin_url( 'admin.php?page=ada_compliance/compliancereportbasic.php' ) ) . '" class="btnwpada btnwpada-primary"><i class="fas fa-file-alt" aria-hidden="true"></i> ';
 	esc_html_e( 'View Report', 'wp-ada-compliance-basic' );
 	echo '</a> ';
 
 	if ( current_user_can( $settingsuser ) ) {
-		echo '<a href="' . esc_url( get_site_url() ) . '/wp-admin/admin.php?page=wp-ada-compliance-basic-admin" class="btnwpada btnwpada-primary"><i class="fas fa-cog" aria-hidden="true"></i> ';
+		echo '<a href="' . esc_url( admin_url( 'admin.php?page=wp-ada-compliance-basic-admin' ) ) . '" class="btnwpada btnwpada-primary"><i class="fas fa-cog" aria-hidden="true"></i> ';
 		esc_html_e( 'Settings', 'wp-ada-compliance-basic' );
 		echo '</a> ';
 	}
 
 	echo '<a href="#" class="btnwpada btnwpada-primary" onclick="javascript:window.print(); return false;"><i class="fas fa-print" aria-hidden="true"></i> ' . esc_html__( 'Print', 'wp-ada-compliance-basic' ) . '</a>';
+	echo '</div>';
 
 	echo '<p class="adamarketingtext">' . esc_html__( 'The WP ADA Compliance Basic Plugin evaluates content for the most common issues typically found in the WordPress page editor. The full version will scan your entire website and includes many accessibility checks not available in the basic plugin. The full version also corrects many issues automatically. The following is a list of issues that the basic plugin will identify.', 'wp-ada-compliance-basic' ) . '</p>';
+
+	// Reference search and severity filters
+	echo '<div class="wp-ada-settings-search-bar" style="margin-bottom:15px;">';
+	echo '<label for="wp-ada-ref-search"><i class="fas fa-search" aria-hidden="true"></i> ' . esc_html__( 'Search Guidelines', 'wp-ada-compliance-basic' ) . '</label>';
+	echo '<input type="search" id="wp-ada-ref-search" placeholder="' . esc_attr__( 'Type to filter reference guidelines...', 'wp-ada-compliance-basic' ) . '" aria-describedby="wp-ada-ref-status" />';
+	echo '<div class="wp-ada-ref-severity-actions" style="margin-top:10px;">';
+	echo '<button type="button" class="btnwpada btnwpada-primary wp-ada-ref-filter-btn active" data-severity="all" aria-pressed="true">' . esc_html__( 'All Guidelines', 'wp-ada-compliance-basic' ) . '</button> ';
+	echo '<button type="button" class="btnwpada wp-ada-ref-filter-btn" data-severity="error" aria-pressed="false">' . esc_html__( 'Errors Only', 'wp-ada-compliance-basic' ) . '</button> ';
+	echo '<button type="button" class="btnwpada wp-ada-ref-filter-btn" data-severity="alert" aria-pressed="false">' . esc_html__( 'Suggested Improvements', 'wp-ada-compliance-basic' ) . '</button>';
+	echo '</div>';
+	echo '<div id="wp-ada-ref-status" role="status" aria-live="polite" aria-atomic="true" style="font-weight: 600; margin-top: 10px; display: block;"></div>';
+	echo '</div>';
 
 	echo '<p class="wp_ada_error_key">';
 		echo '<i class="fas fa-exclamation-circle" aria-hidden="true"></i> ';
@@ -696,7 +787,8 @@ function wp_ada_compliance_basic_referencereport_page() {
 	// display error references.
 	if ( is_array( $wp_ada_compliance_basic_def ) ) {
 		foreach ( $wp_ada_compliance_basic_def as $rows => $row ) {
-			echo '<div class="adaReference">';
+			$severity = strstr( $row['DisplayError'], 'WPADAWARNING' ) ? 'error' : 'alert';
+			echo '<div class="adaReference" data-severity="' . esc_attr( $severity ) . '">';
 			if ( strstr( $row['DisplayError'], 'WPADAWARNING' ) ) {
 				echo '<i class="fas fa-ban" aria-hidden="true"></i>';
 			} elseif ( strstr( $row['DisplayError'], 'WPADAALERT' ) ) {
@@ -706,12 +798,6 @@ function wp_ada_compliance_basic_referencereport_page() {
 			if ( '' != $row['Reference'] ) {
 				echo ' <a href="' . esc_url( $row['ReferenceURL'] ) . '" target="_blank" class="adaNewWindowInfo">' . esc_html( $row['Reference'] ) . ' <i class="fas fa-external-link-alt" aria-hidden="true"><span class="wp_ada_hidden">' . esc_html__( 'opens in a new window', 'wp-ada-compliance-basic' ) . '</span></i></a>';
 			}
-			echo '<a href="#" class="adaHelpLinkToggle adaHelpLink viewHelp' . esc_attr( $rows ) . '"><i class="fas fa-question-circle" aria-hidden="true"></i> ' . esc_html__( 'HELP', 'wp-ada-compliance-basic' ) . ' </i></a>';
-			echo '<div class="adaHelpText helptext' . esc_attr( $rows ) . '">' . wp_kses_post( $row['HelpINSTR'] );
-			if ( '' != $row['HelpURL'] ) {
-				echo ' <a href="' . esc_url( $row['HelpURL'] ) . '" target="_blank" class="adaViewbar adaNewWindowInfo">' . esc_html__( 'More Help', 'wp-ada-compliance-basic' ) . ' <i class="fas fa-external-link-alt" aria-hidden="true"><span class="wp_ada_hidden">' . esc_html__( 'opens in a new window', 'wp-ada-compliance-basic' ) . '</span></i></a>';
-			}
-			echo '</div>';
 			echo '</div>';
 
 		}
@@ -777,15 +863,14 @@ function wp_ada_compliance_basic_dropdown_builder( $view, $error, $type, $search
 	}
 	echo '</select></label> ';
 	echo '<label for="searchtitle" class="wp_ada_label">';
-	echo esc_html__( 'Search:', 'wp-ada-compliance' );
-	echo '<input type="text" name="searchtitle" id="searchtitle" value="';
-
+	echo esc_html__( 'Search: ', 'wp-ada-compliance-basic' );
+	echo '<input size="20" type="search" name="searchtitle" id="searchtitle" value="';
 	echo esc_attr( stripslashes( $searchtitle ) );
-
-	echo '" aria-label="' . esc_html__( 'Post Title or Post ID', 'wp-ada-compliance-basic' ) . '" placeholder="' . esc_html__( 'Post Title or Post ID', 'wp-ada-compliance-basic' ) . '" onfocus="this.value=\'\'"></label>';
+	echo '" title="' . esc_attr__( 'Title, ID or Link', 'wp-ada-compliance-basic' ) . '" placeholder="' . esc_attr__( 'Title, ID or Link', 'wp-ada-compliance-basic' ) . '"></label>';
+	echo '<div class="wp-ada-filter-row">';
 
 	// sort list.
-	echo '<label for="sort" class="wp_ada_label sortby">' . esc_html__( 'Sort by: ', 'wp-ada-compliance-basic' ) . ' <select id="sort" name="sort">
+	echo '<label for="sort" class="wp_ada_label">' . esc_html__( 'Sort by: ', 'wp-ada-compliance-basic' ) . ' <select id="sort" name="sort">
 ';
 	echo '<option value="1"';
 	if ( 1 == $sort ) {
@@ -823,14 +908,14 @@ function wp_ada_compliance_basic_dropdown_builder( $view, $error, $type, $search
 	echo esc_html__( 'Title', 'wp-ada-compliance-basic' );
 	echo '</option>';
 	echo '</select></label>';
-	echo '<br><br><label for="modifieddate" class="wp_ada_label">';
+	echo '<label for="modifieddate" class="wp_ada_label">';
 	echo esc_html__( 'Modified Date: ', 'wp-ada-compliance-basic' );
 	echo '<input size="10" type="date" name="modifieddate" readonly id="modifieddate" value="" title="' . esc_html__( 'Not available in the basic version', 'wp-ada-compliance-basic' ) . '"></label>';
-	echo '<p class="wp-ada-compliance-filters">
-<label for="excludethemes" class="wp_ada_label wp_ada_label_disabled" title="' . esc_html__( 'Not available in the basic version', 'wp-ada-compliance-basic' ) . '"><input type="checkbox" name="excludethemes" id="excludethemes" value="1" disabled>' . esc_html__( 'hide theme issues', 'wp-ada-compliance' ) . '</label><label for="excludedups" class="wp_ada_label wp_ada_label_disabled" title="' . esc_html__( 'Not available in the basic version', 'wp-ada-compliance-basic' ) . '"><input disabled type="checkbox" name="excludedups" id="excludedups" value="1">' . esc_html__( 'hide duplicates', 'wp-ada-compliance' ) . '</label>';
+	echo '</div><fieldset class="wp-ada-compliance-filters"><legend class="screen-reader-text">' . esc_html__( 'Filter display options', 'wp-ada-compliance-basic' ) . '</legend>
+<label for="excludethemes" class="wp_ada_label wp_ada_label_disabled" title="' . esc_html__( 'Not available in the basic version', 'wp-ada-compliance-basic' ) . '"><input type="checkbox" name="excludethemes" id="excludethemes" value="1" disabled>' . esc_html__( 'hide theme issues', 'wp-ada-compliance-basic' ) . '</label><label for="excludedups" class="wp_ada_label wp_ada_label_disabled" title="' . esc_html__( 'Not available in the basic version', 'wp-ada-compliance-basic' ) . '"><input disabled type="checkbox" name="excludedups" id="excludedups" value="1">' . esc_html__( 'hide duplicates', 'wp-ada-compliance-basic' ) . '</label></fieldset>';
 
 	// submit.
-	echo '<p><input type="submit" value="' . esc_html__( 'Filter', 'wp-ada-compliance-basic' ) . '" class=" wp_ada_label btnwpada btnwpada-primary filterbtn" /></p>';
+	echo '<input type="submit" value="' . esc_attr__( 'Filter', 'wp-ada-compliance-basic' ) . '" class="wp_ada_label btnwpada btnwpada-primary filterbtn" />';
 
 	// display filter message.
 	if ( isset( $showresults ) ) {
@@ -1663,4 +1748,215 @@ function wp_ada_compliance_basic_get_trusted_tags_array() {
 	);
 
 	return $trustedtags;
+}
+
+/**
+ * Export report to PDF.
+ */
+function wp_ada_compliance_basic_export_report() {
+	global $wpdb;
+	$wp_ada_compliance_basic_def = wp_ada_compliance_basic_def();
+
+	if ( isset( $_SERVER['REQUEST_URI'] ) ) {
+		$requesturi = esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) );
+	} else {
+		$requesturi = '';
+	}
+
+	if ( current_user_can( 'edit_pages' ) && '' !== $requesturi && stristr( $requesturi, 'ada_compliance/export-report.php' ) && isset( $_REQUEST['_wpnonce'] ) && wp_verify_nonce( sanitize_key( $_REQUEST['_wpnonce'] ), 'wp-ada-compliance-nonce' ) ) {
+
+		wp_ada_compliance_basic_form_values();
+
+		$view        = isset( $_GET['view'] ) ? (int) $_GET['view'] : 1;
+		$sort        = isset( $_GET['sort'] ) ? (int) $_GET['sort'] : 1;
+		$errorid     = isset( $_GET['errorid'] ) ? sanitize_text_field( wp_unslash( $_GET['errorid'] ) ) : '';
+		$error       = isset( $_GET['error'] ) ? sanitize_text_field( wp_unslash( $_GET['error'] ) ) : '';
+		$type        = isset( $_GET['type'] ) ? sanitize_text_field( wp_unslash( $_GET['type'] ) ) : '';
+		$searchtitle = isset( $_GET['searchtitle'] ) ? sanitize_text_field( wp_unslash( $_GET['searchtitle'] ) ) : '';
+
+		$sortby = 'date DESC, ' . $wpdb->prefix . 'wp_ada_compliance_basic.id DESC';
+		if ( 2 === $sort ) {
+			$sortby = $wpdb->prefix . 'wp_ada_compliance_basic.errorcode asc';
+		} elseif ( 3 === $sort ) {
+			$sortby = $wpdb->prefix . 'wp_ada_compliance_basic.type desc';
+		} elseif ( 4 === $sort ) {
+			$sortby = $wpdb->prefix . 'wp_ada_compliance_basic.ignre desc';
+		} elseif ( 5 === $sort ) {
+			$sortby = $wpdb->prefix . 'wp_ada_compliance_basic.posttitle asc';
+		}
+
+		$query = 'SELECT * FROM ' . $wpdb->prefix . 'wp_ada_compliance_basic WHERE %d ';
+		$query_variables[] = 1;
+
+		if ( 1 === $view ) {
+			$query .= ' AND ignre != %d ';
+			$query_variables[] = 1;
+		} elseif ( 3 === $view ) {
+			$query .= ' AND ignre = %d ';
+			$query_variables[] = 1;
+		} elseif ( 4 === $view ) {
+			$query .= ' AND ignre = %d ';
+			$query_variables[] = 2;
+		}
+
+		if ( '' !== $errorid && 0 != $errorid ) {
+			if ( 'attachment' === $type ) {
+				$query .= ' AND (postid = %d OR attachmentid = %d) ';
+				$query_variables[] = (int) $errorid;
+				$query_variables[] = (int) $errorid;
+			} else {
+				$query .= ' AND postid = %d ';
+				$query_variables[] = (int) $errorid;
+			}
+		}
+
+		if ( '' !== $type ) {
+			if ( 'theme' === $type ) {
+				$query .= ' AND type = %s ';
+				$query_variables[] = $type;
+			} elseif ( 'attachment' === $type ) {
+				$query .= ' AND (type = %s OR type = %s) ';
+				$query_variables[] = 'attachment';
+				$query_variables[] = 'pdf';
+			} else {
+				$query .= ' AND type = %s ';
+				$query_variables[] = $type;
+			}
+		}
+
+		if ( '' !== $error ) {
+			$query .= ' AND errorcode = %s ';
+			$query_variables[] = $error;
+		}
+
+		if ( '' !== $searchtitle ) {
+			$query .= ' AND (posttitle LIKE %s OR locationnotes LIKE %s) ';
+			$query_variables[] = '%' . $wpdb->esc_like( $searchtitle ) . '%';
+			$query_variables[] = '%' . $wpdb->esc_like( $searchtitle ) . '%';
+		}
+
+		$query .= " ORDER BY {$sortby}";
+
+		$results = $wpdb->get_results( $wpdb->prepare( $query, $query_variables ), ARRAY_A );
+
+		$headers = array(
+			__( 'Title', 'wp-ada-compliance-basic' ),
+			__( 'URL', 'wp-ada-compliance-basic' ),
+			__( 'Content Type', 'wp-ada-compliance-basic' ),
+			__( 'Status', 'wp-ada-compliance-basic' ),
+			__( 'Severity', 'wp-ada-compliance-basic' ),
+			__( 'Issue Type', 'wp-ada-compliance-basic' ),
+			__( 'Issue Description', 'wp-ada-compliance-basic' ),
+			__( 'Affected Code', 'wp-ada-compliance-basic' ),
+			__( 'Date Found', 'wp-ada-compliance-basic' ),
+			__( 'Notes', 'wp-ada-compliance-basic' ),
+		);
+		$widths = array( 28, 38, 22, 15, 22, 26, 48, 46, 18, 28 );
+
+		$issue_rows    = array();
+		$error_count   = 0;
+		$alert_count   = 0;
+		$open_count    = 0;
+		$ignored_count = 0;
+		$fixed_count   = 0;
+		$type_counts   = array();
+
+		if ( is_array( $results ) && count( $results ) > 0 ) {
+			foreach ( $results as $row ) {
+				$row_title = isset( $row['posttitle'] ) ? wp_strip_all_tags( (string) $row['posttitle'] ) : '';
+				$row_type  = isset( $row['type'] ) ? (string) $row['type'] : '';
+				$row_url   = (int) $row['postid'] > 0 ? (string) get_permalink( (int) $row['postid'] ) : '';
+
+				$location_text = trim( wp_strip_all_tags( (string) wp_ada_compliance_basic_format_error_location( $row['ignre'], $row['errorcode'], $row_type, $row['id'], $row['themeerror'], 0 ) ) );
+				$content_type  = ( '' !== $location_text ) ? ( $row_type . ' - ' . $location_text ) : $row_type;
+
+				$ignre_val = isset( $row['ignre'] ) ? (int) $row['ignre'] : 0;
+				if ( 1 === $ignre_val ) {
+					$status_label = __( 'Ignored', 'wp-ada-compliance-basic' );
+					$ignored_count++;
+				} elseif ( 2 === $ignre_val ) {
+					$status_label = __( 'Fixed', 'wp-ada-compliance-basic' );
+					$fixed_count++;
+				} else {
+					$status_label = __( 'Open', 'wp-ada-compliance-basic' );
+					$open_count++;
+				}
+
+				$err_key     = isset( $row['errorcode'] ) ? (string) $row['errorcode'] : '';
+				$err_def     = isset( $wp_ada_compliance_basic_def[ $err_key ] ) ? $wp_ada_compliance_basic_def[ $err_key ] : array();
+				$display_err = isset( $err_def['DisplayError'] ) ? (string) $err_def['DisplayError'] : '';
+
+				$severity_label = strstr( $display_err, 'WPADAWARNING' ) ? __( 'Error', 'wp-ada-compliance-basic' ) : __( 'Alert', 'wp-ada-compliance-basic' );
+				if ( strstr( $display_err, 'WPADAWARNING' ) ) {
+					$error_count++;
+				} else {
+					$alert_count++;
+				}
+
+				$issue_type = isset( $err_def['Settings'] ) ? (string) $err_def['Settings'] : $err_key;
+				if ( '' !== $issue_type ) {
+					$type_counts[ $issue_type ] = isset( $type_counts[ $issue_type ] ) ? $type_counts[ $issue_type ] + 1 : 1;
+				}
+
+				$issue_desc = '';
+				if ( ! empty( $err_def['StoredError'] ) ) {
+					$issue_desc = trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( html_entity_decode( (string) $err_def['StoredError'], ENT_QUOTES, 'UTF-8' ) ) ) );
+				} elseif ( ! empty( $err_def['DisplayError'] ) ) {
+					$issue_desc = trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( html_entity_decode( (string) $err_def['DisplayError'], ENT_QUOTES, 'UTF-8' ) ) ) );
+				} elseif ( ! empty( $err_def['Settings'] ) ) {
+					$issue_desc = trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( html_entity_decode( (string) $err_def['Settings'], ENT_QUOTES, 'UTF-8' ) ) ) );
+				} elseif ( ! empty( $row['locationnotes'] ) ) {
+					$issue_desc = trim( wp_strip_all_tags( (string) $row['locationnotes'] ) );
+				} elseif ( '' !== $err_key ) {
+					$issue_desc = str_replace( '_', ' ', $err_key );
+				}
+
+				$code_snippet = isset( $row['object'] ) ? str_replace( '[newline]', "\n", (string) $row['object'] ) : '';
+				$found_date   = isset( $row['date'] ) ? (string) $row['date'] : '';
+				$row_notes    = isset( $row['notes'] ) ? wp_strip_all_tags( (string) $row['notes'] ) : '';
+
+				$issue_rows[] = array(
+					$row_title,
+					$row_url,
+					$content_type,
+					$status_label,
+					$severity_label,
+					$issue_type,
+					$issue_desc,
+					$code_snippet,
+					$found_date,
+					$row_notes,
+				);
+			}
+		}
+
+		$site_slug = sanitize_title( (string) get_bloginfo( 'name' ) );
+		$base_name = ( '' !== $site_slug ? $site_slug . '-' : '' ) . 'ada-report-' . gmdate( 'Y-m-d' );
+
+		$pdf_method = get_option( 'wp_ada_compliance_basic_pdf_export_method', 'print' );
+		$pdf_meta   = array(
+			'site_name'   => (string) get_bloginfo( 'name' ),
+			'site_url'    => (string) get_site_url(),
+			'export_date' => gmdate( 'Y-m-d H:i:s' ),
+			'total'       => count( $issue_rows ),
+			'errors'      => $error_count,
+			'alerts'      => $alert_count,
+			'open'        => $open_count,
+			'ignored'     => $ignored_count,
+			'fixed'       => $fixed_count,
+		);
+
+		require_once plugin_dir_path( __FILE__ ) . 'pdf-export.php';
+
+		if ( 'direct' === $pdf_method ) {
+			wp_ada_compliance_basic_stream_direct_pdf( $base_name, $pdf_meta, $type_counts, $headers, $issue_rows, $widths );
+		} else {
+			$logo_html = '';
+			$image_id  = get_option( 'wp_ada_compliance_basic_report_logo' );
+			if ( intval( $image_id ) > 0 ) {
+				$logo_html = wp_get_attachment_image( $image_id, 'full', false, array( 'id' => 'wp-ada-compliance-logo' ) );
+			}
+			wp_ada_compliance_basic_render_print_pdf_view( $base_name, $pdf_meta, $type_counts, $headers, $issue_rows, $logo_html );
+		}
+	}
 }
