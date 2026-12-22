@@ -85,6 +85,7 @@ function wp_ada_compliance_basic_check_svg_img( $svg, $dom ) {
 		$title = $svg[0]->find( 'title' );
 
 		if ( ( 0 == count( $title ) || '' == $title[0]->innertext )
+		&& '' == trim( (string) $svg[0]->getAttribute( 'aria-label' ) )
 		&& '' == wp_ada_compliance_basic_get_aria_values( $dom, $svg[0], 'aria-labelledby' )
 		&& '' == wp_ada_compliance_basic_get_aria_values( $dom, $svg[0], 'aria-describedby' ) ) {
 			return 0;
@@ -93,6 +94,7 @@ function wp_ada_compliance_basic_check_svg_img( $svg, $dom ) {
 		$title = $svg->find( 'title' );
 
 		if ( ( 0 == count( $title ) || '' == $title[0]->innertext )
+		&& '' == trim( (string) $svg->getAttribute( 'aria-label' ) )
 		&& '' == wp_ada_compliance_basic_get_aria_values( $dom, $svg, 'aria-labelledby' )
 		&& '' == wp_ada_compliance_basic_get_aria_values( $dom, $svg, 'aria-describedby' ) ) {
 			return 0;

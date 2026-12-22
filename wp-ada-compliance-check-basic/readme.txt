@@ -5,7 +5,7 @@ Tags: accessibility, ada, section 508, classicpress, accessability, ada complian
 Requires at least: 4.6
 Tested up to: 7.2
 Requires PHP: 5.5
-Stable tag: 3.2.0.2
+Stable tag: 3.2.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -100,6 +100,9 @@ Yes, the WP ADA Compliance Plugin has been tested to work with ClassicPress.
 1. Links to the WAVE Web Accessibility Evaluation tool can be used to browse your website to identify potential problems in your theme files.
 
 == Changelog ==
+= 3.2.0.3 =
+1. Added `aria-label` attribute support when checking SVG elements for accessible names in empty anchor tag and invalid image alt text rules
+
 = 3.2.0.2 =
 1. Fixed PDF export excluding records with ignore status 2 when viewing current issues
 
