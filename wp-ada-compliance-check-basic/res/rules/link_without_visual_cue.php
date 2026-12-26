@@ -17,6 +17,11 @@ function wp_ada_compliance_basic_validate_link_without_visual_cue( $content, $po
 		return 1;
 	}
 
+	// skip when auto-fixed by the Basic force link underline filter.
+	if ( 'true' === get_option( 'wp_ada_compliance_basic_force_link_underline', 'false' ) ) {
+		return 1;
+	}
+
 	if ( 'css' != $postinfo['type'] ) {
 
 		$dom = str_get_html( $content );

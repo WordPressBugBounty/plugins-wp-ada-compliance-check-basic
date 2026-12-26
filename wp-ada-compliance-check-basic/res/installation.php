@@ -41,6 +41,20 @@ function wp_ada_compliance_basic_install( $network_wide = false ) {
 		wp_ada_compliance_basic_create_tables();
 	}
 }
+
+/**
+ * Run on plugin activation only (not during version upgrades).
+ *
+ * @param bool $network_wide Whether activated network-wide.
+ */
+function wp_ada_compliance_basic_on_activate( $network_wide = false ) {
+	wp_ada_compliance_basic_install( $network_wide );
+
+	// Redirect to Settings -> Content Filters whenever the plugin is activated (except network-wide).
+	if ( ! $network_wide ) {
+		set_transient( 'wp_ada_compliance_basic_do_activation_redirect', 1, 60 );
+	}
+}
 /**
  * Create database table
  */
@@ -186,6 +200,11 @@ function wp_ada_compliance_basic_check_version() {
 
 		if ( '' != $stored_option_version && version_compare( $stored_option_version, '3.0.8', '<=' ) ) {
 			wp_ada_compliance_upgrade_to_version_3_0_8();
+		}
+
+		// Show one-time admin notice after upgrading an existing install.
+		if ( ! empty( $stored_option_version ) ) {
+			update_option( 'wp_ada_compliance_basic_show_filters_notice', '1' );
 		}
 
 		update_option( 'wp_ada_compliance_basic_version', $current_version['Version'] );

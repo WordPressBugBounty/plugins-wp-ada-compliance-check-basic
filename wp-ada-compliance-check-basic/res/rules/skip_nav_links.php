@@ -18,6 +18,11 @@ function wp_ada_compliance_basic_validate_skip_nav_links( $content, $postinfo ) 
 		return;
 	}
 
+	// skip when auto-fixed by the Basic skip link filter.
+	if ( 'true' === get_option( 'wp_ada_compliance_basic_add_skip_link', 'false' ) ) {
+		return;
+	}
+
 	$dom = str_get_html( $postinfo['fullcontent'] );
 
 	$code            = '';

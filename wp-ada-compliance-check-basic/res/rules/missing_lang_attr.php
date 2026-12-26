@@ -22,6 +22,11 @@ function wp_ada_compliance_basic_validate_missing_lang_attr( $content, $postinfo
 		return;
 	}
 
+	// skip when auto-fixed by the Basic lang & dir filter.
+	if ( 'true' === get_option( 'wp_ada_compliance_basic_add_lang_dir', 'false' ) ) {
+		return;
+	}
+
 	$dom = str_get_html( $content );
 
 	$html = $dom->find( 'html' );

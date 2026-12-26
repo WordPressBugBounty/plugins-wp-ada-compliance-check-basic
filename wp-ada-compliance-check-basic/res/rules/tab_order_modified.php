@@ -20,6 +20,11 @@ function wp_ada_compliance_basic_validate_tab_order_modified( $content, $postinf
 		return 1;
 	}
 
+	// skip when auto-fixed by the Basic remove tabindex filter.
+	if ( 'true' === get_option( 'wp_ada_compliance_basic_remove_tabindex', 'false' ) ) {
+		return 1;
+	}
+
 	$tags = array( 'a', 'input', 'select', 'textarea', 'button', 'datalist', 'output', 'area' );
 
 	foreach ( $tags as $tag ) {

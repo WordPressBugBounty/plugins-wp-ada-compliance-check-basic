@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WP ADA Compliance Check Basic
  * Description: Comply with SECTION 508 and WC3/WCAG Web Accessibility Standards. This easy to use plugin evaluates pages for the most common issues as they are published. Upgrade to the full version to unlock all the great features including complete scans of your website pages, posts, media library images and custom post types.
- * Version: 3.2.0.3
+ * Version: 3.2.0.4
  * Plugin URI: https://wordpress.org/plugins/wp-ada-compliance-check-basic/
  * Author: AlumniOnline Web Services LLC
  * Author URI: https://www.wpadacompliance.com/
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * PLUGIN INSTALLATION
 */
-register_activation_hook( __FILE__, 'wp_ada_compliance_basic_install' );
+register_activation_hook( __FILE__, 'wp_ada_compliance_basic_on_activate' );
 register_uninstall_hook( __FILE__, 'wp_ada_compliance_basic_uninstall' );
 
 /**
@@ -55,6 +55,7 @@ add_action(
 );
 
 require plugin_dir_path( __FILE__ ) . 'res/content_validation.php';
+require plugin_dir_path( __FILE__ ) . 'res/content_filters.php';
 require plugin_dir_path( __FILE__ ) . 'res/reports.php';
 require plugin_dir_path( __FILE__ ) . 'res/sendmail.php';
 require plugin_dir_path( __FILE__ ) . 'res/content_posts.php';
@@ -80,7 +81,10 @@ add_action( 'update_option_wp_ada_compliance_basic_scan_rules', 'wp_ada_complian
 add_action( 'wp_dashboard_setup', 'wp_ada_compliance_basic_dashboard_widgets' ); // add dashboard widget with stats.
 add_filter( 'option_page_capability_wp_ada_compliance_basic_options', 'wp_ada_compliance_basic_set_role' ); // set capability for settings page.
 add_action( 'admin_init', 'wp_ada_compliance_basic_check_version' ); // check version and update update database as required.
+add_action( 'admin_init', 'wp_ada_compliance_basic_activation_redirect' ); // redirect once after fresh install.
+add_action( 'admin_init', 'wp_ada_compliance_basic_handle_dismiss_notice' ); // dismiss one-time upgrade notice.
 add_action( 'admin_notices', 'wp_ada_compliance_basic_admin_notices' ); // display messages / admin notices.
+add_action( 'admin_notices', 'wp_ada_compliance_basic_new_filters_upgrade_notice' ); // one-time upgrade notice for new filters.
 
 // add scan link to post and page list.
 add_filter( 'post_row_actions', 'wp_ada_compliance_basic_add_post_editor_link', 10, 2 );
@@ -316,6 +320,63 @@ function wp_ada_compliance_basic_admin_notices() {
 			echo '</div>';
 		}
 	}
+}
+
+/**
+ * Redirect once to the plugin Settings page after a fresh install/activation.
+ */
+function wp_ada_compliance_basic_activation_redirect() {
+	if ( ! get_transient( 'wp_ada_compliance_basic_do_activation_redirect' ) ) {
+		return;
+	}
+	delete_transient( 'wp_ada_compliance_basic_do_activation_redirect' );
+
+	if ( wp_doing_ajax() || is_network_admin() || isset( $_GET['activate-multi'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		return;
+	}
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+
+	wp_safe_redirect( admin_url( 'admin.php?page=wp-ada-compliance-basic-admin#wp_ada_compliance_basic_filters' ) );
+	exit;
+}
+
+/**
+ * Handle dismissal of the one-time upgrade notice for new Content Filters.
+ */
+function wp_ada_compliance_basic_handle_dismiss_notice() {
+	if ( ! isset( $_POST['wp_ada_basic_dismiss_filters_notice'] ) ) {
+		return;
+	}
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	check_admin_referer( 'wp_ada_basic_dismiss_filters_notice_action', 'wp_ada_basic_dismiss_filters_nonce' );
+	update_option( 'wp_ada_compliance_basic_show_filters_notice', '0' );
+}
+
+/**
+ * Display a one-time admin notice after upgrade prompting users to enable the new Content Filters.
+ */
+function wp_ada_compliance_basic_new_filters_upgrade_notice() {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	if ( '1' !== get_option( 'wp_ada_compliance_basic_show_filters_notice', '0' ) ) {
+		return;
+	}
+
+	$settings_url = admin_url( 'admin.php?page=wp-ada-compliance-basic-admin#wp_ada_compliance_basic_filters' );
+	echo '<div class="notice notice-info" role="status" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px;">';
+	echo '<p style="margin: 0;"><strong>' . esc_html__( 'New in WP ADA Compliance Check Basic:', 'wp-ada-compliance-basic' ) . '</strong> ';
+	esc_html_e( 'Free automated Content Filters are now available (including lang/dir attributes, skip link, focus outlines, link underlines, scalable viewport, new-window handling, and more). All new filters default to Off.', 'wp-ada-compliance-basic' );
+	echo ' <a href="' . esc_url( $settings_url ) . '">' . esc_html__( 'Review and enable Content Filters', 'wp-ada-compliance-basic' ) . '</a></p>';
+	echo '<form method="post" style="margin: 0;">';
+	wp_nonce_field( 'wp_ada_basic_dismiss_filters_notice_action', 'wp_ada_basic_dismiss_filters_nonce' );
+	echo '<button type="submit" name="wp_ada_basic_dismiss_filters_notice" value="1" class="button button-secondary">' . esc_html__( 'Dismiss', 'wp-ada-compliance-basic' ) . '</button>';
+	echo '</form>';
+	echo '</div>';
 }
 
 /**
@@ -753,7 +814,7 @@ function wp_ada_compliance_basic_render_pro_promo_modal() {
 							</li>
 							<li>
 								<i class="fas fa-check-double" aria-hidden="true"></i>
-								<span><strong><?php esc_html_e( 'Expanded WCAG 2.2 AA & Auto-Corrections:', 'wp-ada-compliance-basic' ); ?></strong> <?php esc_html_e( 'Add 20+ extra accessibility checks and enable automatic filter-based fixes for common issues (skip links, focus indicators, landmarks, ARIA, and more).', 'wp-ada-compliance-basic' ); ?></span>
+								<span><strong><?php esc_html_e( 'Expanded WCAG 2.2 AA & Auto-Corrections:', 'wp-ada-compliance-basic' ); ?></strong> <?php esc_html_e( 'Add 31 extra accessibility checks (83 total) and upgrade from 11 Basic auto-fixes to 48 built-in Pro fixes (PDF upload blocking, file size/type on links, missing page titles, custom skip links, landmarks, ARIA, and more).', 'wp-ada-compliance-basic' ); ?></span>
 							</li>
 							<li>
 								<i class="fas fa-calendar-check" aria-hidden="true"></i>

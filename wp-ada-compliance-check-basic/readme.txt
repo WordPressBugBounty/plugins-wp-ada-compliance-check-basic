@@ -5,7 +5,7 @@ Tags: accessibility, ada, section 508, classicpress, accessability, ada complian
 Requires at least: 4.6
 Tested up to: 7.2
 Requires PHP: 5.5
-Stable tag: 3.2.0.3
+Stable tag: 3.2.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,7 +21,7 @@ WP ADA Compliance Check is a comprehensive web accessibility solution designed t
 
 **Basic vs. PRO at a glance:**
 * **Scan Coverage:** Up to 15 posts/pages (Basic) → Unlimited full-site + theme, widget, & linked-page scans (PRO)
-* **Checks & Fixes:** 52 accessibility checks (Basic) → 83 checks + automatic issue correction (PRO)
+* **Checks & Fixes:** 52 accessibility checks + 11 free auto-fixes (Basic) → 83 checks + 48 built-in auto-fixes + AccessiBot AI (PRO)
 * **Reporting:** Landscape PDF export (Basic) → White-label PDF, Excel (XLSX), CSV, & scheduled email reports (PRO)
 
 **[PRO]**  Scans the entire website: posts, pages, custom post types, theme files, widgets, shortcodes, custom fields, terms, menus, excerpts, archives, iframes, PDF files, css files and even linked pages.
@@ -100,6 +100,12 @@ Yes, the WP ADA Compliance Plugin has been tested to work with ClassicPress.
 1. Links to the WAVE Web Accessibility Evaluation tool can be used to browse your website to identify potential problems in your theme files.
 
 == Changelog ==
+= 3.2.0.4 =
+1. Added 11 free, opt-in automated Content Filters under Settings -> Content Filters (all default to Off): add missing `lang` & `dir` attributes, remove positive `tabindex`, remove redundant `title` attributes (preserving `title` when it is the only accessible name), force link underlines, make viewport scalable, handle new-window links (`remove` or `addtitle`), fixed "Skip to main content" skip link, label comment form, label search form, add focus outlines, and handle empty search queries (`search.php`).
+2. Updated scan rules (`missing_lang_attr`, `tab_order_modified`, `redundant_title_tag`, `link_without_visual_cue`, `new_window_tag`, `skip_nav_links`, `visual_focus_removed`) to suppress errors when the corresponding Basic auto-fix filter is enabled.
+3. Added activation redirect to Settings -> Content Filters whenever the plugin is enabled (single-site), plus a one-time dismissible upgrade notice prompting existing users to review the new filters.
+4. Updated Content Filters and AI Assistant tabs to list all 37 additional Pro-only auto-fixes (48 total), AccessiBot AI (10 starter credits included), and automated PDF/UA remediation features.
+
 = 3.2.0.3 =
 1. Added `aria-label` attribute support when checking SVG elements for accessible names in empty anchor tag and invalid image alt text rules
 

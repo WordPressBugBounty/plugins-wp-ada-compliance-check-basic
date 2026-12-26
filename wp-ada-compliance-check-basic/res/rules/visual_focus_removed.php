@@ -17,6 +17,11 @@ function wp_ada_compliance_basic_validate_visual_focus_removed( $content, $posti
 		return 1;
 	}
 
+	// skip when auto-fixed by the Basic focus outline filter.
+	if ( 'true' === get_option( 'wp_ada_compliance_basic_add_focus_outline', 'false' ) ) {
+		return 1;
+	}
+
 	if ( 'css' != $postinfo['type'] ) {
 
 		$dom = str_get_html( $content );

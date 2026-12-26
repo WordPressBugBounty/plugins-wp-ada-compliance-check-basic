@@ -20,6 +20,11 @@ function wp_ada_compliance_basic_validate_redundant_title_tag( $content, $postin
 		return 1;
 	}
 
+	// skip when auto-fixed by the Basic remove redundant title filter.
+	if ( 'true' === get_option( 'wp_ada_compliance_basic_remove_title_attrs', 'false' ) ) {
+		return 1;
+	}
+
 	// redundant title text without images.
 	$links      = $dom->find( 'a' );
 	$titlearray = array();

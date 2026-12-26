@@ -20,6 +20,12 @@ function wp_ada_compliance_basic_validate_new_window_tag( $content, $postinfo ) 
 		return 1;
 	}
 
+	// skip when auto-fixed by the Basic new-window links filter.
+	$new_window_mode = get_option( 'wp_ada_compliance_basic_new_window_links', 'false' );
+	if ( 'remove' === $new_window_mode || 'addtitle' === $new_window_mode ) {
+		return 1;
+	}
+
 	$links = $dom->find( 'a' );
 	foreach ( $links as $link ) {
 		$imagealtiscompliant = 0;
