@@ -161,6 +161,12 @@ function wp_ada_compliance_basic_scan_ada_compliance_post( $adacounter ) {
 
 	}
 
+	if ( 0 == $adacounter || count( $results ) < 5 || 3 == $adacounter ) {
+		if ( class_exists( 'WP_ADA_Review_Prompt' ) ) {
+			WP_ADA_Review_Prompt::record_scan_complete();
+		}
+	}
+
 	if ( count( $results ) < 5 || 3 == $adacounter ) {
 		echo 'complete';
 	}

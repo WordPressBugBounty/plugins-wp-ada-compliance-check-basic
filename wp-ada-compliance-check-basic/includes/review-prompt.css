@@ -1,0 +1,142 @@
+.wp-ada-review-prompt {
+	position: relative;
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 16px;
+	margin: 16px 20px 12px 2px;
+	padding: 16px 18px;
+	background: #ffffff;
+	border: 1px solid #cbd5e1;
+	border-radius: 8px;
+	box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+	color: #1d2327;
+	transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.wp-ada-review-prompt.is-hiding {
+	opacity: 0;
+	transform: translateY(-6px);
+	pointer-events: none;
+}
+
+.wp-ada-review-prompt__body {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.wp-ada-review-prompt__message {
+	margin: 0 0 4px;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.5;
+	color: #1d2327;
+}
+
+.wp-ada-review-prompt__subtext {
+	margin: 0 0 12px;
+	font-size: 13px;
+	line-height: 1.5;
+	color: #334155;
+}
+
+.wp-ada-review-prompt__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+}
+
+.wp-ada-review-prompt__btn {
+	box-sizing: border-box;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 36px;
+	padding: 6px 14px;
+	border-radius: 6px;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.4;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.wp-ada-review-prompt__btn--primary {
+	background: #1d5c8f;
+	border: 1px solid #15466e;
+	color: #ffffff;
+}
+
+.wp-ada-review-prompt__btn--primary:hover,
+.wp-ada-review-prompt__btn--primary:focus {
+	background: #15466e;
+	border-color: #0f3554;
+	color: #ffffff;
+}
+
+.wp-ada-review-prompt__btn--secondary {
+	background: #ffffff;
+	border: 1px solid #94a3b8;
+	color: #1e293b;
+}
+
+.wp-ada-review-prompt__btn--secondary:hover,
+.wp-ada-review-prompt__btn--secondary:focus {
+	background: #f8fafc;
+	border-color: #475569;
+	color: #0f172a;
+}
+
+.wp-ada-review-prompt__btn--link {
+	background: transparent;
+	border: 1px solid transparent;
+	color: #1d5c8f;
+	text-decoration: underline;
+	padding-left: 8px;
+	padding-right: 8px;
+}
+
+.wp-ada-review-prompt__btn--link:hover,
+.wp-ada-review-prompt__btn--link:focus {
+	color: #15466e;
+	background: #f8fafc;
+}
+
+.wp-ada-review-prompt__close {
+	flex: 0 0 auto;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	background: #ffffff;
+	border: 1px solid #cbd5e1;
+	border-radius: 6px;
+	color: #334155;
+	font-size: 20px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.wp-ada-review-prompt__close:hover,
+.wp-ada-review-prompt__close:focus {
+	background: #f8fafc;
+	border-color: #64748b;
+	color: #0f172a;
+}
+
+.wp-ada-review-prompt__btn:focus-visible,
+.wp-ada-review-prompt__close:focus-visible {
+	outline: 3px solid #005a87;
+	outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+	.wp-ada-review-prompt {
+		margin-right: 12px;
+		padding: 14px;
+	}
+}

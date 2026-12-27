@@ -5,7 +5,7 @@ Tags: accessibility, ada, section 508, classicpress, accessability, ada complian
 Requires at least: 4.6
 Tested up to: 7.2
 Requires PHP: 5.5
-Stable tag: 3.2.0.4
+Stable tag: 3.2.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,6 +22,7 @@ WP ADA Compliance Check is a comprehensive web accessibility solution designed t
 **Basic vs. PRO at a glance:**
 * **Scan Coverage:** Up to 15 posts/pages (Basic) → Unlimited full-site + theme, widget, & linked-page scans (PRO)
 * **Checks & Fixes:** 52 accessibility checks + 11 free auto-fixes (Basic) → 83 checks + 48 built-in auto-fixes + AccessiBot AI (PRO)
+* **Reporting & Proof:** Basic report → Full Audit Trail, Scan History, Manual & Screen Reader Sign-Offs, Living Accessibility Statement & white-label PDF/CSV/XLSX exports (PRO)
 * **Reporting:** Landscape PDF export (Basic) → White-label PDF, Excel (XLSX), CSV, & scheduled email reports (PRO)
 
 **[PRO]**  Scans the entire website: posts, pages, custom post types, theme files, widgets, shortcodes, custom fields, terms, menus, excerpts, archives, iframes, PDF files, css files and even linked pages.
@@ -29,6 +30,7 @@ WP ADA Compliance Check is a comprehensive web accessibility solution designed t
 **[PRO]**  Includes many WordPress improvements and time saving features.
 **[PRO]**  Includes a web accessibility widget to enhance the accessibility of the website.
 **[PRO]** Export reports in **Excel (XLSX), CSV, and PDF** formats, schedule automated email reports, and include detailed references and step-by-step remediation instructions.
+**[PRO]** **Built-in Audit Trail & Proof of Compliance Suite** (no paid add-ons required): includes a timestamped **Full Scan History** (with scope-matched progress deltas and 1-click scope restore), **Compliance Score Trend** chart, printable **Executive Compliance Packet PDF**, **Guided Manual & Screen Reader Checks** (NVDA, VoiceOver, JAWS, automated "Likely N/A" clues, file attachments & Ask AI testing steps), and a **Living Accessibility Statement Generator**.
 **[PRO]** Deep-scans PDFs for accessibility issues (including untagged documents) and provides tools to remediate PDFs or convert them to accessible HTML.
 **[PRO]** Integrates with our free HTML Validation plugin to pinpoint HTML validation errors that result in inaccessible web pages.
 **[PRO]** Includes 83 accessibility checks, many that are not available in the free version (the free version currently has 52 checks).
@@ -97,9 +99,17 @@ Yes, the WP ADA Compliance Plugin has been tested to work with ClassicPress.
 1. The Web Accessibility report screen includes a list of errors found on the website. Each row includes a description of the error, code view and options for viewing or correcting the issue.
 1. The ADA Compliance Guidelines Reference shows a list of issues that content is evaluated for along with a reference and instructions for resolving them when encountered. 
 1. When a page/post is saved it is scanned for problems and a list of issues is displayed at the top of the screen.
-1. Links to the WAVE Web Accessibility Evaluation tool can be used to browse your website to identify potential problems in your theme files.
+1. [PRO] AccessiBot AI Accessibility Guidance explains issues, outlines screen reader and keyboard impact, and lets you apply a suggested fix in one click.
+1. [PRO] Guided Manual & Screen Reader Checks Sign-Off with NVDA, VoiceOver, JAWS, and keyboard checks, one-click Pass / N/A / In Progress buttons, notes, file evidence attachments, and Ask AI testing guidance.
+1. Enable any of the 11 free, opt-in automated Content Filters under Settings → Content Filters (including lang/dir attributes, positive tabindex removal, redundant title removal, and link underlines).
 
 == Changelog ==
+= 3.2.0.5 =
+1. Added the shared WCAG-accessible review prompt module and Audit Trail & Proof of Compliance preview page (`includes/class-wp-ada-basic-proof-teaser.php`) showcasing Pro's Full Scan History, Compliance Score Trend chart, Guided Manual & Screen Reader Checks, and Living Accessibility Statement Generator.
+1. Updated `readme.txt` and plugin promo messaging to highlight the new built-in Audit Trail & Proof of Compliance Suite, 31 additional Pro WCAG checks (83 total), 11 free Basic Content Filters, and 37 additional Pro auto-fixes (48 total).
+1. Fixed dropdown arrow overlap on report filter `<select>` controls (`styles.css`).
+1. Replaced and expanded WordPress.org screenshots (`screenshot-1.png` through `screenshot-7.png`) with updated report, AccessiBot AI, Manual & Screen Reader Checks, and Content Filters views.
+
 = 3.2.0.4 =
 1. Added 11 free, opt-in automated Content Filters under Settings -> Content Filters (all default to Off): add missing `lang` & `dir` attributes, remove positive `tabindex`, remove redundant `title` attributes (preserving `title` when it is the only accessible name), force link underlines, make viewport scalable, handle new-window links (`remove` or `addtitle`), fixed "Skip to main content" skip link, label comment form, label search form, add focus outlines, and handle empty search queries (`search.php`).
 2. Updated scan rules (`missing_lang_attr`, `tab_order_modified`, `redundant_title_tag`, `link_without_visual_cue`, `new_window_tag`, `skip_nav_links`, `visual_focus_removed`) to suppress errors when the corresponding Basic auto-fix filter is enabled.

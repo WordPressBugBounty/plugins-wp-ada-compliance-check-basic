@@ -321,6 +321,10 @@ function wp_ada_compliance_basic_jquery_ignore_error( $id, $direction ) {
 	}
 
 	$wpdb->query( $wpdb->prepare( 'UPDATE ' . $wpdb->prefix . 'wp_ada_compliance_basic set ignre = %d where id  = %d ', $direction, $id ) );
+
+	if ( class_exists( 'WP_ADA_Review_Prompt' ) ) {
+		WP_ADA_Review_Prompt::evaluate_after_issue_change();
+	}
 }
 /**
  * Ignore error
@@ -341,6 +345,10 @@ function wp_ada_compliance_basic_ignore_error( $id ) {
 		$wpdb->query( $wpdb->prepare( 'UPDATE ' . $wpdb->prefix . 'wp_ada_compliance_basic set ignre = %d where id  = %d ', 1, $id ) );
 
 		$_SESSION['my_ada_important_notices'] = __( 'The selected error is now being ignored.', 'wp-ada-compliance-basic' );
+	}
+
+	if ( class_exists( 'WP_ADA_Review_Prompt' ) ) {
+		WP_ADA_Review_Prompt::evaluate_after_issue_change();
 	}
 }
 /**

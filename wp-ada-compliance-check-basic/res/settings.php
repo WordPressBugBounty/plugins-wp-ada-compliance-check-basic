@@ -341,7 +341,7 @@ function wp_ada_compliance_basic_settings_use_ai_assistant() {
  */
 function wp_ada_compliance_basic_filtertext() {
 	echo '<p class="ada_compliance_settings_text">';
-	esc_html_e( 'Options for automatically correcting issues found on your website are only available in the full version.', 'wp-ada-compliance-basic' );
+	esc_html_e( 'Basic includes 11 free, opt-in automated Content Filters below. Upgrade to the full version to unlock 37 additional auto-fixes (48 total).', 'wp-ada-compliance-basic' );
 	echo '</p>';
 }
 

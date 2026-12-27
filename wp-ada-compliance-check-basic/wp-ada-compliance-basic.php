@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WP ADA Compliance Check Basic
  * Description: Comply with SECTION 508 and WC3/WCAG Web Accessibility Standards. This easy to use plugin evaluates pages for the most common issues as they are published. Upgrade to the full version to unlock all the great features including complete scans of your website pages, posts, media library images and custom post types.
- * Version: 3.2.0.4
+ * Version: 3.2.0.5
  * Plugin URI: https://wordpress.org/plugins/wp-ada-compliance-check-basic/
  * Author: AlumniOnline Web Services LLC
  * Author URI: https://www.wpadacompliance.com/
@@ -62,6 +62,18 @@ require plugin_dir_path( __FILE__ ) . 'res/content_posts.php';
 require plugin_dir_path( __FILE__ ) . 'res/elementor_editor.php';
 require plugin_dir_path( __FILE__ ) . 'res/beaverbuilder_editor.php';
 require plugin_dir_path( __FILE__ ) . 'res/block-editor.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/class-wp-ada-review-prompt.php';
+WP_ADA_Review_Prompt::init(
+	array(
+		'edition'      => 'basic',
+		'table_suffix' => 'wp_ada_compliance_basic',
+		'text_domain'  => 'wp-ada-compliance-basic',
+		'asset_url'    => plugin_dir_url( __FILE__ ) . 'includes/',
+		'asset_path'   => plugin_dir_path( __FILE__ ) . 'includes/',
+	)
+);
+require_once plugin_dir_path( __FILE__ ) . 'includes/class-wp-ada-basic-proof-teaser.php';
+WP_ADA_Basic_Proof_Teaser::init();
 
 /**
  * FILTERS AND ACTIONS
@@ -659,7 +671,7 @@ function wp_ada_compliance_basic_promotions() {
 	echo '<div class="wp-ada-basic-promo-bar printhidden">';
 	echo '<div class="wp-ada-basic-promo-content">';
 	echo '<span class="wp-ada-basic-promo-badge">' . esc_html__( 'PRO', 'wp-ada-compliance-basic' ) . '</span>';
-	echo '<p class="wp-ada-basic-promo-text"><strong>' . esc_html__( 'Unlock full-site scanning & automated fixes:', 'wp-ada-compliance-basic' ) . '</strong> ' . esc_html__( 'Remove the 15-item scan limit, add 22 WCAG checks, scan themes & widgets, and enable AccessiBot AI.', 'wp-ada-compliance-basic' ) . '</p>';
+	echo '<p class="wp-ada-basic-promo-text"><strong>' . esc_html__( 'Unlock full-site scanning & automated fixes:', 'wp-ada-compliance-basic' ) . '</strong> ' . esc_html__( 'Remove the 15-item scan limit, add 31 WCAG checks, scan themes & widgets, and enable AccessiBot AI & Audit Trail.', 'wp-ada-compliance-basic' ) . '</p>';
 	echo '</div>';
 	echo '<a href="https://www.wpadacompliance.com/" class="wp-ada-basic-promo-cta" target="_blank" rel="noopener noreferrer">';
 	echo esc_html__( 'Upgrade to Pro', 'wp-ada-compliance-basic' );
