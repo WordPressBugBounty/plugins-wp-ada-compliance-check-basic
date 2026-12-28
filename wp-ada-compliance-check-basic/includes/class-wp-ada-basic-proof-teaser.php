@@ -94,10 +94,16 @@ if ( ! class_exists( 'WP_ADA_Basic_Proof_Teaser' ) ) {
 								</figcaption>
 							</figure>
 						<?php endif; ?>
-						<a href="<?php echo esc_url( 'https://www.wpadacompliance.com/' ); ?>" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:6px 18px; border-radius:6px; background:#1d5c8f; border:1px solid #15466e; color:#ffffff; font-size:14px; font-weight:600; text-decoration:none;">
-							<?php esc_html_e( 'Upgrade to Pro', 'wp-ada-compliance-basic' ); ?>
-							<span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'wp-ada-compliance-basic' ); ?></span>
-						</a>
+						<div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+							<a href="<?php echo esc_url( 'https://www.wpadacompliance.com/free-trial/' ); ?>" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:6px 18px; border-radius:6px; background:#1d5c8f; border:1px solid #15466e; color:#ffffff; font-size:14px; font-weight:600; text-decoration:none;">
+								<?php esc_html_e( 'Start 5-Day Free Trial (No Card Required)', 'wp-ada-compliance-basic' ); ?>
+								<span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'wp-ada-compliance-basic' ); ?></span>
+							</a>
+							<a href="<?php echo esc_url( 'https://www.wpadacompliance.com/' ); ?>" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:6px 18px; border-radius:6px; background:#ffffff; border:1px solid #1d5c8f; color:#1d5c8f; font-size:14px; font-weight:600; text-decoration:none;">
+								<?php esc_html_e( 'Upgrade to Pro', 'wp-ada-compliance-basic' ); ?>
+								<span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'wp-ada-compliance-basic' ); ?></span>
+							</a>
+						</div>
 					</div>
 				</div>
 			</div>

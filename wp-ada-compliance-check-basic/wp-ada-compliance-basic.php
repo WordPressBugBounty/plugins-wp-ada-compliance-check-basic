@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WP ADA Compliance Check Basic
  * Description: Comply with SECTION 508 and WC3/WCAG Web Accessibility Standards. This easy to use plugin evaluates pages for the most common issues as they are published. Upgrade to the full version to unlock all the great features including complete scans of your website pages, posts, media library images and custom post types.
- * Version: 3.2.0.5
+ * Version: 3.2.0.7
  * Plugin URI: https://wordpress.org/plugins/wp-ada-compliance-check-basic/
  * Author: AlumniOnline Web Services LLC
  * Author URI: https://www.wpadacompliance.com/
@@ -673,11 +673,17 @@ function wp_ada_compliance_basic_promotions() {
 	echo '<span class="wp-ada-basic-promo-badge">' . esc_html__( 'PRO', 'wp-ada-compliance-basic' ) . '</span>';
 	echo '<p class="wp-ada-basic-promo-text"><strong>' . esc_html__( 'Unlock full-site scanning & automated fixes:', 'wp-ada-compliance-basic' ) . '</strong> ' . esc_html__( 'Remove the 15-item scan limit, add 31 WCAG checks, scan themes & widgets, and enable AccessiBot AI & Audit Trail.', 'wp-ada-compliance-basic' ) . '</p>';
 	echo '</div>';
-	echo '<a href="https://www.wpadacompliance.com/" class="wp-ada-basic-promo-cta" target="_blank" rel="noopener noreferrer">';
+	echo '<div class="wp-ada-basic-promo-actions">';
+	echo '<a href="' . esc_url( 'https://www.wpadacompliance.com/free-trial/' ) . '" class="wp-ada-basic-promo-cta wp-ada-basic-promo-cta--trial" target="_blank" rel="noopener noreferrer">';
+	echo esc_html__( 'Start 5-Day Free Trial', 'wp-ada-compliance-basic' );
+	echo '<span class="screen-reader-text"> (' . esc_html__( 'opens in a new tab', 'wp-ada-compliance-basic' ) . ')</span>';
+	echo '</a>';
+	echo '<a href="' . esc_url( 'https://www.wpadacompliance.com/' ) . '" class="wp-ada-basic-promo-cta" target="_blank" rel="noopener noreferrer">';
 	echo esc_html__( 'Upgrade to Pro', 'wp-ada-compliance-basic' );
 	echo ' <i class="fas fa-arrow-right" aria-hidden="true"></i>';
 	echo '<span class="screen-reader-text"> (' . esc_html__( 'opens in a new tab', 'wp-ada-compliance-basic' ) . ')</span>';
 	echo '</a>';
+	echo '</div>';
 	echo '</div>';
 }
 

@@ -1719,6 +1719,14 @@ textarea:focus-visible {
   font-weight: 600;
 }
 
+.wp-ada-basic-promo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
 .wp-ada-basic-promo-cta {
   display: inline-flex;
   align-items: center;
@@ -1754,9 +1762,31 @@ textarea:focus-visible {
   color: #15466e;
 }
 
+.wp-ada-basic-promo-cta--trial {
+  background-color: #1d5c8f;
+  border-color: #1d5c8f;
+  color: #ffffff;
+}
+
+.wp-ada-basic-promo-cta--trial:hover {
+  background-color: #15466e;
+  border-color: #15466e;
+  color: #ffffff;
+}
+
+.wp-ada-basic-promo-cta--trial:focus-visible {
+  outline: 3px solid #005a87;
+  outline-offset: 2px;
+  color: #ffffff;
+}
+
 @media only screen and (max-width: 600px) {
   .wp-ada-basic-promo-content {
     align-items: flex-start;
+  }
+
+  .wp-ada-basic-promo-actions {
+    width: 100%;
   }
 
   .wp-ada-basic-promo-cta {

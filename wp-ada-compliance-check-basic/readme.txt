@@ -5,7 +5,7 @@ Tags: accessibility, ada, section 508, classicpress, accessability, ada complian
 Requires at least: 4.6
 Tested up to: 7.2
 Requires PHP: 5.5
-Stable tag: 3.2.0.5
+Stable tag: 3.2.0.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,7 +37,7 @@ WP ADA Compliance Check is a comprehensive web accessibility solution designed t
 **[PRO]** Agency white labeling lets you brand PDF and email reports with your own logo—giving clients a polished, agency-first experience.
 **[PRO]** Stops inaccessible content by blocking the publication of posts or pages that fail accessibility checks before they go live.
 
-[Visit our website to learn more about the features included in the PRO version.](https://www.wpadacompliance.com/) 
+[Visit our website to learn more about the features included in the PRO version](https://www.wpadacompliance.com/) or [start a free 5-day Pro trial (no credit card required)](https://www.wpadacompliance.com/free-trial/). 
 
 == Installation ==
 1. Upload the wp-ada-compliance-check-basic folder to the `/wp-content/plugins/` directory, or install the plugin through the WordPress plugins screen directly.
@@ -66,7 +66,7 @@ The basic version supports scanning of up to 15 pages on a website. When a page 
 
 = How can I upgrade to the full version of WP ADA Compliance Check? =
 
-[The full version may be purchased on our website.](https://www.wpadacompliance.com/)
+[Start a free 5-day Pro trial (no credit card required)](https://www.wpadacompliance.com/free-trial/) or [purchase the full version on our website.](https://www.wpadacompliance.com/)
 
 = What are the System/Server Requirements? =
 
@@ -104,6 +104,12 @@ Yes, the WP ADA Compliance Plugin has been tested to work with ClassicPress.
 1. Enable any of the 11 free, opt-in automated Content Filters under Settings → Content Filters (including lang/dir attributes, positive tabindex removal, redundant title removal, and link underlines).
 
 == Changelog ==
+= 3.2.0.7 =
+1. Added a Start 5-Day Free Trial button beside Upgrade to Pro in the report page promo bar (`wp-ada-compliance-basic.php`, `styles.css`).
+
+= 3.2.0.6 =
+1. Added links to the new 5-day free Pro trial (no credit card required) in the Ask AI preview modal, Audit Trail & Proof of Compliance preview page, and `readme.txt`.
+
 = 3.2.0.5 =
 1. Added the shared WCAG-accessible review prompt module and Audit Trail & Proof of Compliance preview page (`includes/class-wp-ada-basic-proof-teaser.php`) showcasing Pro's Full Scan History, Compliance Score Trend chart, Guided Manual & Screen Reader Checks, and Living Accessibility Statement Generator.
 1. Updated `readme.txt` and plugin promo messaging to highlight the new built-in Audit Trail & Proof of Compliance Suite, 31 additional Pro WCAG checks (83 total), 11 free Basic Content Filters, and 37 additional Pro auto-fixes (48 total).

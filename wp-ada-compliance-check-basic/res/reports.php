@@ -725,8 +725,8 @@ function wp_ada_compliance_basic_render_ask_ai_modal() {
 	echo '</ul>';
 
 	echo '<div class="wp-ada-ai-pitch-actions">';
-	echo '<a href="' . esc_url( 'https://www.wpadacompliance.com' ) . '" target="_blank" rel="noopener noreferrer" class="wp-ada-ai-cta-primary"><i class="fas fa-rocket" aria-hidden="true"></i> ' . esc_html__( 'Upgrade to WP ADA Compliance Check Pro', 'wp-ada-compliance-basic' ) . '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'wp-ada-compliance-basic' ) . '</span></a>';
-	echo '<a href="' . esc_url( 'https://www.wpadacompliance.com/pdf-remediation/' ) . '" target="_blank" rel="noopener noreferrer" class="wp-ada-ai-cta-secondary">' . esc_html__( 'Learn About AI Credits & PDF Remediation', 'wp-ada-compliance-basic' ) . '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'wp-ada-compliance-basic' ) . '</span> <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>';
+	echo '<a href="' . esc_url( 'https://www.wpadacompliance.com/free-trial/' ) . '" target="_blank" rel="noopener noreferrer" class="wp-ada-ai-cta-primary"><i class="fas fa-rocket" aria-hidden="true"></i> ' . esc_html__( 'Start 5-Day Free Pro Trial (No Card Required)', 'wp-ada-compliance-basic' ) . '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'wp-ada-compliance-basic' ) . '</span></a>';
+	echo '<a href="' . esc_url( 'https://www.wpadacompliance.com' ) . '" target="_blank" rel="noopener noreferrer" class="wp-ada-ai-cta-secondary">' . esc_html__( 'Compare & Upgrade to Pro', 'wp-ada-compliance-basic' ) . '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'wp-ada-compliance-basic' ) . '</span> <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>';
 	echo '</div>';
 	echo '</section>';
 
