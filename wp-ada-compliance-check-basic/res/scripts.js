@@ -429,19 +429,41 @@ jQuery(document).ready(function ($) {
   var scanmore = 0;
   var scaninprogress = 0;
   var adacounter = 1;
+  var scanCancelled = false;
+  var currentScanXhr = null;
+  var stopScanBtnHtml =
+    '<div style="margin-top:8px;"><button type="button" class="button wp-ada-basic-stopscan" style="min-height:28px;">Stop Scan</button></div>';
+
+  $(document).on("click", ".wp-ada-basic-stopscan", function (e) {
+    e.preventDefault();
+    scanCancelled = true;
+    scaninprogress = 0;
+    adacounter = 1;
+    if (mycrawl) {
+      clearTimeout(mycrawl);
+    }
+    if (currentScanXhr && currentScanXhr.abort) {
+      currentScanXhr.abort();
+      currentScanXhr = null;
+    }
+    $(".wp-ada-compliance-buttns").show();
+    $(".hideduringscan").show();
+    $(".wp_ada_compliance_notices")
+      .attr({ role: "status", "aria-live": "polite" })
+      .html('<i class="fas fa-info-circle" aria-hidden="true"></i> Scan Cancelled');
+  });
 
   $(document).on("click", ".startscan", function (e) {
     e.preventDefault();
 
-    //$(".wp_ada_compliance_notice_container").show();
-    //$('.wp_ada_compliance_notices').show();
-
+    scanCancelled = false;
+    adacounter = 1;
     scaninprogress = 1;
 
     if (adastarted === 1) {
-      $(".wp_ada_compliance_notices").html(
-        wpadacompliancebasicVariables.scanning
-      );
+      $(".wp_ada_compliance_notices")
+        .attr({ role: "status", "aria-live": "polite" })
+        .html(wpadacompliancebasicVariables.scanning + stopScanBtnHtml);
     }
 
     $(".wp-ada-compliance-buttns").hide();
@@ -452,11 +474,14 @@ jQuery(document).ready(function ($) {
 
   // scan website
   function wp_ada_compliance_basic_scanwebsite() {
+    if (scanCancelled) {
+      return;
+    }
     var seperator = "&";
     var resturl = wpadacompliancebasicVariables["resturl"];
     if (resturl.search("/wp-json/") > 0) seperator = "?";
 
-    var data = $.ajax({
+    currentScanXhr = $.ajax({
       type: "GET",
       url:
         wpadacompliancebasicVariables["resturl"] +
@@ -485,21 +510,29 @@ jQuery(document).ready(function ($) {
         // run it again.
         if (data.search("complete") === -1) {
           mycrawl = setTimeout(function () {
+            if (scanCancelled) {
+              return;
+            }
             adastarted = 1;
             console.log(adacounter);
             adacounter++;
-            if (adacounter < 4) {
-              if (adacounter === 2) {
-                wp_ada_compliance_basic_refresh_results("scanstatus1");
-                $(".wp_ada_compliance_notices").html(
-                  wpadacompliancebasicVariables.scanstatus1
-                );
-              }
-              if (adacounter === 3) {
-                wp_ada_compliance_basic_refresh_results("scanstatus2");
-                $(".wp_ada_compliance_notices").html(
-                  wpadacompliancebasicVariables.scanstatus2
-                );
+            if (adacounter < 11) {
+              var scannedSoFar = (adacounter - 1) * 5;
+              if (scannedSoFar > 0 && scannedSoFar <= 50) {
+                var pct = Math.min(99, Math.round((scannedSoFar / 50) * 100));
+                var progressHtml =
+                  (wpadacompliancebasicVariables.scanstatusprefix ||
+                    '<span class="adaworking">&nbsp;</span> Scan in Progress... ') +
+                  pct +
+                  "% complete" +
+                  '<br /><i class="far fa-file-alt" aria-hidden="true"></i> ' +
+                  scannedSoFar +
+                  " of 50 posts or pages scanned " +
+                  '<a href="https://www.wpadacompliance.com/" target="_blank" rel="noopener noreferrer">Upgrade to Pro for unlimited full-site scanning</a>' +
+                  stopScanBtnHtml;
+                $(".wp_ada_compliance_notices")
+                  .attr({ role: "status", "aria-live": "polite" })
+                  .html(progressHtml);
               }
               wp_ada_compliance_basic_scanwebsite();
             } else {

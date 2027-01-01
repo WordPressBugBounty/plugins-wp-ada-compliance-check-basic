@@ -78,42 +78,26 @@ function wp_ada_compliance_basic_dashboard_summary() {
 
 	$score = "s";
 
-	// display protected issues.
+	// display protected issues & Pro coverage summary in a single calm card.
 	echo '<ul class="wp_ada_summary_left ">';
+	echo '<li class="adaViewbar" style="background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid #b45309; border-radius:6px; padding:12px 14px; color:#1e293b; text-align:left; max-width:520px; white-space:normal;">';
+	echo '<div style="font-weight:600; font-size:0.95em; color:#0f172a; margin-bottom:6px;">' . esc_html__( 'Additional coverage available in Pro', 'wp-ada-compliance-basic' ) . '</div>';
+	echo '<ul style="margin:0 0 10px 18px; padding:0; list-style:disc; line-height:1.5; font-size:0.9em; color:#334155;">';
 	if ( $totalprotected > 0 ) {
-		echo '<li class="adaViewbar adaRedText">';
-		esc_html_e( 'Automatic protection could be zapping ', 'wp-ada-compliance-basic' );
-		echo esc_html( $totalprotected );
-		esc_html_e( ' issues! ', 'wp-ada-compliance-basic' );
-		echo '<br />';
-		echo '<a href="https://www.wpadacompliance.com/" class="adaRedText">';
-		esc_html_e( 'Upgrade to the full version to enable this option', 'wp-ada-compliance-basic' );
-		echo '</a>';
-		echo '</li>';
+		echo '<li><strong>' . esc_html( $totalprotected ) . '</strong> ' . esc_html__( 'issues could be fixed automatically with Pro\'s 48 auto-fixes.', 'wp-ada-compliance-basic' ) . '</li>';
 	}
-	if ( $totalitems > 35 ) {
-		echo '<li class="adaViewbar adaRedText">';
-		echo esc_html( $totalitems - 35 );
-		esc_html_e( ' posts or pages are unprotected ', 'wp-ada-compliance-basic' );
-		echo '<br /><a href="https://www.wpadacompliance.com/" class="adaRedText">';
-		esc_html_e( 'Upgrade to the full version to protect all your content', 'wp-ada-compliance-basic' );
-		echo '</a>';
-		echo '</li>';
+	if ( $totalitems > 50 ) {
+		echo '<li><strong>' . esc_html( $totalitems - 50 ) . '</strong> ' . esc_html__( 'posts or pages beyond the 50-item Basic limit are not scanned.', 'wp-ada-compliance-basic' ) . '</li>';
 	}
-
-	echo '<li class="adaViewbar adaRedText">';
-	echo esc_html( $mediafileswithoutalt );
-	esc_html_e( ' media library images are missing alt text', 'wp-ada-compliance-basic' );
-	echo '<br /><a href="https://www.wpadacompliance.com/" class="adaRedText">';
-	esc_html_e( 'Upgrade to the full version to scan media library images for missing alt text', 'wp-ada-compliance-basic' );
-	echo '</a>';
-	echo '</li>';
-
-	echo '<li class="adaViewbar adaRedText">';
-	esc_html_e( 'No theme files, widgets or category pages have been checked ', 'wp-ada-compliance-basic' );
-	echo '<br /><a href="https://www.wpadacompliance.com/" class="adaRedText">';
-	esc_html_e( 'Upgrade to the full version to protect all your content', 'wp-ada-compliance-basic' );
-	echo '</a>';
+	if ( $mediafileswithoutalt > 0 ) {
+		echo '<li><strong>' . esc_html( $mediafileswithoutalt ) . '</strong> ' . esc_html__( 'media library images are missing alt text.', 'wp-ada-compliance-basic' ) . '</li>';
+	}
+	echo '<li>' . esc_html__( 'Theme files, widgets, and category pages are not scanned.', 'wp-ada-compliance-basic' ) . '</li>';
+	echo '</ul>';
+	echo '<div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">';
+	echo '<a href="https://www.wpadacompliance.com/" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; min-height:28px; padding:4px 12px; background:#1d4ed8; color:#ffffff; border-radius:4px; font-weight:600; font-size:0.85em; text-decoration:none;">' . esc_html__( 'Upgrade to Pro', 'wp-ada-compliance-basic' ) . '</a>';
+	echo '<a href="https://www.wpadacompliance.com/free-trial/" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; min-height:28px; color:#1d4ed8; font-weight:600; font-size:0.85em; text-decoration:underline;">' . esc_html__( 'Start 5-day free trial', 'wp-ada-compliance-basic' ) . '</a>';
+	echo '</div>';
 	echo '</li>';
 
 	echo '<li class="adaViewbar">';
@@ -149,9 +133,9 @@ function wp_ada_compliance_basic_dashboard_summary() {
 	esc_html_e( '% of your site has issues ', 'wp-ada-compliance-basic' );
 	echo '</span><br />';
 	if ( $percent < 5 ) {
-		esc_html_e( ' The basic version is limited to 15 posts or pages, identifies 22 fewer error types and will not scan your entire website. ', 'wp-ada-compliance-basic' );
-		if ( $totalitems > 15 ) {
-			echo esc_html( $totalitems - 15 );
+		esc_html_e( ' The basic version is limited to 50 posts or pages, identifies 31 fewer error types and will not scan your entire website. ', 'wp-ada-compliance-basic' );
+		if ( $totalitems > 50 ) {
+			echo esc_html( $totalitems - 50 );
 			esc_html_e( ' posts or pages were not checked. ', 'wp-ada-compliance-basic' );
 			esc_html_e( ' Consider upgrading to the full version to check all your content. ', 'wp-ada-compliance-basic' );
 		}

@@ -323,7 +323,44 @@ if ( ! class_exists( 'WP_ADA_Review_Prompt' ) ) {
 		}
 
 		/**
+		 * Calculate the percentage of scanned items that currently have open issues.
+		 * Matches the dashboard.php formula: (items with open issues / total scanned items) * 100.
+		 *
+		 * @return float|null Percentage (0-100), or null if total scanned items cannot be determined.
+		 */
+		public static function get_site_issue_percent() {
+			global $wpdb;
+
+			$allowed_tables = array( 'wp_ada_compliance', 'wp_ada_compliance_basic' );
+			if ( ! in_array( self::$table_suffix, $allowed_tables, true ) ) {
+				return null;
+			}
+
+			$total_scanned = 0;
+			if ( 'wp_ada_compliance_basic' === self::$table_suffix && function_exists( 'wp_ada_compliance_basic_count_total_scan_records' ) ) {
+				$total_scanned = min( 50, absint( wp_ada_compliance_basic_count_total_scan_records() ) );
+			} elseif ( 'wp_ada_compliance' === self::$table_suffix && function_exists( 'wp_ada_compliance_count_total_scan_records' ) ) {
+				$total_scanned = absint( wp_ada_compliance_count_total_scan_records() );
+			}
+
+			if ( $total_scanned <= 0 ) {
+				return null;
+			}
+
+			$table             = $wpdb->prefix . self::$table_suffix;
+			$items_with_issues = (int) $wpdb->get_var(
+				$wpdb->prepare(
+					'SELECT COUNT(DISTINCT postid) FROM ' . $table . ' WHERE ignre = %d', // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+					0
+				)
+			);
+
+			return ( $items_with_issues / $total_scanned ) * 100;
+		}
+
+		/**
 		 * Evaluate percent_resolved and clean_site trigger conditions against current state.
+		 * Uses the dashboard.php site issue percentage: triggers only when < 10% of scanned items have open issues.
 		 *
 		 * @param array $state               Current review prompt state.
 		 * @param int   $current_open_issues Current open issue count.
@@ -335,18 +372,20 @@ if ( ! class_exists( 'WP_ADA_Review_Prompt' ) ) {
 				return $state;
 			}
 
-			$initial = absint( $state['initial_issues'] );
-			if ( $initial >= self::MIN_INITIAL_ISSUES ) {
-				$resolved         = max( 0, $initial - absint( $current_open_issues ) );
-				$percent_resolved = (int) floor( ( ( $initial - absint( $current_open_issues ) ) / $initial ) * 100 );
-				if ( $percent_resolved < 0 ) {
-					$percent_resolved = 0;
-				}
+			$initial  = absint( $state['initial_issues'] );
+			$site_pct = self::get_site_issue_percent();
 
-				if ( $percent_resolved >= self::MIN_PERCENT_RESOLVED && $resolved >= self::MIN_ISSUES_RESOLVED ) {
+			if ( null !== $site_pct && $site_pct < 10 ) {
+				if ( 0 === $current_open_issues && 0 === $initial && $state['clean_scans'] >= self::MIN_CLEAN_SCANS ) {
+					$state['trigger_reason'] = 'clean_site';
+					$state['trigger_metric'] = $state['clean_scans'];
+				} else {
 					$state['trigger_reason'] = 'percent_resolved';
-					$state['trigger_metric'] = $percent_resolved;
+					$state['trigger_metric'] = (int) max( 1, min( 100, round( 100 - $site_pct ) ) );
 				}
+			} elseif ( null !== $site_pct && $site_pct >= 10 && 'percent_resolved' === $state['trigger_reason'] ) {
+				$state['trigger_reason'] = '';
+				$state['trigger_metric'] = 0;
 			} elseif ( 0 === $initial && $state['clean_scans'] >= self::MIN_CLEAN_SCANS ) {
 				$state['trigger_reason'] = 'clean_site';
 				$state['trigger_metric'] = $state['clean_scans'];
@@ -440,6 +479,14 @@ if ( ! class_exists( 'WP_ADA_Review_Prompt' ) ) {
 			// Guardrail 4: must have a qualified trigger reason.
 			if ( empty( $state['trigger_reason'] ) || $state['trigger_metric'] <= 0 ) {
 				return false;
+			}
+
+			// Guardrail 5: for percent_resolved, re-check live dashboard percentage (< 10% of scanned items with issues).
+			if ( 'percent_resolved' === $state['trigger_reason'] ) {
+				$site_pct = self::get_site_issue_percent();
+				if ( null === $site_pct || $site_pct >= 10 ) {
+					return false;
+				}
 			}
 
 			return true;

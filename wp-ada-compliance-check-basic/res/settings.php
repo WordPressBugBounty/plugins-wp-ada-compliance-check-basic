@@ -66,7 +66,7 @@ function wp_ada_compliance_basic_admin_init() {
 	register_setting( 'wp_ada_compliance_basic_options', 'wp_ada_compliance_basic_filter_content' );
 	add_settings_field( 'wp_ada_compliance_basic_filter_content', '', 'wp_ada_compliance_basic_settings_filter_content', 'wp_ada_compliance_basic', 'wp_ada_compliance_basic_filters' );
 
-	add_settings_section( 'wp_ada_compliance_basic_notify', __( 'Scan & Notification - (Full Version Only)', 'wp-ada-compliance-basic' ), 'wp_ada_compliance_basic_notifications', 'wp_ada_compliance_basic' );
+	add_settings_section( 'wp_ada_compliance_basic_notify', __( 'Scan & Notification - (PRO)', 'wp-ada-compliance-basic' ), 'wp_ada_compliance_basic_notifications', 'wp_ada_compliance_basic' );
 
 	register_setting( 'wp_ada_compliance_basic_options', 'wp_ada_compliance_basic_full_scan_post_count' );
 	add_settings_field( 'wp_ada_compliance_basic_full_scan_post_count', '', 'wp_ada_compliance_basic_settings_full_scan_post_count', 'wp_ada_compliance_basic', 'wp_ada_compliance_basic_notify' );
@@ -83,17 +83,17 @@ function wp_ada_compliance_basic_admin_init() {
 	);
 	add_settings_field( 'wp_ada_compliance_basic_scan_rules', '', 'wp_ada_compliance_basic_settings_scan_rules', 'wp_ada_compliance_basic', 'wp_ada_compliance_basic_scan_rules' );
 
-	add_settings_section( 'wp_ada_compliance_basic_ai', __( 'AI Assistant - (Full Version Only)', 'wp-ada-compliance-basic' ), 'wp_ada_compliance_basic_ai_text', 'wp_ada_compliance_basic' );
+	add_settings_section( 'wp_ada_compliance_basic_ai', __( 'AI Assistant - (PRO)', 'wp-ada-compliance-basic' ), 'wp_ada_compliance_basic_ai_text', 'wp_ada_compliance_basic' );
 
 	register_setting( 'wp_ada_compliance_basic_options', 'wp_ada_compliance_basic_use_ai_assistant' );
 	add_settings_field( 'wp_ada_compliance_basic_use_ai_assistant', '', 'wp_ada_compliance_basic_settings_use_ai_assistant', 'wp_ada_compliance_basic', 'wp_ada_compliance_basic_ai' );
 
-	add_settings_section( 'wp_ada_compliance_basic_widget', __( 'Widget - (Full Version Only)', 'wp-ada-compliance-basic' ), 'wp_ada_compliance_basic_widget_text', 'wp_ada_compliance_basic' );
+	add_settings_section( 'wp_ada_compliance_basic_widget', __( 'Widget - (PRO)', 'wp-ada-compliance-basic' ), 'wp_ada_compliance_basic_widget_text', 'wp_ada_compliance_basic' );
 
 	register_setting( 'wp_ada_compliance_basic_options', 'wp_ada_compliance_basic_use_accessibility_widget' );
 	add_settings_field( 'wp_ada_compliance_basic_use_accessibility_widget', '', 'wp_ada_compliance_basic_settings_use_accessibility_widget', 'wp_ada_compliance_basic', 'wp_ada_compliance_basic_widget' );
 
-	add_settings_section( 'wp_ada_compliance_basic_browser_extension', __( 'Browser Extension - (Full Version Only)', 'wp-ada-compliance-basic' ), 'wp_ada_compliance_basic_browser_extension_text', 'wp_ada_compliance_basic' );
+	add_settings_section( 'wp_ada_compliance_basic_browser_extension', __( 'Browser Extension - (PRO)', 'wp-ada-compliance-basic' ), 'wp_ada_compliance_basic_browser_extension_text', 'wp_ada_compliance_basic' );
 
 	register_setting( 'wp_ada_compliance_basic_options', 'wp_ada_compliance_basic_use_browser_extension' );
 	add_settings_field( 'wp_ada_compliance_basic_use_browser_extension', '', 'wp_ada_compliance_basic_settings_use_browser_extension', 'wp_ada_compliance_basic', 'wp_ada_compliance_basic_browser_extension' );
@@ -636,8 +636,8 @@ function wp_ada_compliance_basic_settings_use_browser_extension() {
 	echo '</div>';
 	echo '</div>';
 
-	echo '<p class="adamarketingtext" style="font-size: 14.5px; line-height: 1.6; color: #334155; margin-bottom: 24px;">';
-	esc_html_e( 'Upgrade to WP ADA Compliance Check Pro to unlock the visual browser extension. The browser extension provides real-time visual overlays directly on your live pages, marking structural tags, overlaying error callouts, and letting you inspect code right inside the viewport.', 'wp-ada-compliance-basic' );
+	echo '<p style="font-size: 14.5px; line-height: 1.6; color: #334155; margin-bottom: 20px;">';
+	esc_html_e( 'Basic already includes a lightweight read-only front-end ADA Check button for logged-in editors (live color-coded issue badge, filter chips, Locate, and Edit in WP). Upgrade to WP ADA Compliance Check Pro to unlock the full interactive drawer with visual overlays, AccessiBot AI, Heading Outline, Broken Link Checker, Structure Tag Inspection, and Ignore/Code actions right on your live pages.', 'wp-ada-compliance-basic' );
 	echo '</p>';
 
 	echo '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 28px;">';
@@ -668,9 +668,12 @@ function wp_ada_compliance_basic_settings_use_browser_extension() {
 	echo '<div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);"><img src="' . esc_url_raw( plugin_dir_url( __FILE__ ) ) . '/page_errors.png" style="max-width: 100%; height: auto; border-radius: 6px;" alt="' . esc_attr__( 'Overlay Errors', 'wp-ada-compliance-basic' ) . '"></div>';
 	echo '</div>';
 
-	echo '<div style="text-align: center; margin-top: 20px;">';
-	echo '<a href="https://www.wpadacompliance.com/wp-ada-compliance-check-plugin/how-do-i-install-the-wp-ada-compliance-plugin/" target="_blank" rel="noopener noreferrer" class="btnwpada btnwpada-wizard" style="font-size: 15px; padding: 12px 28px; display: inline-flex; align-items: center; gap: 8px; text-decoration: none;"><i class="fas fa-rocket" aria-hidden="true"></i> ';
-	esc_html_e( 'Upgrade to Full Version to Unlock Browser Extension', 'wp-ada-compliance-basic' );
+	echo '<div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px; margin-top: 20px;">';
+	echo '<a href="https://www.wpadacompliance.com/" target="_blank" rel="noopener noreferrer" class="btnwpada btnwpada-wizard" style="font-size: 15px; padding: 12px 28px; display: inline-flex; align-items: center; gap: 8px; text-decoration: none;"><i class="fas fa-rocket" aria-hidden="true"></i> ';
+	esc_html_e( 'Upgrade to Pro', 'wp-ada-compliance-basic' );
+	echo '</a>';
+	echo '<a href="https://www.wpadacompliance.com/free-trial/" target="_blank" rel="noopener noreferrer" style="font-size: 14px; font-weight: 600; color: #1d4ed8; text-decoration: underline;">';
+	esc_html_e( 'Start 5-day free trial', 'wp-ada-compliance-basic' );
 	echo '</a>';
 	echo '</div>';
 
@@ -967,7 +970,7 @@ function wp_ada_compliance_basic_settings_posttypes() {
 	echo '<div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 20px; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">';
 	echo '<fieldset>';
 	echo '<legend style="font-weight: 600; font-size: 15px; color: #0f172a; margin-bottom: 12px;">';
-	esc_html_e( 'Choose the post types to be monitored: (Limited to 35 in the basic version)', 'wp-ada-compliance-basic' );
+	esc_html_e( 'Choose the post types to be monitored: (Limited to 50 in the basic version)', 'wp-ada-compliance-basic' );
 	echo '</legend>';
 
 	global $wpdb;
@@ -992,7 +995,7 @@ function wp_ada_compliance_basic_settings_posttypes() {
 	echo '<div class="wp-ada-ai-pitch-wrapper" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 28px; margin-bottom: 24px;">';
 	echo '<h3 style="margin: 0 0 12px 0; font-size: 18px; color: #0f172a; font-weight: 700;">' . esc_html__( 'Unlock Full-Site Monitoring in WP ADA Compliance Check Pro', 'wp-ada-compliance-basic' ) . '</h3>';
 	echo '<p class="adamarketingtext" style="font-size: 14px; line-height: 1.6; color: #334155; margin-bottom: 20px;">';
-	esc_html_e( 'Upgrade to WP ADA Compliance Check Pro to remove the 35-item scan limit and enable full-site accessibility scanning. The Pro version scans unlimited posts, pages, and custom post types plus theme templates, widgets, shortcodes, CSS files, PDF documents, taxonomy archives, and external linked files across your entire domain.', 'wp-ada-compliance-basic' );
+	esc_html_e( 'Upgrade to WP ADA Compliance Check Pro to remove the 50-item scan limit and enable full-site accessibility scanning. The Pro version scans unlimited posts, pages, and custom post types plus theme templates, widgets, shortcodes, CSS files, PDF documents, taxonomy archives, and external linked files across your entire domain.', 'wp-ada-compliance-basic' );
 	echo '</p>';
 
 	echo '<h4 style="font-size: 16px; color: #0f172a; margin: 20px 0 12px 0; font-weight: 600;">' . esc_html__( 'Content to Monitor Settings Preview in Pro:', 'wp-ada-compliance-basic' ) . '</h4>';
@@ -1016,12 +1019,12 @@ function wp_ada_compliance_basic_settings_scan_rules() {
 	$wp_ada_compliance_basic_def = wp_ada_compliance_basic_def();
 
 
-	echo '<p class="adamarketingtext">';
+	echo '<div class="adamarketingtext" style="background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid #b45309; border-radius:6px; padding:10px 14px; color:#1e293b; margin:0 0 14px 0; max-width:780px; line-height:1.5;">';
 	esc_html_e( 'The basic plugin supports WCAG 2.2 Web Accessibility Standards, which is the current WCAG recommended standard. If your organization requires WCAG 2.1 or Section 508 compliance consider upgrading to the full version.', 'wp-ada-compliance-basic' );
-	echo ' <a href="https://www.wpadacompliance.com/">';
+	echo ' <a href="https://www.wpadacompliance.com/" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8; font-weight:600; text-decoration:underline;">';
 	esc_html_e( 'Learn more about the WP ADA Compliance Check plugin', 'wp-ada-compliance-basic' );
 	echo '.</a>';
-	echo '</p>';
+	echo '</div>';
 
 	wp_ada_compliance_basic_set_scan_rule_options();
 
@@ -1069,7 +1072,7 @@ function wp_ada_compliance_basic_settings_scan_rules() {
 				echo esc_html( $row['StoredError'] );
 			}
 			if ( '' != $row['Reference'] ) {
-				echo ' <a href="' . esc_url( $row['ReferenceURL'] ) . '" target="_blank" class="adaNewWindowInfo">' . esc_html( $row['Reference'] ) . ' <i class="fas fa-external-link-alt" aria-hidden="true"><span class="wp_ada_hidden">';
+				echo ' <a href="' . esc_url( $row['ReferenceURL'] ) . '" target="_blank" rel="noopener noreferrer" class="adaNewWindowInfo">' . esc_html( $row['Reference'] ) . ' <i class="fas fa-external-link-alt" aria-hidden="true"><span class="wp_ada_hidden">';
 				esc_html_e( 'opens in a new window', 'wp-ada-compliance-basic' );
 				echo '</span></i></a>';
 			}
