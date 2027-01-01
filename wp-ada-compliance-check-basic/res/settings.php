@@ -967,15 +967,13 @@ function wp_ada_compliance_basic_settings_posttypes() {
 	echo '<div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 20px; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">';
 	echo '<fieldset>';
 	echo '<legend style="font-weight: 600; font-size: 15px; color: #0f172a; margin-bottom: 12px;">';
-	esc_html_e( 'Choose the post types to be monitored: (Limited to 15 in the basic version)', 'wp-ada-compliance-basic' );
+	esc_html_e( 'Choose the post types to be monitored: (Limited to 35 in the basic version)', 'wp-ada-compliance-basic' );
 	echo '</legend>';
 
 	global $wpdb;
 
-	$post_type_list = array();
-
-	$post_type_list[] = 'post';
-	$post_type_list[] = 'page';
+	$public_types   = get_post_types( array( 'public' => true ), 'names' );
+	$post_type_list = array_values( array_diff( $public_types, array( 'attachment' ) ) );
 
 	foreach ( $post_type_list as $post_type ) {
 		if ( post_type_supports( $post_type, 'editor' ) ) {
@@ -994,7 +992,7 @@ function wp_ada_compliance_basic_settings_posttypes() {
 	echo '<div class="wp-ada-ai-pitch-wrapper" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 28px; margin-bottom: 24px;">';
 	echo '<h3 style="margin: 0 0 12px 0; font-size: 18px; color: #0f172a; font-weight: 700;">' . esc_html__( 'Unlock Full-Site Monitoring in WP ADA Compliance Check Pro', 'wp-ada-compliance-basic' ) . '</h3>';
 	echo '<p class="adamarketingtext" style="font-size: 14px; line-height: 1.6; color: #334155; margin-bottom: 20px;">';
-	esc_html_e( 'Upgrade to WP ADA Compliance Check Pro to remove the 15-post scan limit and enable full-site accessibility scanning. The Pro version evaluates custom post types, theme templates, widgets, shortcodes, CSS files, PDF documents, taxonomy archives, and external linked files across your entire domain.', 'wp-ada-compliance-basic' );
+	esc_html_e( 'Upgrade to WP ADA Compliance Check Pro to remove the 35-item scan limit and enable full-site accessibility scanning. The Pro version scans unlimited posts, pages, and custom post types plus theme templates, widgets, shortcodes, CSS files, PDF documents, taxonomy archives, and external linked files across your entire domain.', 'wp-ada-compliance-basic' );
 	echo '</p>';
 
 	echo '<h4 style="font-size: 16px; color: #0f172a; margin: 20px 0 12px 0; font-weight: 600;">' . esc_html__( 'Content to Monitor Settings Preview in Pro:', 'wp-ada-compliance-basic' ) . '</h4>';

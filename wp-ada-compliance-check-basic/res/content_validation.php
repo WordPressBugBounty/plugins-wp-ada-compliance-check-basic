@@ -334,8 +334,15 @@ function wp_ada_compliance_basic_strip_shortcodes( $content ) {
  * Add view report meta box
  */
 function wp_ada_compliance_basic_report_meta_box() {
-	$post_types = array( 'page', 'post' );
+	$post_types = get_option( 'wp_ada_compliance_basic_posttypes', array( 'page', 'post' ) );
+	if ( ! is_array( $post_types ) ) {
+		$post_types = array( 'page', 'post' );
+	}
 	foreach ( $post_types as $type ) {
+		// Standard editor post types now use the unified ADA Compliance sidebar/meta box.
+		if ( post_type_supports( $type, 'editor' ) ) {
+			continue;
+		}
 		add_meta_box(
 			'wp_ada_meta_box_id',
 			'Web Accessibility',

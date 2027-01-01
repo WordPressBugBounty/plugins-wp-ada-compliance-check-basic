@@ -1401,6 +1401,7 @@ class simple_html_dom
 	protected $cursor;
 	protected $parent;
 	protected $noise = array();
+	protected $noise_mark = '';
 	protected $token_blank = " \t\r\n";
 	protected $token_equal = ' =/>';
 	protected $token_slash = " />\r\n\t";
@@ -2201,8 +2202,17 @@ class simple_html_dom
 			PREG_SET_ORDER | PREG_OFFSET_CAPTURE
 		);
 
+		if ($this->noise_mark === '') {
+			do {
+				$token = function_exists('random_bytes')
+					? bin2hex(random_bytes(16))
+					: md5(uniqid((string) mt_rand(), true));
+				$this->noise_mark = '___noise_' . $token . '___';
+			} while (strpos($this->doc, $this->noise_mark) !== false);
+		}
+
 		for ($i = $count - 1; $i > -1; --$i) {
-			$key = '___noise___' . sprintf('% 5d', count($this->noise) + 1000);
+			$key = $this->noise_mark . sprintf('% 5d', count($this->noise) + 1000);
 
 			if (is_object($debug_object)) {
 				$debug_object->debug_log(2, 'key is: ' . $key);
@@ -2226,43 +2236,34 @@ class simple_html_dom
 		global $debug_object;
 		if (is_object($debug_object)) { $debug_object->debug_log_entry(1); }
 
-		while (($pos = strpos($text, '___noise___', 0)) !== false) {
-			// Sometimes there is a broken piece of markup, and we don't GET the
-			// pos+11 etc... token which indicates a problem outside of us...
+		if ($this->noise_mark === '') {
+			return $text;
+		}
 
-			// todo: "___noise___1000" (or any number with four or more digits)
-			// in the DOM causes an infinite loop which could be utilized by
-			// malicious software
-			if (strlen($text) > $pos + 15) {
-				$key = '___noise___'
-				. $text[$pos + 11]
-				. $text[$pos + 12]
-				. $text[$pos + 13]
-				. $text[$pos + 14]
-				. $text[$pos + 15];
+		$mark_len = strlen($this->noise_mark);
+		$key_len  = $mark_len + 5;
+		$offset   = 0;
+
+		while (($pos = strpos($text, $this->noise_mark, $offset)) !== false) {
+			if (strlen($text) >= $pos + $key_len) {
+				$key = substr($text, $pos, $key_len);
 
 				if (is_object($debug_object)) {
 					$debug_object->debug_log(2, 'located key of: ' . $key);
 				}
 
 				if (isset($this->noise[$key])) {
+					$restored = $this->noise[$key];
 					$text = substr($text, 0, $pos)
-					. $this->noise[$key]
-					. substr($text, $pos + 16);
-				} else {
-					// do this to prevent an infinite loop.
-					$text = substr($text, 0, $pos)
-					. 'UNDEFINED NOISE FOR KEY: '
-					. $key
-					. substr($text, $pos + 16);
+					. $restored
+					. substr($text, $pos + $key_len);
+					$offset = $pos + strlen($restored);
+					continue;
 				}
-			} else {
-				// There is no valid key being given back to us... We must get
-				// rid of the ___noise___ or we will have a problem.
-				$text = substr($text, 0, $pos)
-				. 'NO NUMERIC NOISE KEY'
-				. substr($text, $pos + 11);
 			}
+
+			// Leave unknown marker-like text unchanged and advance past it.
+			$offset = $pos + $mark_len;
 		}
 		return $text;
 	}

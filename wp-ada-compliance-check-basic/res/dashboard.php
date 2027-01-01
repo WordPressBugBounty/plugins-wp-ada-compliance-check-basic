@@ -91,9 +91,9 @@ function wp_ada_compliance_basic_dashboard_summary() {
 		echo '</a>';
 		echo '</li>';
 	}
-	if ( $totalitems > 15 ) {
+	if ( $totalitems > 35 ) {
 		echo '<li class="adaViewbar adaRedText">';
-		echo esc_html( $totalitems - 15 );
+		echo esc_html( $totalitems - 35 );
 		esc_html_e( ' posts or pages are unprotected ', 'wp-ada-compliance-basic' );
 		echo '<br /><a href="https://www.wpadacompliance.com/" class="adaRedText">';
 		esc_html_e( 'Upgrade to the full version to protect all your content', 'wp-ada-compliance-basic' );
@@ -173,7 +173,10 @@ function wp_ada_compliance_basic_dashboard_summary() {
 function wp_ada_compliance_basic_count_total_scan_records() {
 	global $wpdb;
 	// get post types to be scanned.
-	$posttypes = array( 'page', 'post' );
+	$posttypes = get_option( 'wp_ada_compliance_basic_posttypes', array( 'page', 'post' ) );
+	if ( ! is_array( $posttypes ) ) {
+		$posttypes = array( 'page', 'post' );
+	}
 
 	if ( ! is_array( $posttypes ) ) {
 		return 0;

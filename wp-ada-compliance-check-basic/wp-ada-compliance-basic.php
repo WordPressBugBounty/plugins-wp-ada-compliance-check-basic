@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: WP ADA Compliance Check Basic
- * Description: Comply with SECTION 508 and WC3/WCAG Web Accessibility Standards. This easy to use plugin evaluates pages for the most common issues as they are published. Upgrade to the full version to unlock all the great features including complete scans of your website pages, posts, media library images and custom post types.
- * Version: 3.2.0.7
+ * Description: Comply with SECTION 508 and WC3/WCAG Web Accessibility Standards. This easy to use plugin evaluates pages, posts, and custom post types for the most common issues as they are published. Upgrade to the full version to unlock unlimited full-site scans including theme files, widgets, menus, archives, PDFs, and media library images.
+ * Version: 3.2.0.9
  * Plugin URI: https://wordpress.org/plugins/wp-ada-compliance-check-basic/
  * Author: AlumniOnline Web Services LLC
  * Author URI: https://www.wpadacompliance.com/
@@ -270,7 +270,7 @@ function wp_ada_compliance_basic_admin_scripts() {
 				'ignorerule'          => '<i class="fas fa-info-circle" aria-hidden="true"></i> ' . __( 'The selected rule is now being ignored. You may re-enable this rule under plugin settings.', 'wp-ada-compliance-basic' ),
 				'ignoreruleconfirm'   => __( 'By continuing this error will be removed from the results and all future scans. You may re-enable this scan rule under plugin settings.', 'wp-ada-compliance-basic' ),
 				'scanning'            => '<span class="adaworking">&nbsp;</span> ' . __( 'Scan in Progress...', 'wp-ada-compliance-basic' ),
-				'scancompleteoverage' => '<i class="far fa-check-circle" aria-hidden="true"></i> ' . __( 'SCAN IS COMPLETE: A maximum of 15 items were scanned using the deep scan option. The basic version is limited to scanning content in the Wordpress Editor only and includes 22 fewer error checks. Upgrade to the full version to identify issues in theme files, custom fields, shortcodes, widgets and other parts of your website. The automatic scan feature will monitor your website for issues while you are offline and send detailed email reports.', 'wp-ada-compliance-basic' ),
+				'scancompleteoverage' => '<i class="far fa-check-circle" aria-hidden="true"></i> ' . __( 'SCAN IS COMPLETE: A maximum of 35 items were scanned using the deep scan option. The basic version is limited to scanning content in the Wordpress Editor only and includes 22 fewer error checks. Upgrade to the full version to identify issues in theme files, custom fields, shortcodes, widgets and other parts of your website. The automatic scan feature will monitor your website for issues while you are offline and send detailed email reports.', 'wp-ada-compliance-basic' ),
 				'scanstatus1'         => '<span class="adaworking">&nbsp;</span> ' . __( 'Scan in Progress... 5 posts or pages complete', 'wp-ada-compliance-basic' ),
 				'scanstatus2'         => '<span class="adaworking">&nbsp;</span> ' . __( 'Scan in Progress...  10 posts or pages complete', 'wp-ada-compliance-basic' ),
 
@@ -316,20 +316,92 @@ function wp_ada_compliance_basic_admin_notices() {
 	if ( strstr( $requesturi, '/wp-admin/post.php' ) ) {
 
 		global $post;
-		$my_ada_notices = wp_ada_compliance_basic_get_error_list_for_post( $post->ID, $post->post_type );
+		if ( ! $post || empty( $post->ID ) ) {
+			return;
+		}
 
-		if ( '' != $my_ada_notices ) {
-			echo '<div class="adaError"><h2>';
-			esc_html_e( 'Web Accessibility Compliance Issues:', 'wp-ada-compliance-basic' );
-			echo '</h2>';
-			echo '<p class="wp_ada_version_message">';
-			esc_html_e( 'Upgrade to the full version to enable deep scans on the editor screen, to auto correct issues and enable many time saving features. ', 'wp-ada-compliance-basic' );
-			echo '<a href="https://www.wpadacompliance.com/">';
-			esc_html_e( 'Learn more or upgrade to unlock time saving features. ', 'wp-ada-compliance-basic' );
-			echo '</a>';
-			echo '</p>';
-			echo wp_kses( $my_ada_notices, $allowed_html );
-			echo '</div>';
+		$is_classic = function_exists( 'wp_ada_compliance_basic_is_classic_editor_screen' ) && wp_ada_compliance_basic_is_classic_editor_screen();
+
+		if ( $is_classic ) {
+			global $wpdb;
+			$table_name = $wpdb->prefix . 'wp_ada_compliance_basic';
+			$rows       = $wpdb->get_results(
+				$wpdb->prepare(
+					"SELECT errorcode FROM {$table_name} WHERE postid = %d AND `type` = %s AND ignre = 0",
+					absint( $post->ID ),
+					$post->post_type
+				),
+				ARRAY_A
+			);
+
+			if ( ! empty( $rows ) ) {
+				$defs            = function_exists( 'wp_ada_compliance_basic_def' ) ? wp_ada_compliance_basic_def() : array();
+				$error_count     = 0;
+				$suggested_count = 0;
+
+				foreach ( $rows as $row ) {
+					$code          = isset( $row['errorcode'] ) ? sanitize_key( $row['errorcode'] ) : '';
+					$display_error = isset( $defs[ $code ]['DisplayError'] ) ? (string) $defs[ $code ]['DisplayError'] : '';
+					if ( false !== strpos( $display_error, 'WPADAALERT' ) ) {
+						$suggested_count++;
+					} else {
+						$error_count++;
+					}
+				}
+
+				$parts = array();
+				if ( $error_count > 0 ) {
+					$parts[] = sprintf(
+						/* translators: %d: number of accessibility errors */
+						_n( '%d error', '%d errors', $error_count, 'wp-ada-compliance-basic' ),
+						$error_count
+					);
+				}
+				if ( $suggested_count > 0 ) {
+					$parts[] = sprintf(
+						/* translators: %d: number of suggested improvements */
+						_n( '%d suggested improvement', '%d suggested improvements', $suggested_count, 'wp-ada-compliance-basic' ),
+						$suggested_count
+					);
+				}
+
+				$notice_class = $error_count > 0 ? 'notice notice-error' : 'notice notice-warning';
+				$report_url   = add_query_arg(
+					array(
+						'page'     => 'ada_compliance/compliancereportbasic.php',
+						'_wpnonce' => wp_create_nonce( 'wp-ada-compliance-nonce' ),
+						'view'     => 1,
+						'errorid'  => absint( $post->ID ),
+						'type'     => $post->post_type,
+					),
+					admin_url( 'admin.php' )
+				);
+
+				echo '<div class="' . esc_attr( $notice_class ) . ' wp-ada-classic-top-notice" role="status">';
+				echo '<p><strong>' . esc_html__( 'ADA Compliance:', 'wp-ada-compliance-basic' ) . '</strong> ';
+				echo esc_html( implode( ' ' . __( 'and', 'wp-ada-compliance-basic' ) . ' ', $parts ) . ' ' . __( 'found.', 'wp-ada-compliance-basic' ) ) . ' ';
+				echo '<a href="#wp-ada-compliance-classic-markers">' . esc_html__( 'Show issues', 'wp-ada-compliance-basic' ) . '</a> · ';
+				echo '<a href="' . esc_url( $report_url ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Open full report', 'wp-ada-compliance-basic' );
+				echo '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new window)', 'wp-ada-compliance-basic' ) . '</span></a>';
+				echo '</p>';
+				echo '</div>';
+			}
+		} else {
+			$my_ada_notices = wp_ada_compliance_basic_get_error_list_for_post( $post->ID, $post->post_type );
+
+			if ( '' != $my_ada_notices ) {
+				echo '<div class="adaError"><h2>';
+				esc_html_e( 'Web Accessibility Compliance Issues:', 'wp-ada-compliance-basic' );
+				echo '</h2>';
+				echo '<p class="wp_ada_version_message">';
+				esc_html_e( 'Upgrade to the full version to enable deep scans on the editor screen, to auto correct issues and enable many time saving features. ', 'wp-ada-compliance-basic' );
+				echo '<a href="https://www.wpadacompliance.com/">';
+				esc_html_e( 'Learn more or upgrade to unlock time saving features. ', 'wp-ada-compliance-basic' );
+				echo '</a>';
+				echo '</p>';
+				echo wp_kses( $my_ada_notices, $allowed_html );
+				echo '</div>';
+			}
 		}
 	}
 }
@@ -449,7 +521,7 @@ function wp_ada_compliance_basic_notification() {
 		echo '</span> ';
 	}
 
-	esc_html_e( 'WP ADA Compliance Basic is limited to 15 posts or pages, includes 22 fewer error checks and will not scan your entire website. For custom post types, archives, terms and content outside of WordPress upgrade to the full version, use the WAVE web accessibility evaluation tool or our free single page scanner to identify issues.', 'wp-ada-compliance-basic' );
+	esc_html_e( 'WP ADA Compliance Basic is limited to 35 posts, pages, or custom post types, includes 22 fewer error checks and will not scan your entire website. For archives, terms, theme files, and content outside of WordPress upgrade to the full version, use the WAVE web accessibility evaluation tool or our free single page scanner to identify issues.', 'wp-ada-compliance-basic' );
 
 	echo '</div>';
 }
@@ -671,7 +743,7 @@ function wp_ada_compliance_basic_promotions() {
 	echo '<div class="wp-ada-basic-promo-bar printhidden">';
 	echo '<div class="wp-ada-basic-promo-content">';
 	echo '<span class="wp-ada-basic-promo-badge">' . esc_html__( 'PRO', 'wp-ada-compliance-basic' ) . '</span>';
-	echo '<p class="wp-ada-basic-promo-text"><strong>' . esc_html__( 'Unlock full-site scanning & automated fixes:', 'wp-ada-compliance-basic' ) . '</strong> ' . esc_html__( 'Remove the 15-item scan limit, add 31 WCAG checks, scan themes & widgets, and enable AccessiBot AI & Audit Trail.', 'wp-ada-compliance-basic' ) . '</p>';
+	echo '<p class="wp-ada-basic-promo-text"><strong>' . esc_html__( 'Unlock full-site scanning & automated fixes:', 'wp-ada-compliance-basic' ) . '</strong> ' . esc_html__( 'Remove the 35-item scan limit, add 31 WCAG checks, scan themes & widgets, and enable AccessiBot AI & Audit Trail.', 'wp-ada-compliance-basic' ) . '</p>';
 	echo '</div>';
 	echo '<div class="wp-ada-basic-promo-actions">';
 	echo '<a href="' . esc_url( 'https://www.wpadacompliance.com/free-trial/' ) . '" class="wp-ada-basic-promo-cta wp-ada-basic-promo-cta--trial" target="_blank" rel="noopener noreferrer">';
@@ -797,7 +869,7 @@ function wp_ada_compliance_basic_render_pro_promo_modal() {
 				<div class="wp-ada-ai-modal-heading-group">
 					<span class="wp-ada-ai-example-badge"><?php esc_html_e( 'WP ADA Compliance Check Pro', 'wp-ada-compliance-basic' ); ?></span>
 					<h2 id="wp-ada-basic-pro-promo-title" class="wp-ada-ai-modal-title"><?php esc_html_e( 'Upgrade to Full-Site Accessibility & AccessiBot AI Remediation', 'wp-ada-compliance-basic' ); ?></h2>
-					<p id="wp-ada-basic-pro-promo-subtitle" class="wp-ada-ai-modal-subtitle"><?php esc_html_e( 'You\'re using the Basic edition (limited to 15 posts/pages and core checks). Upgrade to Pro to scan your entire site, automate fixes, and unlock new AI tools.', 'wp-ada-compliance-basic' ); ?></p>
+					<p id="wp-ada-basic-pro-promo-subtitle" class="wp-ada-ai-modal-subtitle"><?php esc_html_e( 'You\'re using the Basic edition (limited to 35 posts/pages and core checks). Upgrade to Pro to scan your entire site, automate fixes, and unlock new AI tools.', 'wp-ada-compliance-basic' ); ?></p>
 				</div>
 			</div>
 
@@ -828,7 +900,7 @@ function wp_ada_compliance_basic_render_pro_promo_modal() {
 						<ul class="wp-ada-ai-pitch-features wp-ada-pro-promo-features">
 							<li>
 								<i class="fas fa-globe" aria-hidden="true"></i>
-								<span><strong><?php esc_html_e( 'Unlimited Full-Site Scanning:', 'wp-ada-compliance-basic' ); ?></strong> <?php esc_html_e( 'Remove the 15-item limit to scan all posts, pages, custom post types, theme files, widgets, menus, archives, taxonomies, custom fields, CSS, iframes, and PDFs.', 'wp-ada-compliance-basic' ); ?></span>
+								<span><strong><?php esc_html_e( 'Unlimited Full-Site Scanning:', 'wp-ada-compliance-basic' ); ?></strong> <?php esc_html_e( 'Remove the 35-item limit to scan unlimited posts, pages, and custom post types plus theme files, widgets, menus, archives, taxonomies, custom fields, CSS, iframes, and PDFs.', 'wp-ada-compliance-basic' ); ?></span>
 							</li>
 							<li>
 								<i class="fas fa-check-double" aria-hidden="true"></i>

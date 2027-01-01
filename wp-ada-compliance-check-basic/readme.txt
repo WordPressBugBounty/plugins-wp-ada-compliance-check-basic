@@ -5,12 +5,12 @@ Tags: accessibility, ada, section 508, classicpress, accessability, ada complian
 Requires at least: 4.6
 Tested up to: 7.2
 Requires PHP: 5.5
-Stable tag: 3.2.0.7
+Stable tag: 3.2.0.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 == Description ==
-WP ADA Compliance Check is a comprehensive web accessibility solution designed to audit your entire website—including posts, pages, templates, images, iframe embeds, and untagged PDFs. It evaluates websites against WCAG 2.1, WCAG 2.2, or Section 508 standards, integrates seamlessly into your workflow, evaluating your website for Web Accessibility issues when content is published or you can run a complete scan of your website to identify issues in all of your content. Accessibility reports provide references and easy to follow instructions. The basic version is limited to 15 posts or pages during full scans, has a smaller rule set (52 error checks) and is unable to identify issues found in theme files. The full version corrects many common issues automatically using convenient, time saving filter options built into the plugin. [Visit our website to compare versions and review a complete list of features.](https://www.wpadacompliance.com/) 
+WP ADA Compliance Check is a comprehensive web accessibility solution designed to audit your entire website—including posts, pages, templates, images, iframe embeds, and untagged PDFs. It evaluates websites against WCAG 2.1, WCAG 2.2, or Section 508 standards, integrates seamlessly into your workflow, evaluating your website for Web Accessibility issues when content is published or you can run a complete scan of your website to identify issues in all of your content. Accessibility reports provide references and easy to follow instructions. The basic version is limited to 35 posts or pages during full scans, has a smaller rule set (52 error checks) and is unable to identify issues found in theme files. The full version corrects many common issues automatically using convenient, time saving filter options built into the plugin. [Visit our website to compare versions and review a complete list of features.](https://www.wpadacompliance.com/) 
 
 **Works with any website editor, including:**
 **Gutenberg Compatible**
@@ -20,12 +20,12 @@ WP ADA Compliance Check is a comprehensive web accessibility solution designed t
 **Divi Compatible**
 
 **Basic vs. PRO at a glance:**
-* **Scan Coverage:** Up to 15 posts/pages (Basic) → Unlimited full-site + theme, widget, & linked-page scans (PRO)
+* **Scan Coverage:** Up to 35 posts/pages (Basic) → Unlimited full-site + theme, widget, & linked-page scans (PRO)
 * **Checks & Fixes:** 52 accessibility checks + 11 free auto-fixes (Basic) → 83 checks + 48 built-in auto-fixes + AccessiBot AI (PRO)
 * **Reporting & Proof:** Basic report → Full Audit Trail, Scan History, Manual & Screen Reader Sign-Offs, Living Accessibility Statement & white-label PDF/CSV/XLSX exports (PRO)
 * **Reporting:** Landscape PDF export (Basic) → White-label PDF, Excel (XLSX), CSV, & scheduled email reports (PRO)
 
-**[PRO]**  Scans the entire website: posts, pages, custom post types, theme files, widgets, shortcodes, custom fields, terms, menus, excerpts, archives, iframes, PDF files, css files and even linked pages.
+**[PRO]**  Scans the entire website with no 35-item limit: unlimited posts, pages, and custom post types plus theme files, widgets, shortcodes, custom fields, terms, menus, archives, iframes, PDF files, css files and even linked pages.
 **[PRO]**  Many issues are corrected automatically, saving you time and money.
 **[PRO]**  Includes many WordPress improvements and time saving features.
 **[PRO]**  Includes a web accessibility widget to enhance the accessibility of the website.
@@ -60,7 +60,7 @@ The WP ADA Compliance Plugin evaluates content for the most common issues typica
 
 = Can WP ADA Compliance Check Basic scan all of my content? =
 
-The basic version supports scanning of up to 15 pages on a website. When a page or post is saved the content is scanned and errors are noted on the editor screen.  There is no limit on content scanned when saving a page or post.
+The basic version supports scanning of up to 35 pages on a website. When a page or post is saved the content is scanned and errors are noted on the editor screen.  There is no limit on content scanned when saving a page or post.
 
 [Visit our website to compare versions and review a complete list of features](https://www.wpadacompliance.com/) 
 
@@ -104,6 +104,15 @@ Yes, the WP ADA Compliance Plugin has been tested to work with ClassicPress.
 1. Enable any of the 11 free, opt-in automated Content Filters under Settings → Content Filters (including lang/dir attributes, positive tabindex removal, redundant title removal, and link underlines).
 
 == Changelog ==
+= 3.2.0.9 =
+1. Increased the Basic full-scan limit from 15 to 35 posts, pages, or custom post types and updated plugin messaging and documentation accordingly.
+
+= 3.2.0.8 =
+1. Added Block Editor sidebar and Classic Editor meta box with inline accessibility markers, Errors and Suggested Improvements counts, 5-issue cap with Show more toggle, collapsed Theme / Outside Editor section, and one-click Locate.
+1. Replaced the legacy post-save red box in the Block Editor with native WordPress core/notices and streamlined the Classic Editor top notice.
+1. Enabled Custom Post Type support in Settings, report meta boxes, and dashboard counts (within the 15-item Basic limit) and updated plugin messaging to reflect CPT support.
+1. Added a lightweight read-only front-end ADA Check overlay for logged-in editors with live color-coded count badge, filter chips, Locate, Edit in WP link, and Escape key support.
+
 = 3.2.0.7 =
 1. Added a Start 5-Day Free Trial button beside Upgrade to Pro in the report page promo bar (`wp-ada-compliance-basic.php`, `styles.css`).
 

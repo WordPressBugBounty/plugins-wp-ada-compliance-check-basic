@@ -107,7 +107,7 @@ function wp_ada_compliance_basic_scan_ada_compliance_post( $adacounter ) {
 	array_unshift( $posttypes, 'private' );
 
 	if ( 0 == $adacounter ) {
-		$results = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM ' . $wpdb->prefix . 'posts where post_status NOT IN(%s, %s,%s, %s) and post_type IN(' . $format . ') order by post_date  LIMIT 15', $posttypes ), ARRAY_A );
+		$results = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM ' . $wpdb->prefix . 'posts where post_status NOT IN(%s, %s,%s, %s) and post_type IN(' . $format . ') order by post_date  LIMIT 35', $posttypes ), ARRAY_A );
 	} elseif ( 1 == $adacounter ) {
 		$results = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM ' . $wpdb->prefix . 'posts where post_status NOT IN(%s, %s,%s, %s) and post_type IN(' . $format . ') order by post_date  LIMIT 5 OFFSET 0', $posttypes ), ARRAY_A );
 	} elseif ( 2 == $adacounter ) {
